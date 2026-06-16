@@ -1,0 +1,1026 @@
+\doxysection{macros.\+h}
+\hypertarget{macros_8h_source}{}\label{macros_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/macros.h@{build/\_deps/doctest-\/src/doctest/parts/public/macros.h}}
+\doxymbox{\hyperlink{macros_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_MACROS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_MACROS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00012\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ada128f4eed1d652e6b525798d368800c}{instantiationHelper}}(\textcolor{keyword}{const}\ T\ \&)\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00014\ \}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00017\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_ASSERTS\_RETURN\_VALUES}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_EMPTY\ []\ \{\ return\ false;\ \}()}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_EMPTY\ (void)0}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ if\ registering\ is\ not\ disabled}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_ASSERTS\_RETURN\_VALUES}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ [\&]}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_END\ ()}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_RET(v)\ return\ v}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ do\ }\textcolor{comment}{/*\ NOLINT(cppcoreguidelines-\/avoid-\/do-\/while)*/}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_END\ while\ (false)}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ DOCTEST\_FUNC\_SCOPE\_RET(v)\ (void)0}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ common\ code\ in\ asserts\ -\/\ for\ convenience}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(b)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\ \ \ \ if\ (b.log())\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_BREAK\_INTO\_DEBUGGER();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\ \ \ \ b.react();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_RET(!b.m\_failed)}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ DOCTEST\_WRAP\_IN\_TRY(x)\ x;}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ DOCTEST\_WRAP\_IN\_TRY(x)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\ \ \ \ try\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ x;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\ \ \ \ \}\ catch\ (...)\ \{\ DOCTEST\_RB.translateException();\ \}}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_VOID\_CAST\_EXPRESSIONS}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAST\_TO\_VOID(...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GCC\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Wuseless-\/cast"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\ \ \ \ static\_cast<void>(\_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GCC\_SUPPRESS\_WARNING\_POP}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_VOID\_CAST\_EXPRESSIONS}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAST\_TO\_VOID(...)\ \_\_VA\_ARGS\_\_;}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_VOID\_CAST\_EXPRESSIONS}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ registers\ the\ test\ by\ initializing\ a\ dummy\ var\ with\ a\ function}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_FUNCTION(global\_prefix,\ f,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\ \ \ \ global\_prefix\ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::regTest(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::TestCase(f,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ doctest\_detail\_test\_suite\_ns::getCurrentTestSuite())\ *\ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ decorators\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\ \ \ \ )}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ DOCTEST\_IMPLEMENT\_FIXTURE(der,\ base,\ func,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\ \ \ \ namespace\ \{\ }\textcolor{comment}{/*\ NOLINT\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\ \ \ \ struct\ der\ :\ public\ base\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ void\ f();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\ \ \ \ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\ \ \ \ static\ DOCTEST\_INLINE\_NOINLINE\ void\ func()\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ der\ v;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ v.f();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_REGISTER\_FUNCTION(DOCTEST\_EMPTY,\ func,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_INLINE\_NOINLINE\ void\ der::f()\ }\textcolor{comment}{//\ NOLINT(misc-\/definitions-\/in-\/headers)}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#define\ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION(f,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\ \ \ \ static\ void\ f();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_REGISTER\_FUNCTION(DOCTEST\_EMPTY,\ f,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\ \ \ \ static\ void\ f()}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION\_IN\_CLASS(f,\ proxy,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\ \ \ \ static\ doctest::detail::funcType\ proxy()\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ f;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_REGISTER\_FUNCTION(inline,\ proxy(),\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\ \ \ \ static\ void\ f()}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{comment}{//\ for\ registering\ tests}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE(decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION(DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ decorators)}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{comment}{//\ for\ registering\ tests\ in\ classes\ -\/\ requires\ C++17\ for\ inline\ variables!}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#if\ DOCTEST\_CPLUSPLUS\ >=\ 201703L}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_CLASS(decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION\_IN\_CLASS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00107\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_PROXY\_),\ decorators\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\ \ \ \ )}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_TEST\_CASE\_CLASS}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_CLASS(...)\ TEST\_CASES\_CAN\_BE\_REGISTERED\_IN\_CLASSES\_ONLY\_IN\_CPP17\_MODE\_OR\_WITH\_VS\_2017\_OR\_NEWER}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_TEST\_CASE\_CLASS}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{comment}{//\ for\ registering\ tests\ with\ a\ fixture}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_FIXTURE(c,\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_IMPLEMENT\_FIXTURE(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_CLASS\_),\ c,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ decorators\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\ \ \ \ )}}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \textcolor{comment}{//\ for\ converting\ types\ to\ strings\ without\ the\ <typeinfo>\ header\ and\ demangling}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ DOCTEST\_TYPE\_TO\_STRING\_AS(str,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\ \ \ \ namespace\ doctest\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\ \ \ \ template\ <>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\ \ \ \ inline\ String\ toString<\_\_VA\_ARGS\_\_>()\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ str;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#define\ DOCTEST\_TYPE\_TO\_STRING(...)\ DOCTEST\_TYPE\_TO\_STRING\_AS(\#\_\_VA\_ARGS\_\_,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE\_IMPL(dec,\ T,\ iter,\ func)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ T>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\ \ \ \ static\ void\ func();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\ \ \ \ namespace\ \{\ }\textcolor{comment}{/*\ NOLINT\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00135\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ Tuple>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\ \ \ \ struct\ iter;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ Type,\ typename...\ Rest>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\ \ \ \ struct\ iter<std::tuple<Type,\ Rest...>>\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ iter(const\ char\ *file,\ unsigned\ line,\ int\ index)\ noexcept\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::regTest(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::TestCase(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ func<Type>,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ file,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ line,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest\_detail\_test\_suite\_ns::getCurrentTestSuite(),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest::toString<Type>(),\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ int(line)\ *\ 1000\ +\ index\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ )\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dec\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ iter<std::tuple<Rest...>>(file,\ line,\ index\ +\ 1);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00153\ \textcolor{preprocessor}{\ \ \ \ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\ \ \ \ template\ <>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\ \ \ \ struct\ iter<std::tuple<>>\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ iter(const\ char\ *,\ unsigned,\ int)\ \{\}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\ \ \ \ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ T>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\ \ \ \ static\ void\ func()}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE(dec,\ T,\ id)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE\_IMPL(dec,\ T,\ DOCTEST\_CAT(id,\ ITERATOR),\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_))}}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE\_IMPL(id,\ anon,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_CAT(anon,\ DUMMY),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp,\ fuchsia-\/statically-\/constructed-\/objects)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::instantiationHelper(DOCTEST\_CAT(id,\ ITERATOR)\ <\ \_\_VA\_ARGS\_\_\ >\ (\_\_FILE\_\_,\ \_\_LINE\_\_,\ 0))\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00169\ \textcolor{preprocessor}{\ \ \ \ )}}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INVOKE(id,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00172\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE\_IMPL(id,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_),\ std::tuple<\_\_VA\_ARGS\_\_>)\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_APPLY(id,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE\_IMPL(id,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_),\ \_\_VA\_ARGS\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_IMPL(dec,\ T,\ anon,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE\_IMPL(dec,\ T,\ DOCTEST\_CAT(anon,\ ITERATOR),\ anon);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE\_IMPL(anon,\ anon,\ std::tuple<\_\_VA\_ARGS\_\_>)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ T>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\ \ \ \ static\ void\ anon()}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE(dec,\ T,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE\_IMPL(dec,\ T,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_),\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{comment}{//\ for\ subcases}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\#define\ DOCTEST\_SUBCASE(name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\ \ \ \ if\ (const\ doctest::detail::Subcase\ \&DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_SUBCASE\_)\ DOCTEST\_UNUSED\ =\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::Subcase(name,\ \_\_FILE\_\_,\ \_\_LINE\_\_))}}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{comment}{//\ for\ generating\ value-\/parameterized\ test\ inputs}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#define\ DOCTEST\_GENERATE(...)\ doctest::detail::acquireGeneratorValue(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \textcolor{comment}{//\ for\ grouping\ tests\ in\ test\ suites\ by\ using\ code\ blocks}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE\_IMPL(decorators,\ ns\_name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\ \ \ \ namespace\ ns\_name\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\ \ \ \ namespace\ doctest\_detail\_test\_suite\_ns\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\ \ \ \ static\ DOCTEST\_NOINLINE\ doctest::detail::TestSuite\ \&getCurrentTestSuite()\ noexcept\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH(4640)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Wexit-\/time-\/destructors"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_GCC\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Wmissing-\/field-\/initializers"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ static\ doctest::detail::TestSuite\ data\{\};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00205\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ static\ bool\ inited\ =\ false;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00206\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00207\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_GCC\_SUPPRESS\_WARNING\_POP\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00209\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (!inited)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00210\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ data\ *decorators;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00211\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ inited\ =\ true;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00212\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ data;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00215\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00217\ \textcolor{preprocessor}{\ \ \ \ namespace\ ns\_name}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE(decorators)\ DOCTEST\_TEST\_SUITE\_IMPL(decorators,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_SUITE\_))}}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \textcolor{comment}{//\ for\ starting\ a\ testsuite\ block}}
+\DoxyCodeLine{00222\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE\_BEGIN(decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00223\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00224\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00225\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::setTestSuite(doctest::detail::TestSuite()\ *\ decorators)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00226\ \textcolor{preprocessor}{\ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00229\ \textcolor{comment}{//\ for\ ending\ a\ testsuite\ block}}
+\DoxyCodeLine{00230\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE\_END\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00232\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00233\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::setTestSuite(doctest::detail::TestSuite()\ *\ "{}"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00234\ \textcolor{preprocessor}{\ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00235\ \textcolor{preprocessor}{\ \ \ \ using\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FOR\_SEMICOLON\_)\ =\ int}}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \textcolor{comment}{//\ for\ registering\ exception\ translators}}
+\DoxyCodeLine{00238\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_EXCEPTION\_TRANSLATOR\_IMPL(translatorName,\ signature)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00239\ \textcolor{preprocessor}{\ \ \ \ inline\ doctest::String\ translatorName(signature);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00240\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00241\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TRANSLATOR\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00242\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::registerExceptionTranslator(translatorName)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00243\ \textcolor{preprocessor}{\ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00244\ \textcolor{preprocessor}{\ \ \ \ doctest::String\ translatorName(signature)}}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_EXCEPTION\_TRANSLATOR(signature)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00247\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_REGISTER\_EXCEPTION\_TRANSLATOR\_IMPL(DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TRANSLATOR\_),\ signature)}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \textcolor{comment}{//\ for\ registering\ reporters}}
+\DoxyCodeLine{00250\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_REPORTER(name,\ priority,\ reporter)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00251\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00252\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_REPORTER\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00253\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::registerReporter<reporter>(name,\ priority,\ true)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00254\ \textcolor{preprocessor}{\ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00255\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \textcolor{comment}{//\ for\ registering\ listeners}}
+\DoxyCodeLine{00258\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_LISTENER(name,\ priority,\ reporter)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_GLOBAL\_NO\_WARNINGS(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00260\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_REPORTER\_VAR\_),\ }\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00261\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::registerReporter<reporter>(name,\ priority,\ false)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00262\ \textcolor{preprocessor}{\ \ \ \ )\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00263\ \textcolor{preprocessor}{\ \ \ \ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#define\ DOCTEST\_INFO(...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00266\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_INFO\_IMPL(DOCTEST\_ANONYMOUS(DOCTEST\_CAPTURE\_MB\_),\ DOCTEST\_ANONYMOUS(DOCTEST\_CAPTURE\_OTHER\_),\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{preprocessor}{\#define\ DOCTEST\_INFO\_IMPL(mb\_name,\ s\_name,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00269\ \textcolor{preprocessor}{\ \ \ \ auto\ DOCTEST\_ANONYMOUS(DOCTEST\_CAPTURE\_)\ =\ doctest::detail::MakeContextScope([\&](std::ostream\ *s\_name)\ \{\ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00270\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::MessageBuilder\ mb\_name(\_\_FILE\_\_,\ \_\_LINE\_\_,\ doctest::assertType::is\_warn);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00271\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ mb\_name.m\_stream\ =\ s\_name;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00272\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ mb\_name\ *\_\_VA\_ARGS\_\_;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00273\ \textcolor{preprocessor}{\ \ \ \ \})}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAPTURE(x)\ DOCTEST\_INFO(\#x\ "{}\ :=\ "{},\ x)}}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_AT\_IMPL(type,\ file,\ line,\ mb,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::MessageBuilder\ mb(file,\ line,\ doctest::assertType::type);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ mb\ *\_\_VA\_ARGS\_\_;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00281\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (mb.log())\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_BREAK\_INTO\_DEBUGGER();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00283\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ mb.react();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00287\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_MESSAGE\_AT(file,\ line,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_ADD\_AT\_IMPL(is\_warn,\ file,\ line,\ DOCTEST\_ANONYMOUS(DOCTEST\_MESSAGE\_),\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00289\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_FAIL\_CHECK\_AT(file,\ line,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00290\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_ADD\_AT\_IMPL(is\_check,\ file,\ line,\ DOCTEST\_ANONYMOUS(DOCTEST\_MESSAGE\_),\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00291\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_FAIL\_AT(file,\ line,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_ADD\_AT\_IMPL(is\_require,\ file,\ line,\ DOCTEST\_ANONYMOUS(DOCTEST\_MESSAGE\_),\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#define\ DOCTEST\_MESSAGE(...)\ DOCTEST\_ADD\_MESSAGE\_AT(\_\_FILE\_\_,\ \_\_LINE\_\_,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00295\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAIL\_CHECK(...)\ DOCTEST\_ADD\_FAIL\_CHECK\_AT(\_\_FILE\_\_,\ \_\_LINE\_\_,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00296\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAIL(...)\ DOCTEST\_ADD\_FAIL\_AT(\_\_FILE\_\_,\ \_\_LINE\_\_,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ \textcolor{preprocessor}{\#define\ DOCTEST\_TO\_LVALUE(...)\ \_\_VA\_ARGS\_\_\ }\textcolor{comment}{//\ Not\ removed\ to\ keep\ backwards\ compatibility.}}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_SUPER\_FAST\_ASSERTS}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_IMPLEMENT\_2(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00303\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Woverloaded-\/shift-\/op-\/parentheses"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00304\ \textcolor{preprocessor}{\ \ \ \ }\textcolor{comment}{/*\ NOLINTNEXTLINE(clang-\/analyzer-\/cplusplus.NewDeleteLeaks)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00305\ \textcolor{preprocessor}{\ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_);\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00306\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_WRAP\_IN\_TRY(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_RB.setResult(doctest::detail::ExpressionDecomposer(doctest::assertType::assert\_type)\ <<\ \_\_VA\_ARGS\_\_)\ \ \ \(\backslash\)}}
+\DoxyCodeLine{00308\ \textcolor{preprocessor}{\ \ \ \ )\ }\textcolor{comment}{/*\ NOLINTNEXTLINE(clang-\/analyzer-\/cplusplus.NewDeleteLeaks)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00310\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_IMPLEMENT\_1(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00313\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_IMPLEMENT\_2(assert\_type,\ \_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00315\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00316\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END\ }\textcolor{comment}{//\ NOLINT(clang-\/analyzer-\/cplusplus.NewDeleteLeaks)}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \textcolor{preprocessor}{\#define\ DOCTEST\_BINARY\_ASSERT(assert\_type,\ comp,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00319\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00320\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_);\ \(\backslash\)}}
+\DoxyCodeLine{00321\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_WRAP\_IN\_TRY(DOCTEST\_RB.binary\_assert<doctest::detail::binaryAssertComparison::comp>(\_\_VA\_ARGS\_\_))\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00322\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00323\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00324\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00326\ \textcolor{preprocessor}{\#define\ DOCTEST\_UNARY\_ASSERT(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00327\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00328\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_);\ \(\backslash\)}}
+\DoxyCodeLine{00329\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_WRAP\_IN\_TRY(DOCTEST\_RB.unary\_assert(\_\_VA\_ARGS\_\_))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00330\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00331\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00332\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_SUPER\_FAST\_ASSERTS}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \textcolor{comment}{//\ necessary\ for\ <ASSERT>\_MESSAGE}}
+\DoxyCodeLine{00337\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_IMPLEMENT\_2\ DOCTEST\_ASSERT\_IMPLEMENT\_1}}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00339\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_IMPLEMENT\_1(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00340\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Woverloaded-\/shift-\/op-\/parentheses"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00341\ \textcolor{preprocessor}{\ \ \ \ doctest::detail::decomp\_assert(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00342\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::assertType::assert\_type,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_\_FILE\_\_,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00344\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \_\_LINE\_\_,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00345\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \#\_\_VA\_ARGS\_\_,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00346\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::ExpressionDecomposer(doctest::assertType::assert\_type)\ <<\ \_\_VA\_ARGS\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00347\ \textcolor{preprocessor}{\ \ \ \ )\ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00349\ \textcolor{preprocessor}{\#define\ DOCTEST\_BINARY\_ASSERT(assert\_type,\ comparison,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\ \ \ \ doctest::detail::binary\_assert<doctest::detail::binaryAssertComparison::comparison>(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00351\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_,\ \_\_VA\_ARGS\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\ \ \ \ )}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#define\ DOCTEST\_UNARY\_ASSERT(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00355\ \textcolor{preprocessor}{\ \ \ \ doctest::detail::unary\_assert(doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_SUPER\_FAST\_ASSERTS}}
+\DoxyCodeLine{00358\ }
+\DoxyCodeLine{00359\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_WARN,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00360\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_CHECK,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00361\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_REQUIRE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00362\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_WARN\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00363\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_CHECK\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00364\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE(...)\ DOCTEST\_ASSERT\_IMPLEMENT\_1(DT\_REQUIRE\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00367\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_WARN,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00368\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_CHECK,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00369\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_REQUIRE,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00370\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_WARN\_FALSE,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00371\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_CHECK\_FALSE,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00372\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_ASSERT\_IMPLEMENT\_2(DT\_REQUIRE\_FALSE,\ cond);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00373\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_EQ(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_EQ,\ eq,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00376\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_EQ(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_EQ,\ eq,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00377\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_EQ(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_EQ,\ eq,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00378\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_NE,\ ne,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00379\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_NE,\ ne,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00380\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_NE,\ ne,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00381\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_GT,\ gt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00382\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_GT,\ gt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00383\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_GT,\ gt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00384\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_LT,\ lt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00385\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_LT,\ lt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00386\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LT(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_LT,\ lt,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00387\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_GE,\ ge,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00388\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_GE,\ ge,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00389\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_GE,\ ge,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00390\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_WARN\_LE,\ le,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_CHECK\_LE,\ le,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00392\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LE(...)\ DOCTEST\_BINARY\_ASSERT(DT\_REQUIRE\_LE,\ le,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00394\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY(...)\ DOCTEST\_UNARY\_ASSERT(DT\_WARN\_UNARY,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00395\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY(...)\ DOCTEST\_UNARY\_ASSERT(DT\_CHECK\_UNARY,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00396\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY(...)\ DOCTEST\_UNARY\_ASSERT(DT\_REQUIRE\_UNARY,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY\_FALSE(...)\ DOCTEST\_UNARY\_ASSERT(DT\_WARN\_UNARY\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00398\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY\_FALSE(...)\ DOCTEST\_UNARY\_ASSERT(DT\_CHECK\_UNARY\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00399\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY\_FALSE(...)\ DOCTEST\_UNARY\_ASSERT(DT\_REQUIRE\_UNARY\_FALSE,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00402\ }
+\DoxyCodeLine{00403\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ assert\_type,\ message,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00404\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00405\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (!doctest::getContextOptions()-\/>no\_throw)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00406\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00407\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#expr,\ \#\_\_VA\_ARGS\_\_,\ message\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00408\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00409\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ try\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00410\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_CAST\_TO\_VOID(expr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00411\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \}\ catch\ (const\ typename\ doctest::detail::types::remove\_const<\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00412\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ typename\ doctest::detail::types::remove\_reference<\_\_VA\_ARGS\_\_>::type>::type\ \&)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00413\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_RB.translateException();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00414\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_RB.m\_threw\_as\ =\ true;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00415\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \}\ catch\ (...)\ \{\ DOCTEST\_RB.translateException();\ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00416\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00417\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ else\ \{\ }\textcolor{comment}{/*\ NOLINT(*-\/else-\/after-\/return)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00418\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_FUNC\_SCOPE\_RET(false);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00419\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00420\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00421\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00422\ }
+\DoxyCodeLine{00423\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_THROWS\_WITH(expr,\ expr\_str,\ assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00424\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00425\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (!doctest::getContextOptions()-\/>no\_throw)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00426\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00427\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ expr\_str,\ "{}"{},\ \_\_VA\_ARGS\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00428\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00429\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ try\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00430\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_CAST\_TO\_VOID(expr)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00431\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \}\ catch\ (...)\ \{\ DOCTEST\_RB.translateException();\ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00432\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00433\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ else\ \{\ }\textcolor{comment}{/*\ NOLINT(*-\/else-\/after-\/return)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00434\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_FUNC\_SCOPE\_RET(false);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00435\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00436\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00437\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \textcolor{preprocessor}{\#define\ DOCTEST\_ASSERT\_NOTHROW(assert\_type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00440\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00441\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ doctest::detail::ResultBuilder\ DOCTEST\_RB(doctest::assertType::assert\_type,\ \_\_FILE\_\_,\ \_\_LINE\_\_,\ \#\_\_VA\_ARGS\_\_);\ \(\backslash\)}}
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ try\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00443\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_CAST\_TO\_VOID(\_\_VA\_ARGS\_\_)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00444\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ catch\ (...)\ \{\ DOCTEST\_RB.translateException();\ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00445\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ DOCTEST\_ASSERT\_LOG\_REACT\_RETURN(DOCTEST\_RB);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00446\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00449\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00450\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS(...)\ DOCTEST\_ASSERT\_THROWS\_WITH((\_\_VA\_ARGS\_\_),\ \#\_\_VA\_ARGS\_\_,\ DT\_WARN\_THROWS,\ "{}"{})}}
+\DoxyCodeLine{00451\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS(...)\ DOCTEST\_ASSERT\_THROWS\_WITH((\_\_VA\_ARGS\_\_),\ \#\_\_VA\_ARGS\_\_,\ DT\_CHECK\_THROWS,\ "{}"{})}}
+\DoxyCodeLine{00452\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS(...)\ DOCTEST\_ASSERT\_THROWS\_WITH((\_\_VA\_ARGS\_\_),\ \#\_\_VA\_ARGS\_\_,\ DT\_REQUIRE\_THROWS,\ "{}"{})}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_WARN\_THROWS\_AS,\ "{}"{},\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_CHECK\_THROWS\_AS,\ "{}"{},\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00456\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_REQUIRE\_THROWS\_AS,\ "{}"{},\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_WITH(expr,\ \#expr,\ DT\_WARN\_THROWS\_WITH,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00459\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_WITH(expr,\ \#expr,\ DT\_CHECK\_THROWS\_WITH,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00460\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_ASSERT\_THROWS\_WITH(expr,\ \#expr,\ DT\_REQUIRE\_THROWS\_WITH,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00461\ }
+\DoxyCodeLine{00462\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ message,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_WARN\_THROWS\_WITH\_AS,\ message,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00463\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ message,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_CHECK\_THROWS\_WITH\_AS,\ message,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00464\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ message,\ ...)\ DOCTEST\_ASSERT\_THROWS\_AS(expr,\ DT\_REQUIRE\_THROWS\_WITH\_AS,\ message,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW(...)\ DOCTEST\_ASSERT\_NOTHROW(DT\_WARN\_NOTHROW,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00467\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW(...)\ DOCTEST\_ASSERT\_NOTHROW(DT\_CHECK\_NOTHROW,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00468\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW(...)\ DOCTEST\_ASSERT\_NOTHROW(DT\_REQUIRE\_NOTHROW,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_WARN\_THROWS(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00471\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_CHECK\_THROWS(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00472\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_REQUIRE\_THROWS(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_WARN\_THROWS\_AS(expr,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00474\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00475\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00476\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ with);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00477\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ with);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00478\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ with);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00479\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ with,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00480\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ with,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00481\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ ex);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00482\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_WARN\_NOTHROW(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00483\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_CHECK\_NOTHROW(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00484\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_SCOPE\_BEGIN\ \{\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_);\ DOCTEST\_REQUIRE\_NOTHROW(expr);\ \}\ DOCTEST\_FUNC\_SCOPE\_END}}
+\DoxyCodeLine{00485\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00487\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00490\ \textcolor{comment}{//\ ==\ WHAT\ FOLLOWS\ IS\ VERSIONS\ OF\ THE\ MACROS\ THAT\ DO\ NOT\ DO\ ANY\ REGISTERING!\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ==}}
+\DoxyCodeLine{00491\ \textcolor{comment}{//\ ==\ THIS\ CAN\ BE\ ENABLED\ BY\ DEFINING\ DOCTEST\_CONFIG\_DISABLE\ GLOBALLY!\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ==}}
+\DoxyCodeLine{00492\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00493\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00494\ }
+\DoxyCodeLine{00495\ \textcolor{preprocessor}{\#define\ DOCTEST\_IMPLEMENT\_FIXTURE(der,\ base,\ func,\ name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00496\ \textcolor{preprocessor}{\ \ \ \ namespace\ }\textcolor{comment}{/*\ NOLINT\ */}\textcolor{preprocessor}{\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00497\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ DOCTEST\_UNUSED\_TEMPLATE\_TYPE>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00498\ \textcolor{preprocessor}{\ \ \ \ struct\ der\ :\ public\ base\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00499\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ void\ f();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00500\ \textcolor{preprocessor}{\ \ \ \ \};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00501\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00502\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ DOCTEST\_UNUSED\_TEMPLATE\_TYPE>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00503\ \textcolor{preprocessor}{\ \ \ \ inline\ void\ der<DOCTEST\_UNUSED\_TEMPLATE\_TYPE>::f()}}
+\DoxyCodeLine{00504\ }
+\DoxyCodeLine{00505\ \textcolor{preprocessor}{\#define\ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION(f,\ name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00506\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ DOCTEST\_UNUSED\_TEMPLATE\_TYPE>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00507\ \textcolor{preprocessor}{\ \ \ \ static\ inline\ void\ f()}}
+\DoxyCodeLine{00508\ }
+\DoxyCodeLine{00509\ \textcolor{comment}{//\ for\ registering\ tests}}
+\DoxyCodeLine{00510\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE(name)\ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION(DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ name)}}
+\DoxyCodeLine{00511\ }
+\DoxyCodeLine{00512\ \textcolor{comment}{//\ for\ registering\ tests\ in\ classes}}
+\DoxyCodeLine{00513\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_CLASS(name)\ DOCTEST\_CREATE\_AND\_REGISTER\_FUNCTION(DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ name)}}
+\DoxyCodeLine{00514\ }
+\DoxyCodeLine{00515\ \textcolor{comment}{//\ for\ registering\ tests\ with\ a\ fixture}}
+\DoxyCodeLine{00516\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_FIXTURE(x,\ name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00517\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_IMPLEMENT\_FIXTURE(DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_CLASS\_),\ x,\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FUNC\_),\ name)}}
+\DoxyCodeLine{00518\ }
+\DoxyCodeLine{00519\ \textcolor{comment}{//\ for\ converting\ types\ to\ strings\ without\ the\ <typeinfo>\ header\ and\ demangling}}
+\DoxyCodeLine{00520\ \textcolor{preprocessor}{\#define\ DOCTEST\_TYPE\_TO\_STRING\_AS(str,\ ...)\ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00521\ \textcolor{preprocessor}{\#define\ DOCTEST\_TYPE\_TO\_STRING(...)\ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00522\ }
+\DoxyCodeLine{00523\ \textcolor{comment}{//\ for\ typed\ tests}}
+\DoxyCodeLine{00524\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE(name,\ type,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00525\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ type>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00526\ \textcolor{preprocessor}{\ \ \ \ inline\ void\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_)()}}
+\DoxyCodeLine{00527\ }
+\DoxyCodeLine{00528\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE(name,\ type,\ id)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00529\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ type>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00530\ \textcolor{preprocessor}{\ \ \ \ inline\ void\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TMP\_)()}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INVOKE(id,\ ...)\ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00533\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_APPLY(id,\ ...)\ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \textcolor{comment}{//\ for\ subcases}}
+\DoxyCodeLine{00536\ \textcolor{preprocessor}{\#define\ DOCTEST\_SUBCASE(name)}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \textcolor{comment}{//\ for\ generating\ value-\/parameterized\ test\ inputs}}
+\DoxyCodeLine{00539\ \textcolor{preprocessor}{\#define\ DOCTEST\_GENERATE\_IMPL(first,\ ...)\ (first)}}
+\DoxyCodeLine{00540\ \textcolor{preprocessor}{\#define\ DOCTEST\_GENERATE(...)\ DOCTEST\_GENERATE\_IMPL(\_\_VA\_ARGS\_\_,\ DOCTEST\_EMPTY)}}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00542\ \textcolor{comment}{//\ for\ a\ testsuite\ block}}
+\DoxyCodeLine{00543\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE(name)\ namespace\ }\textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00544\ }
+\DoxyCodeLine{00545\ \textcolor{comment}{//\ for\ starting\ a\ testsuite\ block}}
+\DoxyCodeLine{00546\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE\_BEGIN(name)\ static\_assert(true,\ "{}"{})}}
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00548\ \textcolor{comment}{//\ for\ ending\ a\ testsuite\ block}}
+\DoxyCodeLine{00549\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_SUITE\_END\ using\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_FOR\_SEMICOLON\_)\ =\ int}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_EXCEPTION\_TRANSLATOR(signature)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00552\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ DOCTEST\_UNUSED\_TEMPLATE\_TYPE>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00553\ \textcolor{preprocessor}{\ \ \ \ static\ inline\ doctest::String\ DOCTEST\_ANONYMOUS(DOCTEST\_ANON\_TRANSLATOR\_)(signature)}}
+\DoxyCodeLine{00554\ }
+\DoxyCodeLine{00555\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_REPORTER(name,\ priority,\ reporter)}}
+\DoxyCodeLine{00556\ \textcolor{preprocessor}{\#define\ DOCTEST\_REGISTER\_LISTENER(name,\ priority,\ reporter)}}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00558\ \textcolor{preprocessor}{\#define\ DOCTEST\_INFO(...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00559\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAPTURE(x)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00560\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_MESSAGE\_AT(file,\ line,\ ...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00561\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_FAIL\_CHECK\_AT(file,\ line,\ ...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00562\ \textcolor{preprocessor}{\#define\ DOCTEST\_ADD\_FAIL\_AT(file,\ line,\ ...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00563\ \textcolor{preprocessor}{\#define\ DOCTEST\_MESSAGE(...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAIL\_CHECK(...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00565\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAIL(...)\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00566\ }
+\DoxyCodeLine{00567\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_EVALUATE\_ASSERTS\_EVEN\_WHEN\_DISABLED)\ \&\&\ defined(DOCTEST\_CONFIG\_ASSERTS\_RETURN\_VALUES)}}
+\DoxyCodeLine{00568\ }
+\DoxyCodeLine{00569\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00570\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00571\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00572\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00573\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00574\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ cond;\ \}()}}
+\DoxyCodeLine{00577\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ cond;\ \}()}}
+\DoxyCodeLine{00578\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ cond;\ \}()}}
+\DoxyCodeLine{00579\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ !(cond);\ \}()}}
+\DoxyCodeLine{00580\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ !(cond);\ \}()}}
+\DoxyCodeLine{00581\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE(cond,\ ...)\ [\&]\ \{\ return\ !(cond);\ \}()}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00584\ \textcolor{keyword}{namespace\ }detail\ \{}
+\DoxyCodeLine{00585\ \textcolor{preprocessor}{\#define\ DOCTEST\_RELATIONAL\_OP(name,\ op)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00586\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ L,\ typename\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00587\ \textcolor{preprocessor}{\ \ \ \ bool\ name(const\ DOCTEST\_REF\_WRAP(L)\ lhs,\ const\ DOCTEST\_REF\_WRAP(R)\ rhs)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00588\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ lhs\ op\ rhs;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00589\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(eq,\ ==)}
+\DoxyCodeLine{00592\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(ne,\ !=)}
+\DoxyCodeLine{00593\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(lt,\ <)}
+\DoxyCodeLine{00594\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(gt,\ >)}
+\DoxyCodeLine{00595\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(le,\ <=)}
+\DoxyCodeLine{00596\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(ge,\ >=)}
+\DoxyCodeLine{00597\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00598\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00599\ }
+\DoxyCodeLine{00600\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_EQ(...)\ [\&]\ \{\ return\ doctest::detail::eq(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00601\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_EQ(...)\ [\&]\ \{\ return\ doctest::detail::eq(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00602\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_EQ(...)\ [\&]\ \{\ return\ doctest::detail::eq(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00603\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NE(...)\ [\&]\ \{\ return\ doctest::detail::ne(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00604\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NE(...)\ [\&]\ \{\ return\ doctest::detail::ne(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00605\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NE(...)\ [\&]\ \{\ return\ doctest::detail::ne(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00606\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LT(...)\ [\&]\ \{\ return\ doctest::detail::lt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00607\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LT(...)\ [\&]\ \{\ return\ doctest::detail::lt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00608\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LT(...)\ [\&]\ \{\ return\ doctest::detail::lt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00609\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GT(...)\ [\&]\ \{\ return\ doctest::detail::gt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00610\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GT(...)\ [\&]\ \{\ return\ doctest::detail::gt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00611\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GT(...)\ [\&]\ \{\ return\ doctest::detail::gt(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00612\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LE(...)\ [\&]\ \{\ return\ doctest::detail::le(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00613\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LE(...)\ [\&]\ \{\ return\ doctest::detail::le(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00614\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LE(...)\ [\&]\ \{\ return\ doctest::detail::le(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00615\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GE(...)\ [\&]\ \{\ return\ doctest::detail::ge(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00616\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GE(...)\ [\&]\ \{\ return\ doctest::detail::ge(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00617\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GE(...)\ [\&]\ \{\ return\ doctest::detail::ge(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00618\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00619\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00620\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY(...)\ [\&]\ \{\ return\ \_\_VA\_ARGS\_\_;\ \}()}}
+\DoxyCodeLine{00621\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00622\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00623\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY\_FALSE(...)\ [\&]\ \{\ return\ !(\_\_VA\_ARGS\_\_);\ \}()}}
+\DoxyCodeLine{00624\ }
+\DoxyCodeLine{00625\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ with,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00628\ \textcolor{preprocessor}{\ \ \ \ []\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00629\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ static\_assert(false,\ "{}Exception\ translation\ is\ not\ available\ when\ doctest\ is\ disabled."{});\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00630\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ false;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00631\ \textcolor{preprocessor}{\ \ \ \ \}()}}
+\DoxyCodeLine{00632\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00633\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00634\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00635\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00636\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00637\ }
+\DoxyCodeLine{00638\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00639\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00640\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00641\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00642\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00643\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(,\ ,\ )}}
+\DoxyCodeLine{00644\ }
+\DoxyCodeLine{00645\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00646\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00647\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00648\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00649\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS(expr,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00650\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00651\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00652\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00653\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00654\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW(...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00655\ }
+\DoxyCodeLine{00656\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00657\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00658\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ false;\ \}\ catch\ (...)\ \{\ return\ true;\ \}\ \}()}}
+\DoxyCodeLine{00659\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00660\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00661\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ [\&]\ \{\ try\ \{\ expr;\ \}\ catch\ (\_\_VA\_ARGS\_\_)\ \{\ return\ true;\ \}\ catch\ (...)\ \{\ \}\ return\ false;\ \}()}}
+\DoxyCodeLine{00662\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00663\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00664\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW\_MESSAGE(expr,\ ...)\ [\&]\ \{\ try\ \{\ \_\_VA\_ARGS\_\_;\ return\ true;\ \}\ catch\ (...)\ \{\ return\ false;\ \}\ \}()}}
+\DoxyCodeLine{00665\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00668\ }
+\DoxyCodeLine{00669\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_EVALUATE\_ASSERTS\_EVEN\_WHEN\_DISABLED}}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00672\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00673\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00674\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00675\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00676\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00679\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00680\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00682\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00683\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00684\ }
+\DoxyCodeLine{00685\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_EQ(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00686\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_EQ(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00687\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_EQ(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00688\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00689\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00691\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00692\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00693\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00694\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00695\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00696\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LT(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00697\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_GE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00698\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_GE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00699\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00700\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_LE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00701\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_LE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00702\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00703\ }
+\DoxyCodeLine{00704\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00705\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00706\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00707\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_UNARY\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00708\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_UNARY\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00709\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY\_FALSE(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00710\ }
+\DoxyCodeLine{00711\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00712\ }
+\DoxyCodeLine{00713\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00714\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00715\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00716\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00717\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00718\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00719\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00720\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00721\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00722\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00723\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00724\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00725\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00726\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00727\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW(...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00728\ }
+\DoxyCodeLine{00729\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00730\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00731\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00732\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00733\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00734\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00735\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00736\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00737\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00738\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00739\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00740\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00741\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00742\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00743\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00744\ }
+\DoxyCodeLine{00745\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00746\ }
+\DoxyCodeLine{00747\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_EVALUATE\_ASSERTS\_EVEN\_WHEN\_DISABLED}}
+\DoxyCodeLine{00748\ }
+\DoxyCodeLine{00749\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00750\ }
+\DoxyCodeLine{00751\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00752\ }
+\DoxyCodeLine{00753\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS}}
+\DoxyCodeLine{00754\ \textcolor{preprocessor}{\#define\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC\ DOCTEST\_FUNC\_EMPTY}}
+\DoxyCodeLine{00755\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS}}
+\DoxyCodeLine{00756\ \textcolor{preprocessor}{\#define\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00757\ \textcolor{preprocessor}{\ \ \ \ []\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00758\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ static\_assert(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00759\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ false,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00760\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ "{}Exceptions\ are\ disabled!\ "{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00761\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ "{}Use\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS\ if\ you\ want\ "{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00762\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ "{}to\ compile\ with\ exceptions\ disabled."{}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00763\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ );\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00764\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ false;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00765\ \textcolor{preprocessor}{\ \ \ \ \}()}}
+\DoxyCodeLine{00766\ }
+\DoxyCodeLine{00767\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE}}
+\DoxyCodeLine{00768\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_FALSE}}
+\DoxyCodeLine{00769\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_MESSAGE}}
+\DoxyCodeLine{00770\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE}}
+\DoxyCodeLine{00771\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_EQ}}
+\DoxyCodeLine{00772\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_NE}}
+\DoxyCodeLine{00773\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_GT}}
+\DoxyCodeLine{00774\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_LT}}
+\DoxyCodeLine{00775\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_GE}}
+\DoxyCodeLine{00776\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_LE}}
+\DoxyCodeLine{00777\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_UNARY}}
+\DoxyCodeLine{00778\ \textcolor{preprocessor}{\#undef\ DOCTEST\_REQUIRE\_UNARY\_FALSE}}
+\DoxyCodeLine{00779\ }
+\DoxyCodeLine{00780\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00781\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00782\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_MESSAGE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00783\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00784\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_EQ\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00785\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00786\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GT\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00787\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LT\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00788\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_GE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00789\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_LE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00790\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00791\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_UNARY\_FALSE\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00792\ }
+\DoxyCodeLine{00793\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS}}
+\DoxyCodeLine{00794\ }
+\DoxyCodeLine{00795\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00796\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00797\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00798\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00799\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00800\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00801\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00802\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00803\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00804\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00805\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00806\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00807\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00808\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00809\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW(...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00810\ }
+\DoxyCodeLine{00811\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00812\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00813\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00814\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00815\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00816\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00817\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00818\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00819\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00820\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00821\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00822\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00823\ \textcolor{preprocessor}{\#define\ DOCTEST\_WARN\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00824\ \textcolor{preprocessor}{\#define\ DOCTEST\_CHECK\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00825\ \textcolor{preprocessor}{\#define\ DOCTEST\_REQUIRE\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_EXCEPTION\_EMPTY\_FUNC}}
+\DoxyCodeLine{00826\ }
+\DoxyCodeLine{00827\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00828\ }
+\DoxyCodeLine{00829\ \textcolor{comment}{//\ KEPT\ FOR\ BACKWARDS\ COMPATIBILITY\ -\/\ FORWARDING\ TO\ THE\ RIGHT\ MACROS}}
+\DoxyCodeLine{00830\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_EQ\ DOCTEST\_WARN\_EQ}}
+\DoxyCodeLine{00831\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_EQ\ DOCTEST\_CHECK\_EQ}}
+\DoxyCodeLine{00832\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_EQ\ DOCTEST\_REQUIRE\_EQ}}
+\DoxyCodeLine{00833\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_NE\ DOCTEST\_WARN\_NE}}
+\DoxyCodeLine{00834\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_NE\ DOCTEST\_CHECK\_NE}}
+\DoxyCodeLine{00835\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_NE\ DOCTEST\_REQUIRE\_NE}}
+\DoxyCodeLine{00836\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_GT\ DOCTEST\_WARN\_GT}}
+\DoxyCodeLine{00837\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_GT\ DOCTEST\_CHECK\_GT}}
+\DoxyCodeLine{00838\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_GT\ DOCTEST\_REQUIRE\_GT}}
+\DoxyCodeLine{00839\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_LT\ DOCTEST\_WARN\_LT}}
+\DoxyCodeLine{00840\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_LT\ DOCTEST\_CHECK\_LT}}
+\DoxyCodeLine{00841\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_LT\ DOCTEST\_REQUIRE\_LT}}
+\DoxyCodeLine{00842\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_GE\ DOCTEST\_WARN\_GE}}
+\DoxyCodeLine{00843\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_GE\ DOCTEST\_CHECK\_GE}}
+\DoxyCodeLine{00844\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_GE\ DOCTEST\_REQUIRE\_GE}}
+\DoxyCodeLine{00845\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_LE\ DOCTEST\_WARN\_LE}}
+\DoxyCodeLine{00846\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_LE\ DOCTEST\_CHECK\_LE}}
+\DoxyCodeLine{00847\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_LE\ DOCTEST\_REQUIRE\_LE}}
+\DoxyCodeLine{00848\ }
+\DoxyCodeLine{00849\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_UNARY\ DOCTEST\_WARN\_UNARY}}
+\DoxyCodeLine{00850\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_UNARY\ DOCTEST\_CHECK\_UNARY}}
+\DoxyCodeLine{00851\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_UNARY\ DOCTEST\_REQUIRE\_UNARY}}
+\DoxyCodeLine{00852\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_WARN\_UNARY\_FALSE\ DOCTEST\_WARN\_UNARY\_FALSE}}
+\DoxyCodeLine{00853\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_CHECK\_UNARY\_FALSE\ DOCTEST\_CHECK\_UNARY\_FALSE}}
+\DoxyCodeLine{00854\ \textcolor{preprocessor}{\#define\ DOCTEST\_FAST\_REQUIRE\_UNARY\_FALSE\ DOCTEST\_REQUIRE\_UNARY\_FALSE}}
+\DoxyCodeLine{00855\ }
+\DoxyCodeLine{00856\ \textcolor{preprocessor}{\#define\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE(id,\ ...)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INVOKE(id,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00857\ }
+\DoxyCodeLine{00858\ \textcolor{comment}{//\ BDD\ style\ macros}}
+\DoxyCodeLine{00859\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00860\ \textcolor{preprocessor}{\#define\ DOCTEST\_SCENARIO(name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_TEST\_CASE("{}\ \ Scenario:\ "{}\ name)}}
+\DoxyCodeLine{00861\ \textcolor{preprocessor}{\#define\ DOCTEST\_SCENARIO\_CLASS(name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_TEST\_CASE\_CLASS("{}\ \ Scenario:\ "{}\ name)}}
+\DoxyCodeLine{00862\ \textcolor{preprocessor}{\#define\ DOCTEST\_SCENARIO\_METHOD(x,\ name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_TEST\_CASE\_FIXTURE(x,\ "{}\ \ Scenario:\ "{}\ name)}}
+\DoxyCodeLine{00863\ \textcolor{preprocessor}{\#define\ DOCTEST\_SCENARIO\_TEMPLATE(name,\ T,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ DOCTEST\_TEST\_CASE\_TEMPLATE("{}\ \ Scenario:\ "{}\ name,\ T,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00864\ \textcolor{preprocessor}{\#define\ DOCTEST\_SCENARIO\_TEMPLATE\_DEFINE(name,\ T,\ id)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE("{}\ \ Scenario:\ "{}\ name,\ T,\ id)}}
+\DoxyCodeLine{00865\ }
+\DoxyCodeLine{00866\ \textcolor{preprocessor}{\#define\ DOCTEST\_GIVEN(name)\ \ \ \ \ DOCTEST\_SUBCASE("{}\ \ \ Given:\ "{}\ name)}}
+\DoxyCodeLine{00867\ \textcolor{preprocessor}{\#define\ DOCTEST\_AND\_GIVEN(name)\ DOCTEST\_SUBCASE("{}\ \ \ \ \ And:\ "{}\ name)}}
+\DoxyCodeLine{00868\ \textcolor{preprocessor}{\#define\ DOCTEST\_WHEN(name)\ \ \ \ \ \ DOCTEST\_SUBCASE("{}\ \ \ \ When:\ "{}\ name)}}
+\DoxyCodeLine{00869\ \textcolor{preprocessor}{\#define\ DOCTEST\_AND\_WHEN(name)\ \ DOCTEST\_SUBCASE("{}\ \ \ \ \ And:\ "{}\ name)}}
+\DoxyCodeLine{00870\ \textcolor{preprocessor}{\#define\ DOCTEST\_THEN(name)\ \ \ \ \ \ DOCTEST\_SUBCASE("{}\ \ \ \ Then:\ "{}\ name)}}
+\DoxyCodeLine{00871\ \textcolor{preprocessor}{\#define\ DOCTEST\_AND\_THEN(name)\ \ DOCTEST\_SUBCASE("{}\ \ \ \ \ And:\ "{}\ name)}}
+\DoxyCodeLine{00872\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00873\ }
+\DoxyCodeLine{00874\ \textcolor{comment}{//\ ==\ SHORT\ VERSIONS\ OF\ THE\ MACROS}}
+\DoxyCodeLine{00875\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_SHORT\_MACRO\_NAMES}}
+\DoxyCodeLine{00876\ }
+\DoxyCodeLine{00877\ \textcolor{preprocessor}{\#define\ TEST\_CASE(name)\ DOCTEST\_TEST\_CASE(name)}}
+\DoxyCodeLine{00878\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_CLASS(name)\ DOCTEST\_TEST\_CASE\_CLASS(name)}}
+\DoxyCodeLine{00879\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_FIXTURE(x,\ name)\ DOCTEST\_TEST\_CASE\_FIXTURE(x,\ name)}}
+\DoxyCodeLine{00880\ \textcolor{preprocessor}{\#define\ TYPE\_TO\_STRING\_AS(str,\ ...)\ DOCTEST\_TYPE\_TO\_STRING\_AS(str,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00881\ \textcolor{preprocessor}{\#define\ TYPE\_TO\_STRING(...)\ DOCTEST\_TYPE\_TO\_STRING(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00882\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_TEMPLATE(name,\ T,\ ...)\ DOCTEST\_TEST\_CASE\_TEMPLATE(name,\ T,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00883\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_TEMPLATE\_DEFINE(name,\ T,\ id)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_DEFINE(name,\ T,\ id)}}
+\DoxyCodeLine{00884\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_TEMPLATE\_INVOKE(id,\ ...)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INVOKE(id,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00885\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_TEMPLATE\_APPLY(id,\ ...)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_APPLY(id,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00886\ \textcolor{preprocessor}{\#define\ SUBCASE(name)\ DOCTEST\_SUBCASE(name)}}
+\DoxyCodeLine{00887\ \textcolor{preprocessor}{\#define\ GENERATE(...)\ DOCTEST\_GENERATE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00888\ \textcolor{preprocessor}{\#define\ TEST\_SUITE(decorators)\ DOCTEST\_TEST\_SUITE(decorators)}}
+\DoxyCodeLine{00889\ \textcolor{preprocessor}{\#define\ TEST\_SUITE\_BEGIN(name)\ DOCTEST\_TEST\_SUITE\_BEGIN(name)}}
+\DoxyCodeLine{00890\ \textcolor{preprocessor}{\#define\ TEST\_SUITE\_END\ DOCTEST\_TEST\_SUITE\_END}}
+\DoxyCodeLine{00891\ \textcolor{preprocessor}{\#define\ REGISTER\_EXCEPTION\_TRANSLATOR(signature)\ DOCTEST\_REGISTER\_EXCEPTION\_TRANSLATOR(signature)}}
+\DoxyCodeLine{00892\ \textcolor{preprocessor}{\#define\ REGISTER\_REPORTER(name,\ priority,\ reporter)\ DOCTEST\_REGISTER\_REPORTER(name,\ priority,\ reporter)}}
+\DoxyCodeLine{00893\ \textcolor{preprocessor}{\#define\ REGISTER\_LISTENER(name,\ priority,\ reporter)\ DOCTEST\_REGISTER\_LISTENER(name,\ priority,\ reporter)}}
+\DoxyCodeLine{00894\ \textcolor{preprocessor}{\#define\ INFO(...)\ DOCTEST\_INFO(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00895\ \textcolor{preprocessor}{\#define\ CAPTURE(x)\ DOCTEST\_CAPTURE(x)}}
+\DoxyCodeLine{00896\ \textcolor{preprocessor}{\#define\ ADD\_MESSAGE\_AT(file,\ line,\ ...)\ DOCTEST\_ADD\_MESSAGE\_AT(file,\ line,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00897\ \textcolor{preprocessor}{\#define\ ADD\_FAIL\_CHECK\_AT(file,\ line,\ ...)\ DOCTEST\_ADD\_FAIL\_CHECK\_AT(file,\ line,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00898\ \textcolor{preprocessor}{\#define\ ADD\_FAIL\_AT(file,\ line,\ ...)\ DOCTEST\_ADD\_FAIL\_AT(file,\ line,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00899\ \textcolor{preprocessor}{\#define\ MESSAGE(...)\ DOCTEST\_MESSAGE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00900\ \textcolor{preprocessor}{\#define\ FAIL\_CHECK(...)\ DOCTEST\_FAIL\_CHECK(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00901\ \textcolor{preprocessor}{\#define\ FAIL(...)\ DOCTEST\_FAIL(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00902\ \textcolor{preprocessor}{\#define\ TO\_LVALUE(...)\ DOCTEST\_TO\_LVALUE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00903\ }
+\DoxyCodeLine{00904\ \textcolor{preprocessor}{\#define\ WARN(...)\ DOCTEST\_WARN(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00905\ \textcolor{preprocessor}{\#define\ WARN\_FALSE(...)\ DOCTEST\_WARN\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00906\ \textcolor{preprocessor}{\#define\ WARN\_THROWS(...)\ DOCTEST\_WARN\_THROWS(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00907\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_AS(expr,\ ...)\ DOCTEST\_WARN\_THROWS\_AS(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00908\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00909\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH\_AS(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00910\ \textcolor{preprocessor}{\#define\ WARN\_NOTHROW(...)\ DOCTEST\_WARN\_NOTHROW(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00911\ \textcolor{preprocessor}{\#define\ CHECK(...)\ DOCTEST\_CHECK(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00912\ \textcolor{preprocessor}{\#define\ CHECK\_FALSE(...)\ DOCTEST\_CHECK\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00913\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS(...)\ DOCTEST\_CHECK\_THROWS(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00914\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_AS(expr,\ ...)\ DOCTEST\_CHECK\_THROWS\_AS(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00915\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_CHECK\_THROWS\_WITH(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00916\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_CHECK\_THROWS\_WITH\_AS(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00917\ \textcolor{preprocessor}{\#define\ CHECK\_NOTHROW(...)\ DOCTEST\_CHECK\_NOTHROW(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00918\ \textcolor{preprocessor}{\#define\ REQUIRE(...)\ DOCTEST\_REQUIRE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00919\ \textcolor{preprocessor}{\#define\ REQUIRE\_FALSE(...)\ DOCTEST\_REQUIRE\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00920\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS(...)\ DOCTEST\_REQUIRE\_THROWS(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00921\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_AS(expr,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_AS(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00922\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_WITH(expr,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_WITH(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00923\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00924\ \textcolor{preprocessor}{\#define\ REQUIRE\_NOTHROW(...)\ DOCTEST\_REQUIRE\_NOTHROW(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00925\ }
+\DoxyCodeLine{00926\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00927\ \textcolor{preprocessor}{\#define\ WARN\_MESSAGE(cond,\ ...)\ DOCTEST\_WARN\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00928\ \textcolor{preprocessor}{\#define\ WARN\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_WARN\_FALSE\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00929\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_WARN\_THROWS\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00930\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_AS\_MESSAGE(expr,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00931\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH\_MESSAGE(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00932\ \textcolor{preprocessor}{\#define\ WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_WARN\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00933\ \textcolor{preprocessor}{\#define\ WARN\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_WARN\_NOTHROW\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00934\ \textcolor{preprocessor}{\#define\ CHECK\_MESSAGE(cond,\ ...)\ DOCTEST\_CHECK\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00935\ \textcolor{preprocessor}{\#define\ CHECK\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_CHECK\_FALSE\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00936\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_CHECK\_THROWS\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00937\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_CHECK\_THROWS\_AS\_MESSAGE(expr,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00938\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_CHECK\_THROWS\_WITH\_MESSAGE(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00939\ \textcolor{preprocessor}{\#define\ CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_CHECK\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00940\ \textcolor{preprocessor}{\#define\ CHECK\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_CHECK\_NOTHROW\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00941\ \textcolor{preprocessor}{\#define\ REQUIRE\_MESSAGE(cond,\ ...)\ DOCTEST\_REQUIRE\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00942\ \textcolor{preprocessor}{\#define\ REQUIRE\_FALSE\_MESSAGE(cond,\ ...)\ DOCTEST\_REQUIRE\_FALSE\_MESSAGE(cond,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00943\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_MESSAGE(expr,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00944\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_AS\_MESSAGE(expr,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00945\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_WITH\_MESSAGE(expr,\ with,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00946\ \textcolor{preprocessor}{\#define\ REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ ...)\ DOCTEST\_REQUIRE\_THROWS\_WITH\_AS\_MESSAGE(expr,\ with,\ ex,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00947\ \textcolor{preprocessor}{\#define\ REQUIRE\_NOTHROW\_MESSAGE(expr,\ ...)\ DOCTEST\_REQUIRE\_NOTHROW\_MESSAGE(expr,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00948\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00949\ }
+\DoxyCodeLine{00950\ \textcolor{preprocessor}{\#define\ SCENARIO(name)\ DOCTEST\_SCENARIO(name)}}
+\DoxyCodeLine{00951\ \textcolor{preprocessor}{\#define\ SCENARIO\_METHOD(x,\ name)\ DOCTEST\_SCENARIO\_METHOD(x,\ name)}}
+\DoxyCodeLine{00952\ \textcolor{preprocessor}{\#define\ SCENARIO\_CLASS(name)\ DOCTEST\_SCENARIO\_CLASS(name)}}
+\DoxyCodeLine{00953\ \textcolor{preprocessor}{\#define\ SCENARIO\_TEMPLATE(name,\ T,\ ...)\ DOCTEST\_SCENARIO\_TEMPLATE(name,\ T,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00954\ \textcolor{preprocessor}{\#define\ SCENARIO\_TEMPLATE\_DEFINE(name,\ T,\ id)\ DOCTEST\_SCENARIO\_TEMPLATE\_DEFINE(name,\ T,\ id)}}
+\DoxyCodeLine{00955\ \textcolor{preprocessor}{\#define\ GIVEN(name)\ DOCTEST\_GIVEN(name)}}
+\DoxyCodeLine{00956\ \textcolor{preprocessor}{\#define\ AND\_GIVEN(name)\ DOCTEST\_AND\_GIVEN(name)}}
+\DoxyCodeLine{00957\ \textcolor{preprocessor}{\#define\ WHEN(name)\ DOCTEST\_WHEN(name)}}
+\DoxyCodeLine{00958\ \textcolor{preprocessor}{\#define\ AND\_WHEN(name)\ DOCTEST\_AND\_WHEN(name)}}
+\DoxyCodeLine{00959\ \textcolor{preprocessor}{\#define\ THEN(name)\ DOCTEST\_THEN(name)}}
+\DoxyCodeLine{00960\ \textcolor{preprocessor}{\#define\ AND\_THEN(name)\ DOCTEST\_AND\_THEN(name)}}
+\DoxyCodeLine{00961\ }
+\DoxyCodeLine{00962\ \textcolor{preprocessor}{\#define\ WARN\_EQ(...)\ DOCTEST\_WARN\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00963\ \textcolor{preprocessor}{\#define\ CHECK\_EQ(...)\ DOCTEST\_CHECK\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00964\ \textcolor{preprocessor}{\#define\ REQUIRE\_EQ(...)\ DOCTEST\_REQUIRE\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00965\ \textcolor{preprocessor}{\#define\ WARN\_NE(...)\ DOCTEST\_WARN\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00966\ \textcolor{preprocessor}{\#define\ CHECK\_NE(...)\ DOCTEST\_CHECK\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00967\ \textcolor{preprocessor}{\#define\ REQUIRE\_NE(...)\ DOCTEST\_REQUIRE\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00968\ \textcolor{preprocessor}{\#define\ WARN\_GT(...)\ DOCTEST\_WARN\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00969\ \textcolor{preprocessor}{\#define\ CHECK\_GT(...)\ DOCTEST\_CHECK\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00970\ \textcolor{preprocessor}{\#define\ REQUIRE\_GT(...)\ DOCTEST\_REQUIRE\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00971\ \textcolor{preprocessor}{\#define\ WARN\_LT(...)\ DOCTEST\_WARN\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00972\ \textcolor{preprocessor}{\#define\ CHECK\_LT(...)\ DOCTEST\_CHECK\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00973\ \textcolor{preprocessor}{\#define\ REQUIRE\_LT(...)\ DOCTEST\_REQUIRE\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00974\ \textcolor{preprocessor}{\#define\ WARN\_GE(...)\ DOCTEST\_WARN\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00975\ \textcolor{preprocessor}{\#define\ CHECK\_GE(...)\ DOCTEST\_CHECK\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00976\ \textcolor{preprocessor}{\#define\ REQUIRE\_GE(...)\ DOCTEST\_REQUIRE\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00977\ \textcolor{preprocessor}{\#define\ WARN\_LE(...)\ DOCTEST\_WARN\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00978\ \textcolor{preprocessor}{\#define\ CHECK\_LE(...)\ DOCTEST\_CHECK\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00979\ \textcolor{preprocessor}{\#define\ REQUIRE\_LE(...)\ DOCTEST\_REQUIRE\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00980\ \textcolor{preprocessor}{\#define\ WARN\_UNARY(...)\ DOCTEST\_WARN\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00981\ \textcolor{preprocessor}{\#define\ CHECK\_UNARY(...)\ DOCTEST\_CHECK\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00982\ \textcolor{preprocessor}{\#define\ REQUIRE\_UNARY(...)\ DOCTEST\_REQUIRE\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00983\ \textcolor{preprocessor}{\#define\ WARN\_UNARY\_FALSE(...)\ DOCTEST\_WARN\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00984\ \textcolor{preprocessor}{\#define\ CHECK\_UNARY\_FALSE(...)\ DOCTEST\_CHECK\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00985\ \textcolor{preprocessor}{\#define\ REQUIRE\_UNARY\_FALSE(...)\ DOCTEST\_REQUIRE\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00986\ }
+\DoxyCodeLine{00987\ \textcolor{comment}{//\ KEPT\ FOR\ BACKWARDS\ COMPATIBILITY}}
+\DoxyCodeLine{00988\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_EQ(...)\ DOCTEST\_FAST\_WARN\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00989\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_EQ(...)\ DOCTEST\_FAST\_CHECK\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00990\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_EQ(...)\ DOCTEST\_FAST\_REQUIRE\_EQ(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00991\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_NE(...)\ DOCTEST\_FAST\_WARN\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00992\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_NE(...)\ DOCTEST\_FAST\_CHECK\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00993\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_NE(...)\ DOCTEST\_FAST\_REQUIRE\_NE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00994\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_GT(...)\ DOCTEST\_FAST\_WARN\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00995\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_GT(...)\ DOCTEST\_FAST\_CHECK\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00996\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_GT(...)\ DOCTEST\_FAST\_REQUIRE\_GT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00997\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_LT(...)\ DOCTEST\_FAST\_WARN\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00998\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_LT(...)\ DOCTEST\_FAST\_CHECK\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00999\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_LT(...)\ DOCTEST\_FAST\_REQUIRE\_LT(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01000\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_GE(...)\ DOCTEST\_FAST\_WARN\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01001\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_GE(...)\ DOCTEST\_FAST\_CHECK\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01002\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_GE(...)\ DOCTEST\_FAST\_REQUIRE\_GE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01003\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_LE(...)\ DOCTEST\_FAST\_WARN\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01004\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_LE(...)\ DOCTEST\_FAST\_CHECK\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01005\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_LE(...)\ DOCTEST\_FAST\_REQUIRE\_LE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01007\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_UNARY(...)\ DOCTEST\_FAST\_WARN\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01008\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_UNARY(...)\ DOCTEST\_FAST\_CHECK\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01009\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_UNARY(...)\ DOCTEST\_FAST\_REQUIRE\_UNARY(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01010\ \textcolor{preprocessor}{\#define\ FAST\_WARN\_UNARY\_FALSE(...)\ DOCTEST\_FAST\_WARN\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01011\ \textcolor{preprocessor}{\#define\ FAST\_CHECK\_UNARY\_FALSE(...)\ DOCTEST\_FAST\_CHECK\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01012\ \textcolor{preprocessor}{\#define\ FAST\_REQUIRE\_UNARY\_FALSE(...)\ DOCTEST\_FAST\_REQUIRE\_UNARY\_FALSE(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01013\ }
+\DoxyCodeLine{01014\ \textcolor{preprocessor}{\#define\ TEST\_CASE\_TEMPLATE\_INSTANTIATE(id,\ ...)\ DOCTEST\_TEST\_CASE\_TEMPLATE\_INSTANTIATE(id,\ \_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{01015\ }
+\DoxyCodeLine{01016\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_SHORT\_MACRO\_NAMES}}
+\DoxyCodeLine{01017\ }
+\DoxyCodeLine{01018\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{01019\ }
+\DoxyCodeLine{01020\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_MACROS}}
+
+\end{DoxyCode}

@@ -1,0 +1,76 @@
+\doxysection{message.\+h}
+\hypertarget{message_8h_source}{}\label{message_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/message.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/message.h}}
+\doxymbox{\hyperlink{message_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_MESSAGE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_MESSAGE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{type_8h}{doctest/parts/public/assert/type.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_message_data}{MessageData}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ String\ m\_string;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_file;}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_line;}
+\DoxyCodeLine{00015\ \ \ \ \ assertType::Enum\ m\_severity;}
+\DoxyCodeLine{00016\ \};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder}{MessageBuilder}}\ :\ \textcolor{keyword}{public}\ MessageData\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *m\_stream;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ logged\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file,\ \textcolor{keywordtype}{int}\ line,\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ severity);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_ae40185a1fbaf07becd0bd077806f0358}{MessageBuilder}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a1b5690556dd0fc3ac24c998f49b96147}{MessageBuilder}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_afd668c2a039c6de8f206f161322dcfca}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a28d29afede0741477c1dd553b83ab606}{operator=}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a79ea7d8083f8f4552e3deebdafb0031f}{\string~MessageBuilder}}()\ noexcept(false);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ the\ preferred\ way\ of\ chaining\ parameters\ for\ stringification}}
+\DoxyCodeLine{00036\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4866)}
+\DoxyCodeLine{00037\ \ \ \ \ template\ <typename\ T>}
+\DoxyCodeLine{00038\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&operator,(const\ T\ \&in)\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ *\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_ac4b65ebeebe3a84f9961e6dfc67d356d}{m\_stream}}\ <<\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(in));}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ kept\ here\ just\ for\ backwards-\/compatibility\ -\/\ the\ comma\ operator\ should\ be\ preferred\ now}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00046\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a3e8e23dc8604e7b1a68c0fdfeec9df12}{operator<<}}(\textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a2c88e23f836089f12a7496d2b48e6f0e}{operator,}}(in);}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ the\ \`{},`\ operator\ has\ the\ lowest\ operator\ precedence\ -\/\ if\ \`{}<<`\ is\ used\ by\ the\ user\ then}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ the\ \`{},`\ operator\ will\ be\ called\ last\ which\ is\ not\ what\ we\ want\ and\ thus\ the\ \`{}*`\ operator}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ is\ used\ first\ (has\ higher\ operator\ precedence\ compared\ to\ \`{}<<`)\ so\ that\ we\ guarantee\ that}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ an\ operator\ of\ the\ MessageBuilder\ class\ is\ called\ first\ before\ the\ rest\ of\ the\ parameters}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00055\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a93cb6f180968d38cb0f18b08ec6c9000}{MessageBuilder}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_ab14a0fc7fc77c722d9b66d78a926d63b}{operator*}}(\textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a2c88e23f836089f12a7496d2b48e6f0e}{operator,}}(in);}
+\DoxyCodeLine{00057\ \ \ \ \ \}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a9bcc5d56e1764a7e07efebca55e43cce}{log}}();}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_message_builder_a3a65c5e39a0c04ae8e2a7c34997a2e4d}{react}}();}
+\DoxyCodeLine{00061\ \};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_MESSAGE}}
+
+\end{DoxyCode}

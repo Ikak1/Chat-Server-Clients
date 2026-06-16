@@ -1,0 +1,137 @@
+\doxysection{reporter.\+h}
+\hypertarget{public_2reporter_8h_source}{}\label{public_2reporter_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/reporter.h@{build/\_deps/doctest-\/src/doctest/parts/public/reporter.h}}
+\doxymbox{\hyperlink{public_2reporter_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_REPORTER}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_REPORTER}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{data_8h}{doctest/parts/public/assert/data.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{message_8h}{doctest/parts/public/assert/message.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{public_2context__scope_8h}{doctest/parts/public/context\_scope.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{options_8h}{doctest/parts/public/context/options.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{subcase_8h}{doctest/parts/public/subcase.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{public_2test__case_8h}{doctest/parts/public/test\_case.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason}{TestCaseFailureReason}}\ \{}
+\DoxyCodeLine{00017\ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3c}{Enum}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f15910d10778eefaaaa8887b9495784}{None}}\ =\ 0,}
+\DoxyCodeLine{00019\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca761ed6272c6b5a28331098bc5dc0ee5e}{AssertFailure}}\ =\ 1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ an\ assertion\ has\ failed\ in\ the\ test\ case}}
+\DoxyCodeLine{00020\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca181c1c207ded629c9ad4232e138551cf}{Exception}}\ =\ 2,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ test\ case\ threw\ an\ exception}}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca896e419208c7e3fa2b278b633f81df40}{Crash}}\ =\ 4,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ crash...}}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca242c0cf46e6519678bab9edb1754ff7c}{TooManyFailedAsserts}}\ =\ 8,\ \ \ \ \ \ \ \textcolor{comment}{//\ the\ abort-\/after\ option}}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca5aa2b9ef1d3ca5c10b4bf255707cc7b4}{Timeout}}\ =\ 16,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ see\ the\ timeout\ decorator}}
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3cab494df14d91aab9717d0da875f40deae}{ShouldHaveFailedButDidnt}}\ =\ 32,\ \ \textcolor{comment}{//\ see\ the\ should\_fail\ decorator}}
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f8693d44118d3e873608bda76a4962f}{ShouldHaveFailedAndDid}}\ =\ 64,\ \ \ \ \textcolor{comment}{//\ see\ the\ should\_fail\ decorator}}
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca2090673a7a700a62f9dcbd89955ccf65}{DidntFailExactlyNumTimes}}\ =\ 128,\ \textcolor{comment}{//\ see\ the\ expected\_failures\ decorator}}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca127f67bd6b608d4ea828d6d390dc8511}{FailedExactlyNumTimes}}\ =\ 256,\ \ \ \ \textcolor{comment}{//\ see\ the\ expected\_failures\ decorator}}
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca849e81a84122d2eaa7eb880db782dace}{CouldHaveFailedAndDid}}\ =\ 512\ \ \ \ \ \textcolor{comment}{//\ see\ the\ may\_fail\ decorator}}
+\DoxyCodeLine{00029\ \};}
+\DoxyCodeLine{00030\ \}\ \textcolor{comment}{//\ namespace\ TestCaseFailureReason}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ CurrentTestCaseStats\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ numAssertsCurrentTest;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{int}\ numAssertsFailedCurrentTest;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{double}\ seconds;}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{int}\ failure\_flags;\ \textcolor{comment}{//\ use\ TestCaseFailureReason::Enum}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ testCaseSuccess;}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{TestCaseException}}\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ String\ error\_string;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_crash;}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{TestRunStats}}\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ numTestCases;}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ numTestCasesPassingFilters;}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ numTestSuitesPassingFilters;}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ numTestCasesFailed;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ numAsserts;}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{int}\ numAssertsFailed;}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_query_data}{QueryData}}\ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{const}\ TestRunStats\ *\doxymbox{\hyperlink{structdoctest_1_1_query_data_ac8d3bef04b6d89d3eb87c3c895b42786}{run\_stats}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacedoctest_af58b86ee775413b2a4e6123092bf56f7}{TestCaseData}}\ **\doxymbox{\hyperlink{structdoctest_1_1_query_data_a0500f38626d22c848829af7eb61bc0d9}{data}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{structdoctest_1_1_query_data_af1033338fe975ae3c19b16452401230d}{num\_data}}\ =\ 0;}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}}\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ The\ constructor\ has\ to\ accept\ "{}const\ ContextOptions\&"{}\ as\ a\ single\ argument}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ which\ has\ most\ of\ the\ options\ for\ the\ run\ +\ a\ pointer\ to\ the\ stdout\ stream}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ Reporter(const\ ContextOptions\&\ in)}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ called\ when\ a\ query\ should\ be\ reported\ (listing\ test\ cases,\ printing\ the\ version,\ etc.)}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ae7e30d1c2cd332094c66d39bf3a85e52}{report\_query}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_query_data}{QueryData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ called\ when\ the\ whole\ test\ run\ starts}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a7f4a4b654726d4b266c91cc0e1569f96}{test\_run\_start}}()\ =\ 0;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ called\ when\ the\ whole\ test\ run\ ends\ (caching\ a\ pointer\ to\ the\ input\ doesn't\ make\ sense\ here)}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a610495b7caa29e36b5ea62bff62952ed}{test\_run\_end}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{TestRunStats}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ called\ when\ a\ test\ case\ is\ started\ (safe\ to\ cache\ a\ pointer\ to\ the\ input)}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_afa107df2d0230607e2f86f1876f48526}{test\_case\_start}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ called\ when\ a\ test\ case\ is\ reentered\ because\ of\ unfinished\ subcases\ (safe\ to\ cache\ a\ pointer\ to\ the\ input)}}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a46c2fe41e5fa3d6930a3cb26d81ed764}{test\_case\_reenter}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ called\ when\ a\ test\ case\ has\ ended}}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a43f8f19681dd5d42218ecb4fd935cda7}{test\_case\_end}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{CurrentTestCaseStats}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ called\ when\ an\ exception\ is\ thrown\ from\ the\ test\ case\ (or\ it\ crashes)}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a40b0cdf1ad59dabc736e35fde63d516f}{test\_case\_exception}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{TestCaseException}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ called\ whenever\ a\ subcase\ is\ entered\ (don't\ cache\ pointers\ to\ the\ input)}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a03ef82d6fb9afe8b0e3bbe24f28dd268}{subcase\_start}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ called\ whenever\ a\ subcase\ is\ exited\ (don't\ cache\ pointers\ to\ the\ input)}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a05196dd1a5f7e40e8c734cd2a37d4e1e}{subcase\_end}}()\ =\ 0;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ called\ for\ each\ assert\ (don't\ cache\ pointers\ to\ the\ input)}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a5bb54923eab233bb02f2fcfc178fa12a}{log\_assert}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{AssertData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{comment}{//\ called\ for\ each\ message\ (don't\ cache\ pointers\ to\ the\ input)}}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a2b2cb4f15aa7417d4903a0edc3147018}{log\_message}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_message_data}{MessageData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ called\ when\ a\ test\ case\ is\ skipped\ either\ because\ it\ doesn't\ pass\ the\ filters,}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{comment}{//\ has\ a\ skip\ decorator\ or\ isn't\ in\ the\ execution\ range\ (between\ first\ and\ last)}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ (safe\ to\ cache\ a\ pointer\ to\ the\ input)}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ab4ecfea9cd9582aad4a5e90e0c8ba45d}{test\_case\_skipped}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ =\ 0;}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_aa8cf27df6766dc9d9f1b8b990203c265}{DOCTEST\_DECLARE\_INTERFACE}}(\doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}})}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ can\ obtain\ all\ currently\ active\ contexts\ and\ stringify\ them\ if\ one\ wishes\ to\ do\ so}}
+\DoxyCodeLine{00101\ \ \ \ \ static\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_aafc10945b736a76a93282050d9d0ff55}{get\_num\_active\_contexts}}();}
+\DoxyCodeLine{00102\ \ \ \ \ static\ const\ \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope}{IContextScope}}\ *const\ *\doxymbox{\hyperlink{structdoctest_1_1_i_reporter_af535d2f4e0bcacbcc87e35994dd97586}{get\_active\_contexts}}();}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ can\ iterate\ through\ contexts\ which\ have\ been\ stringified\ automatically}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ in\ their\ destructors\ when\ an\ exception\ has\ been\ thrown}}
+\DoxyCodeLine{00106\ \ \ \ \ static\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_af4c8e8eadf0954c8f8f28cc8d77a7882}{get\_num\_stringified\_contexts}}();}
+\DoxyCodeLine{00107\ \ \ \ \ static\ const\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ *\doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ab71f787b3d18e5d6108f7c380dadd304}{get\_stringified\_contexts}}();}
+\DoxyCodeLine{00108\ \};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ namespace\ \doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00111\ \textcolor{keyword}{using\ }reporterCreatorFunc\ =\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}}\ *(*)(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{void}}
+\DoxyCodeLine{00114\ registerReporterImpl(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{int}\ prio,\ reporterCreatorFunc\ c,\ \textcolor{keywordtype}{bool}\ isReporter)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Reporter>}
+\DoxyCodeLine{00117\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}}\ *reporterCreator(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&o)\ \{}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ Reporter(o);}
+\DoxyCodeLine{00119\ \}}
+\DoxyCodeLine{00120\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Reporter>}
+\DoxyCodeLine{00123\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_a89a5a1fe86004e1f426f7bf0f08d97ea}{registerReporter}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{int}\ priority,\ \textcolor{keywordtype}{bool}\ isReporter)\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_abfc4121df0d9cb2b33316aeaa0795148}{detail::registerReporterImpl}}(name,\ priority,\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ac78a52271e895d8485356c4516a18685}{detail::reporterCreator<Reporter>}},\ isReporter);}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00126\ \}}
+\DoxyCodeLine{00127\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00130\ }
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_REPORTER}}
+
+\end{DoxyCode}

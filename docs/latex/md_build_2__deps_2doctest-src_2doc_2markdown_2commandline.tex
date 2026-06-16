@@ -1,0 +1,158 @@
+\chapter{Command line }
+\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2commandline}{}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2commandline}\index{Command line@{Command line}}
+\label{md_build_2__deps_2doctest-src_2doc_2markdown_2commandline_autotoc_md83}%
+\Hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2commandline_autotoc_md83}%
+
+
+{\bfseries{doctest}} works quite nicely without any command line options at all -\/ but for more control a bunch are available.
+
+{\bfseries{Query flags}} -\/ after the result is printed the program quits without executing any test cases (and if the framework is integrated into a client codebase which \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2main}{{\bfseries{supplies its own {\ttfamily main()} entry point}}}{0} -\/ the program should check the result of {\ttfamily should\+Exit()} method after calling {\ttfamily run()} on a {\ttfamily \doxylink{classdoctest_1_1_context}{doctest::\+\+Context}} object and should exit -\/ this is left up to the user).
+
+{\bfseries{Int/\+\+String options}} -\/ they require a value after the {\ttfamily =} sign -\/ without spaces! For example:\+ {\ttfamily -\/-\/order-\/by=rand}.
+
+{\bfseries{Bool options}} -\/ they expect {\ttfamily 1}/\+{\ttfamily yes}/\+{\ttfamily on}/\+{\ttfamily true} or {\ttfamily 0}/\+{\ttfamily no}/\+{\ttfamily off}/\+{\ttfamily false} after the {\ttfamily =} sign -\/ but they can also be used like flags and the {\ttfamily =value} part can be skipped -\/ then {\ttfamily true} is assumed.
+
+{\bfseries{Filters}} -\/ a comma-\/separated list of wildcards for matching values -\/ where {\ttfamily \texorpdfstring{$\ast$}{*}} means "{}match any sequence"{} and {\ttfamily ?} means "{}match any one character"{}. To pass patterns with intervals use {\ttfamily "{}"{}} like this:\+ {\ttfamily -\/-\/test-\/case="{}\texorpdfstring{$\ast$}{*}no sound\texorpdfstring{$\ast$}{*},vaguely named \doxylink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test} number ?"{}}. Patterns that contain a comma or a backslash can be escaped with {\ttfamily \textbackslash{}} (example:\+ {\ttfamily -\/-\/test-\/case=this\textbackslash{},\doxylink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}\textbackslash{},has\textbackslash{},commas\textbackslash{},and\textbackslash{},a\textbackslash{}\textbackslash{}\textbackslash{},backslash\textbackslash{},followed\textbackslash{},by\textbackslash{},a\textbackslash{},comma}). If a backslash is followed by neither {\ttfamily \textbackslash{}} nor {\ttfamily ,} it\textquotesingle{}s left as is, e.\+g. {\ttfamily -\/-\/test-\/case="{}Test that \textbackslash{} works correctly"{}}. Be careful:\+ your shell may use {\ttfamily \textbackslash{}} for escaping as well, so {\ttfamily \textbackslash{}} may actually get consumed by the shell instead of doctest.
+
+All the options can also be set with code (defaults/\+overrides) if the user \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2main}{{\bfseries{supplies the {\ttfamily main()} function}}}{0}.
+
+
+\begin{DoxyTable}{2}{}{}{1}
+\SetCell{bg=\tableheadbgcolor,font=\bfseries}Query Flags  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Description  \\
+{\ttfamily -\/?} ~~~ {\ttfamily -\/-\/help} {\ttfamily -\/h}  &Prints a help message listing all these flags/\+options  \\
+{\ttfamily -\/v} ~~~ {\ttfamily -\/-\/version}  &Prints the version of the {\bfseries{doctest}} framework  \\
+{\ttfamily -\/c} ~~~ {\ttfamily -\/-\/count}  &Prints the number of test cases matching the current filters (see below)  \\
+{\ttfamily -\/ltc} {\ttfamily -\/-\/list-\/test-\/cases}  &Lists all test cases by name which match the current filters (see below)  \\
+{\ttfamily -\/lts} {\ttfamily -\/-\/list-\/test-\/suites}  &Lists all test suites by name which have at least one test case matching the current filters (see below)  \\
+{\ttfamily -\/lr} {\ttfamily -\/-\/list-\/reporters}  &Lists all registered \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2reporters}{{\bfseries{reporters}}}{0}  \\
+{\bfseries{Int/\+\+String Options}}  &\DoxyHorRuler{1}
+  \\
+{\ttfamily -\/tc} ~ {\ttfamily -\/-\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Filters test cases based on their name. By default all test cases match but if a value is given to this filter like {\ttfamily -\/-\/test-\/case=\texorpdfstring{$\ast$}{*}math\texorpdfstring{$\ast$}{*},\texorpdfstring{$\ast$}{*}sound\texorpdfstring{$\ast$}{*}} then only test cases who match at least one of the patterns in the comma-\/separated list with wildcards will get executed/\+counted/\+listed  \\
+{\ttfamily -\/tce} {\ttfamily -\/-\/test-\/case-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as the {\ttfamily -\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} option but if any of the patterns in the comma-\/separated list of values matches -\/ then the test case is skipped  \\
+{\ttfamily -\/sf} ~ {\ttfamily -\/-\/source-\/file=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters based on the file in which test cases are written  \\
+{\ttfamily -\/sfe} {\ttfamily -\/-\/source-\/file-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters based on the file in which test cases are written  \\
+{\ttfamily -\/ts} ~ {\ttfamily -\/-\/test-\/suite=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters based on the test suite in which test cases are in  \\
+{\ttfamily -\/tse} {\ttfamily -\/-\/test-\/suite-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters based on the test suite in which test cases are in  \\
+{\ttfamily -\/sc} ~ {\ttfamily -\/-\/\doxylink{how__subcases__work_8cpp_a233512ea2462b6cbda8d6c6598a88c10}{subcase}=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters subcases based on their names. Does not filter test cases (they have to be executed for subcases to be discovered) so you might want to use this together with {\ttfamily -\/-\/test-\/case=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}. This will {\bfseries{not}} run any subcases within the selected subcase, however this behaviour will change in v2.\+6. See \#519 for details.  \\
+{\ttfamily -\/sce} {\ttfamily -\/-\/subcase-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &Same as {\ttfamily -\/-\/test-\/case-\/exclude=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}} but filters based on subcase names  \\
+{\ttfamily -\/r} {\ttfamily -\/-\/reporters=\texorpdfstring{$<$}{<}filters\texorpdfstring{$>$}{>}}  &List of \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2reporters}{{\bfseries{reporters}}}{0} to use (default is {\ttfamily console})  \\
+{\ttfamily -\/o} ~ {\ttfamily -\/-\/out=\texorpdfstring{$<$}{<}string\texorpdfstring{$>$}{>}}  &Output filename  \\
+{\ttfamily -\/ob} ~ {\ttfamily -\/-\/order-\/by=\texorpdfstring{$<$}{<}string\texorpdfstring{$>$}{>}}  &Test cases will be sorted before being executed either by {\bfseries{the file in which they are}} /\+ {\bfseries{the test suite they are in}} /\+ {\bfseries{their name}} /\+ {\bfseries{random}}. The possible values of {\ttfamily \texorpdfstring{$<$}{<}string\texorpdfstring{$>$}{>}} are {\ttfamily file}/\+{\ttfamily suite}/\+{\ttfamily name}/\+{\ttfamily rand}/\+{\ttfamily none}. The default is {\ttfamily file}. {\bfseries{NOTE:\+ the order produced by the {\ttfamily file}, {\ttfamily suite} and {\ttfamily name} options is compiler-\/dependent and might differ depending on the compiler used.}}  \\
+{\ttfamily -\/rs} ~ {\ttfamily -\/-\/rand-\/seed=\texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}}  &The seed for random ordering  \\
+{\ttfamily -\/f} ~~~ {\ttfamily -\/-\/first=\texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}}  &The {\bfseries{first}} test case to execute which passes the current filters -\/ for range-\/based execution -\/ see \href{../../examples/range_based_execution.py}{\texttt{{\bfseries{the example python script}}}}  \\
+{\ttfamily -\/l} ~~~ {\ttfamily -\/-\/last=\texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}}  &The {\bfseries{last}} test case to execute which passes the current filters -\/ for range-\/based execution -\/ see \href{../../examples/range_based_execution.py}{\texttt{{\bfseries{the example python script}}}}  \\
+{\ttfamily -\/aa} ~ {\ttfamily -\/-\/abort-\/after=\texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}}  &The testing framework will stop executing test cases/\+assertions after this many failed assertions. The default is 0 which means don\textquotesingle{}t stop at all. Note that the framework uses an exception to stop the current test case regardless of the level of the assert ({\ttfamily \doxylink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}/\+{\ttfamily \doxylink{doctest_8h_ad57835ba8f1bb419a865ada6bd011a85}{REQUIRE}}) -\/ so be careful with asserts in destructors...  \\
+{\ttfamily -\/scfl} {\ttfamily -\/-\/subcase-\/filter-\/levels=\texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}}  &Apply subcase filters only for the first {\ttfamily \texorpdfstring{$<$}{<}int\texorpdfstring{$>$}{>}} levels of nested subcases and just run the ones nested deeper. Default is a very high number which means {\itshape filter any subcase}  \\
+{\bfseries{Bool Options}}  &\DoxyHorRuler{1}
+  \\
+{\ttfamily -\/s} ~~~ {\ttfamily -\/-\/success=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &To include successful assertions in the output  \\
+{\ttfamily -\/cs} ~ {\ttfamily -\/-\/case-\/sensitive=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Filters being treated as case sensitive  \\
+{\ttfamily -\/e} ~~~ {\ttfamily -\/-\/exit=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Exits after the tests finish -\/ this is meaningful only when the client has \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2main}{{\bfseries{provided the {\ttfamily main()} entry point}}}{0} -\/ the program should check the {\ttfamily should\+Exit()} method after calling {\ttfamily run()} on a {\ttfamily \doxylink{classdoctest_1_1_context}{doctest::\+\+Context}} object and should exit -\/ this is left up to the user. The idea is to be able to execute just the tests in a client program and to not continue with its execution  \\
+{\ttfamily -\/d} ~ {\ttfamily -\/-\/duration=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Prints the time each test case took in seconds  \\
+{\ttfamily -\/m} ~ {\ttfamily -\/-\/minimal=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Only prints failing tests  \\
+{\ttfamily -\/q} ~ {\ttfamily -\/-\/quiet=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Does not print any output  \\
+{\ttfamily -\/nt} ~ {\ttfamily -\/-\/no-\/throw=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Skips \href{assertions.md\#exceptions}{\texttt{{\bfseries{exceptions-\/related assertion}}}} checks  \\
+{\ttfamily -\/ne} ~ {\ttfamily -\/-\/no-\/exitcode=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Always returns a successful exit code -\/ even if a test case has failed  \\
+{\ttfamily -\/nr} ~ {\ttfamily -\/-\/no-\/run=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Skips all runtime {\bfseries{doctest}} operations (except the test registering which happens before the program enters {\ttfamily \doxylink{how__exception__translators__work_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()}}). This is useful if the testing framework is integrated into a client codebase which has \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2main}{{\bfseries{provided the {\ttfamily main()} entry point}}}{0} and the user wants to skip running the tests and just use the program  \\
+{\ttfamily -\/ni} ~ {\ttfamily -\/-\/no-\/intro=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Omits the framework intro in the output  \\
+{\ttfamily -\/nv} ~ {\ttfamily -\/-\/no-\/version=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Omits the framework version in the output  \\
+{\ttfamily -\/nc} ~ {\ttfamily -\/-\/no-\/colors=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Disables colors in the output  \\
+{\ttfamily -\/fc} ~ {\ttfamily -\/-\/force-\/colors=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Forces the use of colors even when a tty cannot be detected  \\
+{\ttfamily -\/nb} ~ {\ttfamily -\/-\/no-\/breaks=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Disables breakpoints in debuggers when an assertion fails  \\
+{\ttfamily -\/ns} ~ {\ttfamily -\/-\/no-\/skip=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Don\textquotesingle{}t skip test cases marked as skip with a decorator  \\
+{\ttfamily -\/gfl} {\ttfamily -\/-\/gnu-\/file-\/line=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &{\ttfamily :\+n:\+} vs {\ttfamily (n):\+} for line numbers in output (gnu mode is usually for linux tools/\+\+IDEs and is with the {\ttfamily :\+} separator)  \\
+{\ttfamily -\/npf} {\ttfamily -\/-\/no-\/path-\/filenames=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Paths are removed from the output when a filename is printed -\/ useful if you want the same output from the testing framework on different environments  \\
+{\ttfamily -\/sfp} {\ttfamily -\/-\/strip-\/file-\/prefixes=\texorpdfstring{$<$}{<}string\texorpdfstring{$>$}{>}}  &Remove the longest matching one in \href{configuration.md\#doctest_config_options_file_prefix_separator}{\texttt{{\bfseries{a list of prefixes}}}} from any file path in the output -\/ similar to {\ttfamily -\/npf}, but can preserve some context by not removing the entire relative paths. Try:\+ {\ttfamily -\/-\/sfp=\$\{CMAKE\+\_\+\+SOURCE\+\_\+\+DIR\}/\+:\+\$\{CMAKE\+\_\+\+BINARY\+\_\+\+DIR\}/\+}  \\
+{\ttfamily -\/nln} {\ttfamily -\/-\/no-\/line-\/numbers=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Line numbers are replaced with {\ttfamily 0} in the output when a source location is printed -\/ useful if you want the same output from the testing framework even when test positions change within a source file  \\
+{\ttfamily -\/ndo} {\ttfamily -\/-\/no-\/debug-\/output=\texorpdfstring{$<$}{<}bool\texorpdfstring{$>$}{>}}  &Disables output in the debug console when a debugger is attached  \\
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~  &\\
+\end{DoxyTable}
+
+
+All the flags/\+options also come with a prefixed version (with {\ttfamily -\/-\/dt-\/} at the front by default) -\/ for example {\ttfamily -\/-\/version} can be used also with {\ttfamily -\/-\/dt-\/version} or {\ttfamily -\/-\/dt-\/v}.
+
+The default prefix is {\ttfamily -\/-\/dt-\/}, but this can be changed by setting the \href{configuration.md\#doctest_config_options_prefix}{\texttt{{\bfseries{{\ttfamily DOCTEST\+\_\+\+CONFIG\+\_\+\+OPTIONS\+\_\+\+PREFIX}}}}} define.
+
+All the unprefixed versions listed here can be disabled with the \href{configuration.md\#doctest_config_no_unprefixed_options}{\texttt{{\bfseries{{\ttfamily DOCTEST\+\_\+\+CONFIG\+\_\+\+NO\+\_\+\+UNPREFIXED\+\_\+\+OPTIONS}}}}} define.
+
+This is done for easy interoperability with client command line option handling when the testing framework is integrated within a client codebase -\/ all {\bfseries{doctest}} related flags/\+options can be prefixed so there are no clashes and so that the user can exclude everything starting with {\ttfamily -\/-\/dt-\/} from their option parsing.
+
+If there isn\textquotesingle{}t an option to exclude those starting with {\ttfamily -\/-\/dt-\/} then the {\ttfamily dt\+\_\+removed} helper class might help to filter them out:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_UNPREFIXED\_OPTIONS}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_IMPLEMENT}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{doctest_8h}{doctest.h}}"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{class\ }dt\_removed\ \{}
+\DoxyCodeLine{\ \ \ \ std::vector<const\ char\ *>\ vec;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keyword}{public}:}
+\DoxyCodeLine{\ \ \ \ dt\_removed(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **argv\_in)\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (;\ *argv\_in;\ ++argv\_in)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strncmp(*argv\_in,\ \textcolor{stringliteral}{"{}-\/-\/dt-\/"{}},\ strlen(\textcolor{stringliteral}{"{}-\/-\/dt-\/"{}}))\ !=\ 0)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vec.push\_back(*argv\_in);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ vec.push\_back(NULL);}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{int}\ argc()\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(vec.size())\ -\/\ 1;}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **argv()\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \&vec[0];}
+\DoxyCodeLine{\ \ \ \ \}\ \textcolor{comment}{//\ Note:\ non-\/const\ char\ **:}}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{examples_2all__features_2main_8cpp_a73df63ac35a69790a063a10e1dd1d7f0}{program}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **argv);}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{how__exception__translators__work_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **argv)\ \{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context}{doctest::Context}}\ context(argc,\ argv);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{int}\ test\_result\ =\ context.run();\ \textcolor{comment}{//\ run\ queries,\ or\ run\ tests\ unless\ -\/-\/no-\/run}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{if}\ (context.shouldExit())\ \textcolor{comment}{//\ honor\ query\ flags\ and\ -\/-\/exit}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ test\_result;}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ dt\_removed\ \doxymbox{\hyperlink{namespacebench_a608a03d270995ecd8974becbaa517116}{args}}(argv);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{int}\ app\_result\ =\ \doxymbox{\hyperlink{examples_2all__features_2main_8cpp_a73df63ac35a69790a063a10e1dd1d7f0}{program}}(\doxymbox{\hyperlink{namespacebench_a608a03d270995ecd8974becbaa517116}{args}}.argc(),\ \doxymbox{\hyperlink{namespacebench_a608a03d270995ecd8974becbaa517116}{args}}.argv());}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ test\_result\ +\ app\_result;\ \textcolor{comment}{//\ combine\ the\ 2\ results}}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{examples_2all__features_2main_8cpp_a73df63ac35a69790a063a10e1dd1d7f0}{program}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ **argv)\ \{}
+\DoxyCodeLine{\ \ \ \ printf(\textcolor{stringliteral}{"{}Program:\ \%d\ arguments\ received:\(\backslash\)n"{}},\ argc\ -\/\ 1);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{while}\ (*++argv)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}'\%s'\(\backslash\)n"{}},\ *argv);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ EXIT\_SUCCESS;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+When run like this:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{program.exe\ -\/-\/dt-\/test-\/case=math*\ -\/-\/my-\/option\ -\/s\ -\/-\/dt-\/no-\/breaks}
+
+\end{DoxyCode}
+
+
+Will output this:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{Program:\ 2\ arguments\ received:}
+\DoxyCodeLine{'-\/-\/my-\/option'}
+\DoxyCodeLine{'-\/s'}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+
+
+\href{readme.md\#reference}{\texttt{Home}}
+
+
+

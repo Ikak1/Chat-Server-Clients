@@ -1,0 +1,255 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+examples/\+all\+\_\+features/\+generators.cpp}
+\hypertarget{generators_8cpp}{}\label{generators_8cpp}\index{build/\_deps/doctest-\/src/examples/all\_features/generators.cpp@{build/\_deps/doctest-\/src/examples/all\_features/generators.cpp}}
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+{\ttfamily \+\#include "{}header.\+h"{}}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_acca96650713994a51c3deb8e4bdec43d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+END}} \doxymbox{\hyperlink{generators_8cpp_a55c3c6c1639176dbca855e3abbeea9de}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ single, two values"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ab06d5544d1c67879dbdf03b9cff4830f}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ single, three values"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ad97b0dfe94e77d6af79fea0af866b9ec}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ two generators, cartesian product"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_aceb8b5f84721b0cb13269e05c84e6f62}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ three generators"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_aa68d58f62a5f494088b6757417ede0d2}{TEST\+\_\+\+CASE}} ("{}GENERATE statements can depend on each other"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ad1f0c4d74f0d6cbc26d4579e4fea98ff}{TEST\+\_\+\+CASE}} ("{}multiple GENERATEs on a single line"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a032e7a8a6db2464ed72f37856c63acf5}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ double values"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a9b8452c551b0b92e4d51119df02b349d}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ const char\texorpdfstring{$\ast$}{*} values"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a2b8c653a7fb9ac809065e0e6b121fac7}{TEST\+\_\+\+CASE}} ("{}GENERATE + \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ basic interaction"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a8df635f9c170654ae5e7e32fee09f395}{TEST\+\_\+\+CASE}} ("{}GENERATE + nested SUBCASE"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a006a5d0af2aa750e8816895930072053}{TEST\+\_\+\+CASE}} ("{}two GENERATEs + SUBCASE"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a944ab9354a74a4572204fca467685988}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ custom struct type"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_af59026808932a1556c6b364e19965607}{TEST\+\_\+\+CASE}} ("{}GENERATE -\/ single value (degenerate case)"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a9318a3cb416e4d381c85998332e3f0ff}{TEST\+\_\+\+CASE}} ("{}GENERATE inside \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ single sibling"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a545e8019159d57ff9e1e6b290fc071ff}{TEST\+\_\+\+CASE}} ("{}GENERATE inside sibling SUBCASEs -\/ different counts"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a01ca3e9df993aae92d5cb6363fd5d4f6}{TEST\+\_\+\+CASE}} ("{}GENERATE inside \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ with nested child subcases"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a376769321b259fb25e006f1cb57d380c}{TEST\+\_\+\+CASE}} ("{}top-\/level \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} composes with \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} inside SUBCASE"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a7fe0a84abdfed8e53b29d50da01bbb4f}{TEST\+\_\+\+CASE}} ("{}top-\/level \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} + two sibling SUBCASEs each with GENERATE"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a6f7aa71759f5569110bd447745589ea9}{TEST\+\_\+\+CASE}} ("{}GENERATE at multiple nesting depths"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ad5109d0852919a6f352b45229b2c55ea}{TEST\+\_\+\+CASE}} ("{}nested \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} does not affect sibling SUBCASE"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ac8ebd4b3244d1ae22a1ec4cb5d1419f7}{TEST\+\_\+\+CASE}} ("{}all items are handled"{} \texorpdfstring{$\ast$}{*}doctest::\+expected\+\_\+failures(2))
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a6b3b033177ec6122e1dbe7f7556a919b}{TEST\+\_\+\+CASE}} ("{}failures continue cartesian iteration"{} \texorpdfstring{$\ast$}{*}doctest::\+expected\+\_\+failures(4))
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a5b18dac2a43fd326bdf6eeef63a2d90f}{TEST\+\_\+\+CASE}} ("{}GENERATE with fixed for loop"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a5dddfbcb09e2a06443f271480fca87fd}{TEST\+\_\+\+CASE}} ("{}GENERATE with dynamic loop"{})
+\item 
+\doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\+\_\+\+MSVC\+\_\+\+SUPPRESS\+\_\+\+WARNING\+\_\+\+POP}} \doxymbox{\hyperlink{generators_8cpp_a309feae956c06114ccb1b73da8bb58bf}{TEST\+\_\+\+CASE}} ("{}GENERATE with dynamic if"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a5e22e91fdacc6b73780d2d7337c2cb11}{TEST\+\_\+\+CASE}} ("{}stale generator depth does not create extra reruns"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a632f5ffa95b05ed7eeac0e336b66fc91}{TEST\+\_\+\+CASE}} ("{}GENERATE with dynamic switch"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_aef83231b6fb56371e98f9a88231ccaaa}{TEST\+\_\+\+CASE}} ("{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}}-\/case target"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_a8c4f9c4d0a69997cfeea7e37a7abaf5a}{TEST\+\_\+\+CASE}} ("{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}}-\/case excluded"{})
+\item 
+\doxymbox{\hyperlink{generators_8cpp_ad9f546a4183321101ad2022ec80025c8}{TEST\+\_\+\+CASE}} ("{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_a233512ea2462b6cbda8d6c6598a88c10}{subcase}} target"{})
+\end{DoxyCompactItemize}
+
+
+\label{generators_8cpp_doc-func-members}
+\Hypertarget{generators_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{generators_8cpp_ac8ebd4b3244d1ae22a1ec4cb5d1419f7}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ac8ebd4b3244d1ae22a1ec4cb5d1419f7} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}all items are handled"{} \texorpdfstring{$\ast$}{*}}]{doctest::\+expected\+\_\+failures}{2}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a6b3b033177ec6122e1dbe7f7556a919b}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a6b3b033177ec6122e1dbe7f7556a919b} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}failures continue cartesian iteration"{} \texorpdfstring{$\ast$}{*}}]{doctest::\+expected\+\_\+failures}{4}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a8df635f9c170654ae5e7e32fee09f395}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a8df635f9c170654ae5e7e32fee09f395} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE + nested SUBCASE"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a2b8c653a7fb9ac809065e0e6b121fac7}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a2b8c653a7fb9ac809065e0e6b121fac7} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE + \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ basic interaction"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a9b8452c551b0b92e4d51119df02b349d}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a9b8452c551b0b92e4d51119df02b349d} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ const char\texorpdfstring{$\ast$}{*} values"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a944ab9354a74a4572204fca467685988}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a944ab9354a74a4572204fca467685988} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ custom struct type"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a032e7a8a6db2464ed72f37856c63acf5}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [7/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a032e7a8a6db2464ed72f37856c63acf5} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ double values"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_af59026808932a1556c6b364e19965607}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [8/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_af59026808932a1556c6b364e19965607} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ single value (degenerate case)"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_ab06d5544d1c67879dbdf03b9cff4830f}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [9/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ab06d5544d1c67879dbdf03b9cff4830f} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/}]{single}{, }\item[{three values"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a55c3c6c1639176dbca855e3abbeea9de}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [10/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a55c3c6c1639176dbca855e3abbeea9de} 
+\doxymbox{\hyperlink{doctest_8h_acca96650713994a51c3deb8e4bdec43d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+END}} TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/}]{single}{, }\item[{two values"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_aceb8b5f84721b0cb13269e05c84e6f62}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [11/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_aceb8b5f84721b0cb13269e05c84e6f62} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ three generators"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_ad97b0dfe94e77d6af79fea0af866b9ec}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [12/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ad97b0dfe94e77d6af79fea0af866b9ec} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE -\/ two}]{generators}{, }\item[{cartesian product"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a6f7aa71759f5569110bd447745589ea9}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [13/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a6f7aa71759f5569110bd447745589ea9} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE at multiple nesting depths"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_ad9f546a4183321101ad2022ec80025c8}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [14/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ad9f546a4183321101ad2022ec80025c8} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_a233512ea2462b6cbda8d6c6598a88c10}{subcase}} target"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a8c4f9c4d0a69997cfeea7e37a7abaf5a}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [15/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a8c4f9c4d0a69997cfeea7e37a7abaf5a} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}}-\/case excluded"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_aef83231b6fb56371e98f9a88231ccaaa}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [16/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_aef83231b6fb56371e98f9a88231ccaaa} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE filter \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}}-\/case target"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a545e8019159d57ff9e1e6b290fc071ff}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [17/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a545e8019159d57ff9e1e6b290fc071ff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE inside sibling SUBCASEs -\/ different counts"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a9318a3cb416e4d381c85998332e3f0ff}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [18/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a9318a3cb416e4d381c85998332e3f0ff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE inside \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ single sibling"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a01ca3e9df993aae92d5cb6363fd5d4f6}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [19/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a01ca3e9df993aae92d5cb6363fd5d4f6} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE inside \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} -\/ with nested child subcases"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_aa68d58f62a5f494088b6757417ede0d2}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [20/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_aa68d58f62a5f494088b6757417ede0d2} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE statements can depend on each other"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a309feae956c06114ccb1b73da8bb58bf}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [21/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a309feae956c06114ccb1b73da8bb58bf} 
+\doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\+\_\+\+MSVC\+\_\+\+SUPPRESS\+\_\+\+WARNING\+\_\+\+POP}} TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE with dynamic if"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a5dddfbcb09e2a06443f271480fca87fd}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [22/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a5dddfbcb09e2a06443f271480fca87fd} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE with dynamic loop"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a632f5ffa95b05ed7eeac0e336b66fc91}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [23/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a632f5ffa95b05ed7eeac0e336b66fc91} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE with dynamic switch"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a5b18dac2a43fd326bdf6eeef63a2d90f}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [24/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a5b18dac2a43fd326bdf6eeef63a2d90f} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}GENERATE with fixed for loop"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_ad1f0c4d74f0d6cbc26d4579e4fea98ff}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [25/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ad1f0c4d74f0d6cbc26d4579e4fea98ff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}multiple GENERATEs on a single line"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_ad5109d0852919a6f352b45229b2c55ea}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [26/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_ad5109d0852919a6f352b45229b2c55ea} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}nested \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} does not affect sibling SUBCASE"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a5e22e91fdacc6b73780d2d7337c2cb11}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [27/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a5e22e91fdacc6b73780d2d7337c2cb11} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}stale generator depth does not create extra reruns"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a7fe0a84abdfed8e53b29d50da01bbb4f}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [28/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a7fe0a84abdfed8e53b29d50da01bbb4f} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}top-\/level \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} + two sibling SUBCASEs each with GENERATE"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a376769321b259fb25e006f1cb57d380c}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [29/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a376769321b259fb25e006f1cb57d380c} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}top-\/level \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} composes with \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} inside SUBCASE"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{generators_8cpp_a006a5d0af2aa750e8816895930072053}\index{generators.cpp@{generators.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!generators.cpp@{generators.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [30/30]}}
+{\footnotesize\ttfamily \label{generators_8cpp_a006a5d0af2aa750e8816895930072053} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}two GENERATEs + SUBCASE"{}}]{}{}\end{DoxyParamCaption})}
+

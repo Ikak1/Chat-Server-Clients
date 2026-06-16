@@ -1,0 +1,124 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+utility.h}
+\hypertarget{utility_8h}{}\label{utility_8h}\index{build/\_deps/doctest-\/src/doctest/parts/public/utility.h@{build/\_deps/doctest-\/src/doctest/parts/public/utility.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+config.\+h"{}}\newline
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_aa8cf27df6766dc9d9f1b8b990203c265}{DOCTEST\+\_\+\+DECLARE\+\_\+\+INTERFACE}}(name)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_a4a76c2cf20cc8c6a5fb4ce3c3689a104}{DOCTEST\+\_\+\+DEFINE\+\_\+\+INTERFACE}}(name)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_ad93c36a4e8bf5728aa1143e3a8fe4da4}{DOCTEST\+\_\+\+COUNTER}}~\+\_\+\+\_\+\+LINE\+\_\+\+\_\+
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_a3e1308af156afd15b2abde1ebe778421}{DOCTEST\+\_\+\+CAT\+\_\+\+IMPL}}(s1,  s2)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_aa13d3659f8aef0e4de7eab8eb5a70888}{DOCTEST\+\_\+\+CAT}}(s1,  s2)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_ac2799231daab4b10ca221f997ef94981}{DOCTEST\+\_\+\+ANONYMOUS}}(x)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(x)
+\item 
+\+\#define \doxymbox{\hyperlink{utility_8h_a14d41f3ce8df5419a66ac0c8bdf33b0d}{DOCTEST\+\_\+\+GLOBAL\+\_\+\+NO\+\_\+\+WARNINGS}}(var, ...)
+\end{DoxyCompactItemize}
+
+
+\label{utility_8h_doc-define-members}
+\Hypertarget{utility_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{utility_8h_ac2799231daab4b10ca221f997ef94981}\index{utility.h@{utility.h}!DOCTEST\_ANONYMOUS@{DOCTEST\_ANONYMOUS}}
+\index{DOCTEST\_ANONYMOUS@{DOCTEST\_ANONYMOUS}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_ANONYMOUS}{DOCTEST\_ANONYMOUS}}
+{\footnotesize\ttfamily \label{utility_8h_ac2799231daab4b10ca221f997ef94981} 
+\+\#define DOCTEST\+\_\+\+ANONYMOUS(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_aa13d3659f8aef0e4de7eab8eb5a70888}{DOCTEST\_CAT}}(x,\ \doxymbox{\hyperlink{doctest_8h_ad93c36a4e8bf5728aa1143e3a8fe4da4}{DOCTEST\_COUNTER}})}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_aa13d3659f8aef0e4de7eab8eb5a70888}\index{utility.h@{utility.h}!DOCTEST\_CAT@{DOCTEST\_CAT}}
+\index{DOCTEST\_CAT@{DOCTEST\_CAT}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CAT}{DOCTEST\_CAT}}
+{\footnotesize\ttfamily \label{utility_8h_aa13d3659f8aef0e4de7eab8eb5a70888} 
+\+\#define DOCTEST\+\_\+\+CAT(\begin{DoxyParamCaption}\item[{}]{s1}{, }\item[{}]{s2}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a3e1308af156afd15b2abde1ebe778421}{DOCTEST\_CAT\_IMPL}}(s1,\ s2)}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_a3e1308af156afd15b2abde1ebe778421}\index{utility.h@{utility.h}!DOCTEST\_CAT\_IMPL@{DOCTEST\_CAT\_IMPL}}
+\index{DOCTEST\_CAT\_IMPL@{DOCTEST\_CAT\_IMPL}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CAT\_IMPL}{DOCTEST\_CAT\_IMPL}}
+{\footnotesize\ttfamily \label{utility_8h_a3e1308af156afd15b2abde1ebe778421} 
+\+\#define DOCTEST\+\_\+\+CAT\+\_\+\+IMPL(\begin{DoxyParamCaption}\item[{}]{s1}{, }\item[{}]{s2}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{s1\#\#s2}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_ad93c36a4e8bf5728aa1143e3a8fe4da4}\index{utility.h@{utility.h}!DOCTEST\_COUNTER@{DOCTEST\_COUNTER}}
+\index{DOCTEST\_COUNTER@{DOCTEST\_COUNTER}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_COUNTER}{DOCTEST\_COUNTER}}
+{\footnotesize\ttfamily \label{utility_8h_ad93c36a4e8bf5728aa1143e3a8fe4da4} 
+\+\#define DOCTEST\+\_\+\+COUNTER~\+\_\+\+\_\+\+LINE\+\_\+\+\_\+}
+
+\Hypertarget{utility_8h_aa8cf27df6766dc9d9f1b8b990203c265}\index{utility.h@{utility.h}!DOCTEST\_DECLARE\_INTERFACE@{DOCTEST\_DECLARE\_INTERFACE}}
+\index{DOCTEST\_DECLARE\_INTERFACE@{DOCTEST\_DECLARE\_INTERFACE}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_DECLARE\_INTERFACE}{DOCTEST\_DECLARE\_INTERFACE}}
+{\footnotesize\ttfamily \label{utility_8h_aa8cf27df6766dc9d9f1b8b990203c265} 
+\+\#define DOCTEST\+\_\+\+DECLARE\+\_\+\+INTERFACE(\begin{DoxyParamCaption}\item[{}]{name}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{virtual}\ \string~name();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{name()\ =\ \textcolor{keywordflow}{default};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{name(\textcolor{keyword}{const}\ name\ \&)\ =\ \textcolor{keyword}{delete};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{name(name\ \&\&)\ =\ \textcolor{keyword}{delete};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{name\ \&operator=(\textcolor{keyword}{const}\ name\ \&)\ =\ \textcolor{keyword}{delete};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{name\ \&operator=(name\ \&\&)\ =\ \textcolor{keyword}{delete};}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_a4a76c2cf20cc8c6a5fb4ce3c3689a104}\index{utility.h@{utility.h}!DOCTEST\_DEFINE\_INTERFACE@{DOCTEST\_DEFINE\_INTERFACE}}
+\index{DOCTEST\_DEFINE\_INTERFACE@{DOCTEST\_DEFINE\_INTERFACE}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_DEFINE\_INTERFACE}{DOCTEST\_DEFINE\_INTERFACE}}
+{\footnotesize\ttfamily \label{utility_8h_a4a76c2cf20cc8c6a5fb4ce3c3689a104} 
+\+\#define DOCTEST\+\_\+\+DEFINE\+\_\+\+INTERFACE(\begin{DoxyParamCaption}\item[{}]{name}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{name::\string~name()\ =\ \textcolor{keywordflow}{default};}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_a14d41f3ce8df5419a66ac0c8bdf33b0d}\index{utility.h@{utility.h}!DOCTEST\_GLOBAL\_NO\_WARNINGS@{DOCTEST\_GLOBAL\_NO\_WARNINGS}}
+\index{DOCTEST\_GLOBAL\_NO\_WARNINGS@{DOCTEST\_GLOBAL\_NO\_WARNINGS}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_GLOBAL\_NO\_WARNINGS}{DOCTEST\_GLOBAL\_NO\_WARNINGS}}
+{\footnotesize\ttfamily \label{utility_8h_a14d41f3ce8df5419a66ac0c8bdf33b0d} 
+\+\#define DOCTEST\+\_\+\+GLOBAL\+\_\+\+NO\+\_\+\+WARNINGS(\begin{DoxyParamCaption}\item[{}]{var}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_aeffeb8afb2053d165c856f4ee520b62b}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH}}(\textcolor{stringliteral}{"{}-\/Wglobal-\/constructors"{}})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ var\ =\ doctest::detail::consume(\&var,\ \_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a569dfd3f8dfae352f35e8f62aadbdbc4}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}}
+
+\end{DoxyCode}
+\Hypertarget{utility_8h_af2901cafb023c57fb672ccb1bf14f2eb}\index{utility.h@{utility.h}!DOCTEST\_REF\_WRAP@{DOCTEST\_REF\_WRAP}}
+\index{DOCTEST\_REF\_WRAP@{DOCTEST\_REF\_WRAP}!utility.h@{utility.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_REF\_WRAP}{DOCTEST\_REF\_WRAP}}
+{\footnotesize\ttfamily \label{utility_8h_af2901cafb023c57fb672ccb1bf14f2eb} 
+\+\#define DOCTEST\+\_\+\+REF\+\_\+\+WRAP(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{x\ \&}
+
+\end{DoxyCode}

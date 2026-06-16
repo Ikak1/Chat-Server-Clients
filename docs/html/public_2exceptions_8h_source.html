@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Исходный файл build/_deps/doctest-src/doctest/parts/public/exceptions.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('public_2exceptions_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">exceptions.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="public_2exceptions_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef DOCTEST_PARTS_PUBLIC_EXCEPTIONS</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define DOCTEST_PARTS_PUBLIC_EXCEPTIONS</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">doctest/parts/public/config.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="type_8h.html">doctest/parts/public/assert/type.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><a class="code hl_define" href="doctest_8h.html#af92650e5f38f81445375a992252c4640">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</a></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef DOCTEST_CONFIG_DISABLE</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedoctest.html">doctest</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedoctest_1_1detail.html">detail</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">struct </span><a class="code hl_define" href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a> <a class="code hl_struct" href="structdoctest_1_1detail_1_1_test_failure_exception.html">TestFailureException</a> {};</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><a class="code hl_define" href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacedoctest_1_1detail.html#acec9ff072dd86af95225a8beb9c57298">checkIfShouldThrow</a>(<a class="code hl_enumeration" href="namespacedoctest_1_1assert_type.html#ae1bb5bed722f34f1c38b83cb19d326d3">assertType::Enum</a> at);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#ifndef DOCTEST_CONFIG_NO_EXCEPTIONS</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><a class="code hl_define" href="doctest_8h.html#a4ef00bd4c0653f31a2e60e5e5f2fcf10">DOCTEST_NORETURN</a></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#endif </span><span class="comment">// DOCTEST_CONFIG_NO_EXCEPTIONS</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><a class="code hl_define" href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a> <span class="keywordtype">void</span> <a class="code hl_function" href="namespacedoctest_1_1detail.html#aa6d6d86f1d67ee19d93d92af9ff09b71">throwException</a>();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>} <span class="comment">// namespace detail</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>} <span class="comment">// namespace doctest</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#endif </span><span class="comment">// DOCTEST_CONFIG_DISABLE</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><a class="code hl_define" href="doctest_8h.html#a6dc2d5f1a9c42727f102d6b3483265c8">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP</a></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#endif </span><span class="comment">// DOCTEST_PARTS_PUBLIC_EXCEPTIONS</span></div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div></div>
+<div class="ttc" id="adoctest_8h_html_a4ef00bd4c0653f31a2e60e5e5f2fcf10"><div class="ttname"><a href="doctest_8h.html#a4ef00bd4c0653f31a2e60e5e5f2fcf10">DOCTEST_NORETURN</a></div><div class="ttdeci">#define DOCTEST_NORETURN</div><div class="ttdef"><b>Определения</b> doctest.h:465</div></div>
+<div class="ttc" id="adoctest_8h_html_a6dc2d5f1a9c42727f102d6b3483265c8"><div class="ttname"><a href="doctest_8h.html#a6dc2d5f1a9c42727f102d6b3483265c8">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP</a></div><div class="ttdeci">#define DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP</div><div class="ttdef"><b>Определения</b> doctest.h:240</div></div>
+<div class="ttc" id="adoctest_8h_html_a9c16ffc635ec47f07797d21ede26b1a5"><div class="ttname"><a href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a></div><div class="ttdeci">#define DOCTEST_INTERFACE</div><div class="ttdef"><b>Определения</b> doctest.h:426</div></div>
+<div class="ttc" id="adoctest_8h_html_af92650e5f38f81445375a992252c4640"><div class="ttname"><a href="doctest_8h.html#af92650e5f38f81445375a992252c4640">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</a></div><div class="ttdeci">#define DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</div><div class="ttdef"><b>Определения</b> doctest.h:228</div></div>
+<div class="ttc" id="anamespacedoctest_1_1assert_type_html_ae1bb5bed722f34f1c38b83cb19d326d3"><div class="ttname"><a href="namespacedoctest_1_1assert_type.html#ae1bb5bed722f34f1c38b83cb19d326d3">doctest::assertType::Enum</a></div><div class="ttdeci">Enum</div><div class="ttdef"><b>Определения</b> doctest.h:1532</div></div>
+<div class="ttc" id="anamespacedoctest_1_1detail_html"><div class="ttname"><a href="namespacedoctest_1_1detail.html">doctest::detail</a></div><div class="ttdef"><b>Определения</b> doctest.h:578</div></div>
+<div class="ttc" id="anamespacedoctest_1_1detail_html_aa6d6d86f1d67ee19d93d92af9ff09b71"><div class="ttname"><a href="namespacedoctest_1_1detail.html#aa6d6d86f1d67ee19d93d92af9ff09b71">doctest::detail::throwException</a></div><div class="ttdeci">DOCTEST_INTERFACE void throwException()</div><div class="ttdef"><b>Определения</b> exceptions.cpp:23</div></div>
+<div class="ttc" id="anamespacedoctest_1_1detail_html_acec9ff072dd86af95225a8beb9c57298"><div class="ttname"><a href="namespacedoctest_1_1detail.html#acec9ff072dd86af95225a8beb9c57298">doctest::detail::checkIfShouldThrow</a></div><div class="ttdeci">DOCTEST_INTERFACE bool checkIfShouldThrow(assertType::Enum at)</div><div class="ttdef"><b>Определения</b> exceptions.cpp:11</div></div>
+<div class="ttc" id="anamespacedoctest_html"><div class="ttname"><a href="namespacedoctest.html">doctest</a></div><div class="ttdef"><b>Определения</b> doctest.h:577</div></div>
+<div class="ttc" id="astructdoctest_1_1detail_1_1_test_failure_exception_html"><div class="ttname"><a href="structdoctest_1_1detail_1_1_test_failure_exception.html">doctest::detail::TestFailureException</a></div><div class="ttdef"><b>Определения</b> doctest.h:2563</div></div>
+<div class="ttc" id="atype_8h_html"><div class="ttname"><a href="type_8h.html">type.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_6bfdab46f014b848d1179c5936885fe7.html">public</a></li><li class="navelem"><a href="public_2exceptions_8h.html">exceptions.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

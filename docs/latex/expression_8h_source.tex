@@ -1,0 +1,181 @@
+\doxysection{expression.\+h}
+\hypertarget{expression_8h_source}{}\label{expression_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/expression.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/expression.h}}
+\doxymbox{\hyperlink{expression_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_EXPRESSION}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_EXPRESSION}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{result_8h}{doctest/parts/public/assert/result.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{type_8h}{doctest/parts/public/assert/type.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{options_8h}{doctest/parts/public/context/options.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ \&\&\ DOCTEST\_CLANG\ <\ DOCTEST\_COMPILER(3,\ 6,\ 0)}}
+\DoxyCodeLine{00017\ \doxymbox{\hyperlink{doctest_8h_aeffeb8afb2053d165c856f4ee520b62b}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH}}(\textcolor{stringliteral}{"{}-\/Wunused-\/comparison"{}})}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ This\ will\ check\ if\ there\ is\ any\ way\ it\ could\ find\ a\ operator\ like\ member\ or\ friend\ and\ uses\ it.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ If\ not\ it\ doesn't\ find\ the\ operator\ or\ if\ the\ operator\ at\ global\ scope\ is\ defined\ after}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ this\ template,\ the\ template\ won't\ be\ instantiated\ due\ to\ SFINAE.\ Once\ the\ template\ is\ not}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ instantiated\ it\ can\ look\ for\ global\ operator\ using\ normal\ conversions.}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#ifdef\ \_\_NVCC\_\_}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ SFINAE\_OP(ret,\ op)\ ret}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ SFINAE\_OP(ret,\ op)\ decltype((void)(doctest::detail::declval<L>()\ op\ doctest::detail::declval<R>()),\ ret\{\})}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON(op,\ op\_str,\ op\_macro)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\ \ \ \ }\textcolor{comment}{/*\ NOLINTBEGIN(cppcoreguidelines-\/missing-\/std-\/forward)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_NOINLINE\ SFINAE\_OP(Result,\ op)\ operator\ op(R\ \&\&rhs)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ bool\ res\ =\ op\_macro(doctest::detail::forward<const\ L>(lhs),\ doctest::detail::forward<R>(rhs));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (m\_at\ \&\ assertType::is\_false)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ res\ =\ !res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ if\ (!res\ ||\ doctest::getContextOptions()-\/>success)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ return\ Result(res,\ stringifyBinaryExpr(lhs,\ op\_str,\ rhs));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ Result(res);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\ \ \ \ }\textcolor{comment}{/*\ NOLINTEND(cppcoreguidelines-\/missing-\/std-\/forward)\ */}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_COMPARISON\_WARNING\_SUPPRESSION}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \doxymbox{\hyperlink{doctest_8h_a628491cf2971a026350d5401986bf6d3}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_PUSH}}}
+\DoxyCodeLine{00046\ \doxymbox{\hyperlink{doctest_8h_abfc21b2dc3aad9632b9e2689f468646c}{DOCTEST\_CLANG\_SUPPRESS\_WARNING}}(\textcolor{stringliteral}{"{}-\/Wsign-\/conversion"{}})}
+\DoxyCodeLine{00047\ \doxymbox{\hyperlink{doctest_8h_abfc21b2dc3aad9632b9e2689f468646c}{DOCTEST\_CLANG\_SUPPRESS\_WARNING}}(\textcolor{stringliteral}{"{}-\/Wsign-\/compare"{}})}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ DOCTEST\_CLANG\_SUPPRESS\_WARNING("{}-\/Wdouble-\/promotion"{})}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ DOCTEST\_CLANG\_SUPPRESS\_WARNING("{}-\/Wconversion"{})}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ DOCTEST\_CLANG\_SUPPRESS\_WARNING("{}-\/Wfloat-\/equal"{})}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \doxymbox{\hyperlink{doctest_8h_a8015d10af2883db80a955ce0d523886d}{DOCTEST\_GCC\_SUPPRESS\_WARNING\_PUSH}}}
+\DoxyCodeLine{00053\ \doxymbox{\hyperlink{doctest_8h_a361747fc17fa1c6609c3cc939b4fc983}{DOCTEST\_GCC\_SUPPRESS\_WARNING}}(\textcolor{stringliteral}{"{}-\/Wsign-\/conversion"{}})}
+\DoxyCodeLine{00054\ \doxymbox{\hyperlink{doctest_8h_a361747fc17fa1c6609c3cc939b4fc983}{DOCTEST\_GCC\_SUPPRESS\_WARNING}}(\textcolor{stringliteral}{"{}-\/Wsign-\/compare"{}})}
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ DOCTEST\_GCC\_SUPPRESS\_WARNING("{}-\/Wdouble-\/promotion"{})}}
+\DoxyCodeLine{00056\ \textcolor{comment}{//\ DOCTEST\_GCC\_SUPPRESS\_WARNING("{}-\/Wconversion"{})}}
+\DoxyCodeLine{00057\ \textcolor{comment}{//\ DOCTEST\_GCC\_SUPPRESS\_WARNING("{}-\/Wfloat-\/equal"{})}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \doxymbox{\hyperlink{doctest_8h_aec6d713a9dde361b8e68afe78c5bf3cf}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_PUSH}}}
+\DoxyCodeLine{00060\ \textcolor{comment}{//\ https://stackoverflow.com/questions/39479163\ what's\ the\ difference\ between\ 4018\ and\ 4389}}
+\DoxyCodeLine{00061\ \doxymbox{\hyperlink{doctest_8h_ac5c55a5916aeff43fc7c2b61a41bcd88}{DOCTEST\_MSVC\_SUPPRESS\_WARNING}}(4388)\ \textcolor{comment}{//\ signed/unsigned\ mismatch}}
+\DoxyCodeLine{00062\ \doxymbox{\hyperlink{doctest_8h_ac5c55a5916aeff43fc7c2b61a41bcd88}{DOCTEST\_MSVC\_SUPPRESS\_WARNING}}(4389)\ \textcolor{comment}{//\ 'operator'\ :\ signed/unsigned\ mismatch}}
+\DoxyCodeLine{00063\ \doxymbox{\hyperlink{doctest_8h_ac5c55a5916aeff43fc7c2b61a41bcd88}{DOCTEST\_MSVC\_SUPPRESS\_WARNING}}(4018)\ \textcolor{comment}{//\ 'expression'\ :\ signed/unsigned\ mismatch}}
+\DoxyCodeLine{00064\ \textcolor{comment}{//\ DOCTEST\_MSVC\_SUPPRESS\_WARNING(4805)\ //\ 'operation'\ :\ unsafe\ mix\ of\ type\ 'type'\ and\ type\ 'type'\ in}}
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ operation}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_COMPARISON\_WARNING\_SUPPRESSION}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L>}
+\DoxyCodeLine{00070\ \textcolor{keyword}{struct\ }Expression\_lhs\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ L\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab9a46f4dcddaea288b56f8247d9d9886}{lhs}};}
+\DoxyCodeLine{00072\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_a38ccbab9077915fdd2e7f8ae9f008a71}{m\_at}};}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/rvalue-\/reference-\/param-\/not-\/moved)}}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab5d05d371e81dd7724592174afbfeba1}{Expression\_lhs}}(L\ \&\&in,\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ at)}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab9a46f4dcddaea288b56f8247d9d9886}{lhs}}(static\_cast<L\ \&\&>(in)),\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_a38ccbab9077915fdd2e7f8ae9f008a71}{m\_at}}(at)\ \{\}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\_NOINLINE}}\ \textcolor{keyword}{operator}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{Result}}()\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ this\ is\ needed\ only\ for\ MSVC\ 2015}}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4800)\ \textcolor{comment}{//\ 'int':\ forcing\ value\ to\ bool}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ res\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{bool}\textcolor{keyword}{>}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab9a46f4dcddaea288b56f8247d9d9886}{lhs}});\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT(bugprone-\/non-\/zero-\/enum-\/to-\/bool-\/conversion)}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_a38ccbab9077915fdd2e7f8ae9f008a71}{m\_at}}\ \&\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3a812e83ede566e134017f41d5c72b2ac5}{assertType::is\_false}})\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ res\ =\ !res;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!res\ ||\ \doxymbox{\hyperlink{namespacedoctest_a13c02a469cfc2264d547fc0fc3a55569}{getContextOptions}}()-\/>success)\ \{}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{res,\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab9a46f4dcddaea288b56f8247d9d9886}{lhs}}))\};}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{res\};}
+\DoxyCodeLine{00091\ \ \ \ \ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{/*\ This\ is\ required\ for\ user-\/defined\ conversions\ from\ Expression\_lhs\ to\ L\ */}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{operator}\ L()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs_ab9a46f4dcddaea288b56f8247d9d9886}{lhs}};}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00099\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(==,\ \textcolor{stringliteral}{"{}\ ==\ "{}},\ \doxymbox{\hyperlink{doctest_8h_affded31d2dc937d95785e3d17332765b}{DOCTEST\_CMP\_EQ}})}
+\DoxyCodeLine{00100\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(!=,\ \textcolor{stringliteral}{"{}\ !=\ "{}},\ \doxymbox{\hyperlink{doctest_8h_a4848f1d467fb5ef1dae4f31d56b8760a}{DOCTEST\_CMP\_NE}})}
+\DoxyCodeLine{00101\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(>,\ \ \textcolor{stringliteral}{"{}\ >\ \ "{}},\ \doxymbox{\hyperlink{doctest_8h_a6cd6ec78f910453372adbdca54d28e96}{DOCTEST\_CMP\_GT}})}
+\DoxyCodeLine{00102\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(<,\ \ \textcolor{stringliteral}{"{}\ <\ \ "{}},\ \doxymbox{\hyperlink{doctest_8h_ad17ac1cc3242c45a461b1364c13cde55}{DOCTEST\_CMP\_LT}})}
+\DoxyCodeLine{00103\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(>=,\ \textcolor{stringliteral}{"{}\ >=\ "{}},\ \doxymbox{\hyperlink{doctest_8h_a8d05cc6960a068bd84bc215d98112973}{DOCTEST\_CMP\_GE}})}
+\DoxyCodeLine{00104\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}(<=,\ \textcolor{stringliteral}{"{}\ <=\ "{}},\ \doxymbox{\hyperlink{doctest_8h_a324adcbcbb7e31481c2f619a5a0d5a56}{DOCTEST\_CMP\_LE}})}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ forbidding\ some\ expressions\ based\ on\ this\ table:}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ https://en.cppreference.com/w/cpp/language/operator\_precedence}}
+\DoxyCodeLine{00109\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \&)}
+\DoxyCodeLine{00110\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \string^)}
+\DoxyCodeLine{00111\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ |)}
+\DoxyCodeLine{00112\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \&\&)}
+\DoxyCodeLine{00113\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ ||)}
+\DoxyCodeLine{00114\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ =)}
+\DoxyCodeLine{00115\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ +=)}
+\DoxyCodeLine{00116\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ -\/=)}
+\DoxyCodeLine{00117\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ *=)}
+\DoxyCodeLine{00118\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ /=)}
+\DoxyCodeLine{00119\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \%=)}
+\DoxyCodeLine{00120\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ <<=)}
+\DoxyCodeLine{00121\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ >>=)}
+\DoxyCodeLine{00122\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \&=)}
+\DoxyCodeLine{00123\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ \string^=)}
+\DoxyCodeLine{00124\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ |=)}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{comment}{//\ these\ 2\ are\ unfortunate\ because\ they\ should\ be\ allowed\ -\/\ they\ have\ higher\ precedence\ over\ the}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ comparisons,\ but\ the\ ExpressionDecomposer\ class\ uses\ the\ left\ shift\ operator\ to\ capture\ the}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ left\ operand\ of\ the\ binary\ expression...}}
+\DoxyCodeLine{00128\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ <<)}
+\DoxyCodeLine{00129\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\_FORBIT\_EXPRESSION}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs}},\ >>)}
+\DoxyCodeLine{00130\ \};}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_COMPARISON\_WARNING\_SUPPRESSION}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \doxymbox{\hyperlink{doctest_8h_a569dfd3f8dfae352f35e8f62aadbdbc4}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00135\ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00136\ \doxymbox{\hyperlink{namespace_d_o_c_t_e_s_t___g_c_c___s_u_p_p_r_e_s_s___w_a_r_n_i_n_g___p_o_p}{DOCTEST\_GCC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_COMPARISON\_WARNING\_SUPPRESSION}}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ \&\&\ DOCTEST\_CLANG\ <\ DOCTEST\_COMPILER(3,\ 6,\ 0)}}
+\DoxyCodeLine{00141\ \doxymbox{\hyperlink{doctest_8h_a569dfd3f8dfae352f35e8f62aadbdbc4}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer}{ExpressionDecomposer}}\ \{}
+\DoxyCodeLine{00145\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ m\_at;}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer_a6bf2c46ebf0dc68106be801a90776e65}{ExpressionDecomposer}}(\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ at);}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ The\ right\ operator\ for\ capturing\ expressions\ is\ "{}<="{}\ instead\ of\ "{}<<"{}\ (based\ on\ the\ operator}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{//\ precedence\ table)\ but\ then\ there\ will\ be\ warnings\ from\ GCC\ about\ "{}-\/Wparentheses"{}\ and\ since}}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ "{}\_Pragma()"{}\ is\ problematic\ this\ will\ stay\ for\ now...}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{//\ https://github.com/catchorg/Catch2/issues/870}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{comment}{//\ https://github.com/catchorg/Catch2/issues/565}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L>}
+\DoxyCodeLine{00155\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs<const\ L\ \&\&>}}}
+\DoxyCodeLine{00156\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer_a95b4beb484e659a3d7afb5ba1b263bee}{operator<<}}(\textcolor{keyword}{const}\ L\ \&\&operand)\ \{\ \textcolor{comment}{//\ bitfields\ bind\ to\ universal\ ref\ but\ not\ const\ rvalue\ ref}}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs<const\ L\ \&\&>}}(\textcolor{keyword}{static\_cast<}\textcolor{keyword}{const\ }L\ \&\&\textcolor{keyword}{>}(operand),\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer_a1a71b19bd41d2cbd1c8b4006412870c4}{m\_at}});}
+\DoxyCodeLine{00158\ \ \ \ \ \}}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ L,}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keyword}{typename}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1enable__if}{types::enable\_if<!doctest::detail::types::is\_rvalue\_reference<L>::value}},\ \textcolor{keywordtype}{void}>::type\ *\ =\ \textcolor{keyword}{nullptr}>}
+\DoxyCodeLine{00163\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs<const\ L\ \&>}}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a5236bed617a2f0c2eb8fc95f5c60ab27}{operator<<}}(\textcolor{keyword}{const}\ L\ \&operand)\ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{Expression\_lhs<const\ L\ \&>}}(operand,\ m\_at);}
+\DoxyCodeLine{00165\ \ \ \ \ \}}
+\DoxyCodeLine{00166\ \};}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00169\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_EXPRESSION}}
+
+\end{DoxyCode}

@@ -1,0 +1,30 @@
+\doxysection{Пространство имен utils::\+text}
+\hypertarget{namespaceutils_1_1text}{}\label{namespaceutils_1_1text}\index{utils::text@{utils::text}}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\+\_\+\+SUPPRESS\+\_\+\+PRIVATE\+\_\+\+WARNINGS\+\_\+\+PUSH}} std::\+vector$<$ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} $>$ \doxymbox{\hyperlink{namespaceutils_1_1text_af4ad918a354136ae62b38a01fdbf2884}{split}} (const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&text, char delimiter=\textquotesingle{}\textbackslash{}n\textquotesingle{}, bool keep\+\_\+ends=true) noexcept
+\item 
+\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \doxymbox{\hyperlink{namespaceutils_1_1text_a6e1330217a38af10883af70207c70b4f}{dedent}} (const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&text) noexcept
+\end{DoxyCompactItemize}
+
+
+\label{namespaceutils_1_1text_doc-func-members}
+\Hypertarget{namespaceutils_1_1text_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{namespaceutils_1_1text_a6e1330217a38af10883af70207c70b4f}\index{utils::text@{utils::text}!dedent@{dedent}}
+\index{dedent@{dedent}!utils::text@{utils::text}}
+\doxysubsubsection{\texorpdfstring{dedent()}{dedent()}}
+{\footnotesize\ttfamily \label{namespaceutils_1_1text_a6e1330217a38af10883af70207c70b4f} 
+\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} utils::\+text::\+dedent (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{text}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+Dedents the input {\ttfamily }\{text\} by the most common amount of leading whitespace. Leading/\+trailing blank lines will also be removed \begin{DoxySeeAlso}{См. также}
+Python textwrap.\+dedent 
+\end{DoxySeeAlso}
+\Hypertarget{namespaceutils_1_1text_af4ad918a354136ae62b38a01fdbf2884}\index{utils::text@{utils::text}!split@{split}}
+\index{split@{split}!utils::text@{utils::text}}
+\doxysubsubsection{\texorpdfstring{split()}{split()}}
+{\footnotesize\ttfamily \label{namespaceutils_1_1text_af4ad918a354136ae62b38a01fdbf2884} 
+\doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\+\_\+\+SUPPRESS\+\_\+\+PRIVATE\+\_\+\+WARNINGS\+\_\+\+PUSH}} std::\+vector$<$ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} $>$ utils::\+text::\+split (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{text}{, }\item[{char}]{delimiter}{ = {\ttfamily \textquotesingle{}\textbackslash{}n\textquotesingle{}}, }\item[{bool}]{keep\+\_\+ends}{ = {\ttfamily true}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+Splits the input {\ttfamily }\{text\} by the specified {\ttfamily }\{delimiter\}. If {\ttfamily }\{keep\+\_\+ends\} is set, then the {\ttfamily }\{delimiter\} is kept in the output strings, otherwise it is removed. If consecutive {\ttfamily }\{delimiter\} values are found, a blank string (or just the {\ttfamily }\{delimiter\}) will be present in the result. 

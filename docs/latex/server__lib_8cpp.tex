@@ -1,0 +1,277 @@
+\doxysection{Файл server/\+src/\+server\+\_\+lib.cpp}
+\hypertarget{server__lib_8cpp}{}\label{server__lib_8cpp}\index{server/src/server\_lib.cpp@{server/src/server\_lib.cpp}}
+
+
+Реализация функций логики сервера, обработки команд и работы с файлами.  
+
+
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$ctime$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$mutex$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include "{}server.\+h"{}}\newline
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+std::\+string \doxymbox{\hyperlink{server__lib_8cpp_ad071810deec42b0244cfc9e838a7aff1}{current\+Time}} ()
+\begin{DoxyCompactList}\small\item\em Получает текущее системное время. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_af7c39e404c1b294b3fd521751c088fe5}{write\+Log}} (const std::\+string \&message)
+\begin{DoxyCompactList}\small\item\em Записывает текстовое сообщение в лог-\/файл с автоматическим указанием времени. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_ac99486658ab584d1140fa613bd01a470}{send\+To}} (int fd, const std::\+string \&message)
+\begin{DoxyCompactList}\small\item\em Отправляет текстовое сообщение конкретному сокету. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_a37081e8ca3fe8064847736435ea8eb42}{broadcast}} (const std::\+string \&message, int sender\+Fd)
+\begin{DoxyCompactList}\small\item\em Рассылает сообщение всем участникам чата, кроме автора. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_a9349aa6d104efb9d88a0713422fca55f}{broadcast\+All}} (const std::\+string \&message)
+\begin{DoxyCompactList}\small\item\em Рассылает сообщение абсолютно всем подключенным пользователям. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{server__lib_8cpp_a9d5317e48d3c45be55ec2618cbbca73b}{find\+Fd\+By\+Nickname}} (const std::\+string \&nick)
+\begin{DoxyCompactList}\small\item\em Ищет сокет пользователя по его текстовому никнейму. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_a62f0cee72ce14d1188b070607d12f5ab}{handle\+Command}} (const std::\+string \&cmd, \doxymbox{\hyperlink{struct_client}{Client}} \&sender)
+\begin{DoxyCompactList}\small\item\em Разбирает и обрабатывает пользовательские команды, начинающиеся с символа \textquotesingle{}/\+\textquotesingle{}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{server__lib_8cpp_ac3237ccc33941dc1b0ead4c177dde9b3}{handle\+Client}} (int client\+Fd)
+\begin{DoxyCompactList}\small\item\em Рабочая функция потока для индивидуального обслуживания клиента. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{server__lib_8cpp_a11717c934f77ad5167dac5d28562d85a}{PORT}} = 8080
+\begin{DoxyCompactList}\small\item\em Порт, на котором сервер ожидает входящие соединения. \end{DoxyCompactList}\item 
+const int \doxymbox{\hyperlink{server__lib_8cpp_a0c7522e7c88b2dbaaf2fa0b2590d3293}{MAX\+\_\+\+CLIENTS}} = 10
+\begin{DoxyCompactList}\small\item\em Максимальное количество клиентов в очереди прослушивания. \end{DoxyCompactList}\item 
+const int \doxymbox{\hyperlink{server__lib_8cpp_a91f806c1bc7c1f4f402a627773840252}{BUFFER\+\_\+\+SIZE}} = 1024
+\begin{DoxyCompactList}\small\item\em Размер буфера (в байтах) для чтения сетевых пакетов. \end{DoxyCompactList}\item 
+const std::\+string \doxymbox{\hyperlink{server__lib_8cpp_a48eab280d604712ae568bf6a6b00312e}{LOG\+\_\+\+FILE}} = "{}chat\+\_\+log.\+txt"{}
+\begin{DoxyCompactList}\small\item\em Имя файла, в который сохраняется история чата. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{struct_client}{Client}} $>$ \doxymbox{\hyperlink{server__lib_8cpp_a8c15579eea40e5573f26bcf671f3fda9}{clients}}
+\begin{DoxyCompactList}\small\item\em Динамический массив (вектор) всех активных клиентов. \end{DoxyCompactList}\item 
+std::\+mutex \doxymbox{\hyperlink{server__lib_8cpp_a1fc673d29ec13c406c140b4bbe7ff31c}{clients\+Mutex}}
+\item 
+std::\+ofstream \doxymbox{\hyperlink{server__lib_8cpp_a436ee5100c9f7c541dc8648cf2afec59}{log\+File}}
+\begin{DoxyCompactList}\small\item\em Объект файлового потока для записи логов программы. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Реализация функций логики сервера, обработки команд и работы с файлами. 
+
+
+
+\label{server__lib_8cpp_doc-func-members}
+\Hypertarget{server__lib_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{server__lib_8cpp_a37081e8ca3fe8064847736435ea8eb42}\index{server\_lib.cpp@{server\_lib.cpp}!broadcast@{broadcast}}
+\index{broadcast@{broadcast}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{broadcast()}{broadcast()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a37081e8ca3fe8064847736435ea8eb42} 
+void broadcast (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{message}{, }\item[{int}]{sender\+Fd}{}\end{DoxyParamCaption})}
+
+
+
+Рассылает сообщение всем участникам чата, кроме автора. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em message} & Текст сообщения. \\
+\hline
+{\em sender\+Fd} & Дескриптор сокета автора (будет исключен из рассылки). \\
+\hline
+\end{DoxyParams}
+\Hypertarget{server__lib_8cpp_a9349aa6d104efb9d88a0713422fca55f}\index{server\_lib.cpp@{server\_lib.cpp}!broadcastAll@{broadcastAll}}
+\index{broadcastAll@{broadcastAll}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{broadcastAll()}{broadcastAll()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a9349aa6d104efb9d88a0713422fca55f} 
+void broadcast\+All (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Рассылает сообщение абсолютно всем подключенным пользователям. 
+
+Используется для системных уведомлений (вход/\+выход/\+смена ника). 
+\begin{DoxyParams}{Аргументы}
+{\em message} & Текст сообщения. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{server__lib_8cpp_ad071810deec42b0244cfc9e838a7aff1}\index{server\_lib.cpp@{server\_lib.cpp}!currentTime@{currentTime}}
+\index{currentTime@{currentTime}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{currentTime()}{currentTime()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_ad071810deec42b0244cfc9e838a7aff1} 
+std::\+string current\+Time (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Получает текущее системное время. 
+
+\begin{DoxyReturn}{Возвращает}
+std::\+string Строка времени в формате "{}\+HH:\+\+MM:\+\+SS"{}. 
+\end{DoxyReturn}
+\Hypertarget{server__lib_8cpp_a9d5317e48d3c45be55ec2618cbbca73b}\index{server\_lib.cpp@{server\_lib.cpp}!findFdByNickname@{findFdByNickname}}
+\index{findFdByNickname@{findFdByNickname}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{findFdByNickname()}{findFdByNickname()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a9d5317e48d3c45be55ec2618cbbca73b} 
+int find\+Fd\+By\+Nickname (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{nick}{}\end{DoxyParamCaption})}
+
+
+
+Ищет сокет пользователя по его текстовому никнейму. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em nick} & Никнейм для поиска. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+int Дескриптор сокета, если пользователь найден; -\/1 в противном случае. 
+\end{DoxyReturn}
+\Hypertarget{server__lib_8cpp_ac3237ccc33941dc1b0ead4c177dde9b3}\index{server\_lib.cpp@{server\_lib.cpp}!handleClient@{handleClient}}
+\index{handleClient@{handleClient}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{handleClient()}{handleClient()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_ac3237ccc33941dc1b0ead4c177dde9b3} 
+void handle\+Client (\begin{DoxyParamCaption}\item[{int}]{client\+Fd}{}\end{DoxyParamCaption})}
+
+
+
+Рабочая функция потока для индивидуального обслуживания клиента. 
+
+Выполняет первичную авторизацию (ввод ника), добавляет клиента в общий список,в цикле принимает сообщения и корректно удаляет пользователя при отключении. 
+\begin{DoxyParams}{Аргументы}
+{\em client\+Fd} & Дескриптор сокета подключенного клиента. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{server__lib_8cpp_a62f0cee72ce14d1188b070607d12f5ab}\index{server\_lib.cpp@{server\_lib.cpp}!handleCommand@{handleCommand}}
+\index{handleCommand@{handleCommand}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{handleCommand()}{handleCommand()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a62f0cee72ce14d1188b070607d12f5ab} 
+void handle\+Command (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{cmd}{, }\item[{\doxymbox{\hyperlink{struct_client}{Client}} \&}]{sender}{}\end{DoxyParamCaption})}
+
+
+
+Разбирает и обрабатывает пользовательские команды, начинающиеся с символа \textquotesingle{}/\+\textquotesingle{}. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em cmd} & Полная строка команды со всеми аргументами. \\
+\hline
+{\em sender} & Ссылка на структуру клиента, который отправил команду. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em std::\+runtime\+\_\+error} & Если команда составлена неверно или целевой пользователь не найден. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{server__lib_8cpp_ac99486658ab584d1140fa613bd01a470}\index{server\_lib.cpp@{server\_lib.cpp}!sendTo@{sendTo}}
+\index{sendTo@{sendTo}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{sendTo()}{sendTo()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_ac99486658ab584d1140fa613bd01a470} 
+void send\+To (\begin{DoxyParamCaption}\item[{int}]{fd}{, }\item[{const std::\+string \&}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Отправляет текстовое сообщение конкретному сокету. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em fd} & Дескриптор сокета получателя. \\
+\hline
+{\em message} & Строка данных для отправки. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em std::\+runtime\+\_\+error} & Если системный вызов send завершился с ошибкой. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{server__lib_8cpp_af7c39e404c1b294b3fd521751c088fe5}\index{server\_lib.cpp@{server\_lib.cpp}!writeLog@{writeLog}}
+\index{writeLog@{writeLog}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{writeLog()}{writeLog()}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_af7c39e404c1b294b3fd521751c088fe5} 
+void write\+Log (\begin{DoxyParamCaption}\item[{const std::\+string \&}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Записывает текстовое сообщение в лог-\/файл с автоматическим указанием времени. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em message} & Текст для записи. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em std::\+runtime\+\_\+error} & Если файл логов не открыт или недоступен для записи. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{server__lib_8cpp_doc-var-members}
+\Hypertarget{server__lib_8cpp_doc-var-members}
+\doxysubsection{Переменные}
+\Hypertarget{server__lib_8cpp_a91f806c1bc7c1f4f402a627773840252}\index{server\_lib.cpp@{server\_lib.cpp}!BUFFER\_SIZE@{BUFFER\_SIZE}}
+\index{BUFFER\_SIZE@{BUFFER\_SIZE}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{BUFFER\_SIZE}{BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a91f806c1bc7c1f4f402a627773840252} 
+const int BUFFER\+\_\+\+SIZE = 1024}
+
+
+
+Размер буфера (в байтах) для чтения сетевых пакетов. 
+
+\Hypertarget{server__lib_8cpp_a8c15579eea40e5573f26bcf671f3fda9}\index{server\_lib.cpp@{server\_lib.cpp}!clients@{clients}}
+\index{clients@{clients}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{clients}{clients}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a8c15579eea40e5573f26bcf671f3fda9} 
+std::\+vector$<$\doxymbox{\hyperlink{struct_client}{Client}}$>$ clients}
+
+
+
+Динамический массив (вектор) всех активных клиентов. 
+
+\Hypertarget{server__lib_8cpp_a1fc673d29ec13c406c140b4bbe7ff31c}\index{server\_lib.cpp@{server\_lib.cpp}!clientsMutex@{clientsMutex}}
+\index{clientsMutex@{clientsMutex}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{clientsMutex}{clientsMutex}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a1fc673d29ec13c406c140b4bbe7ff31c} 
+std::\+mutex clients\+Mutex}
+
+Мьютекс для потокобезопасного доступа к вектору клиентов. \Hypertarget{server__lib_8cpp_a48eab280d604712ae568bf6a6b00312e}\index{server\_lib.cpp@{server\_lib.cpp}!LOG\_FILE@{LOG\_FILE}}
+\index{LOG\_FILE@{LOG\_FILE}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{LOG\_FILE}{LOG\_FILE}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a48eab280d604712ae568bf6a6b00312e} 
+const std::\+string LOG\+\_\+\+FILE = "{}chat\+\_\+log.\+txt"{}}
+
+
+
+Имя файла, в который сохраняется история чата. 
+
+\Hypertarget{server__lib_8cpp_a436ee5100c9f7c541dc8648cf2afec59}\index{server\_lib.cpp@{server\_lib.cpp}!logFile@{logFile}}
+\index{logFile@{logFile}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{logFile}{logFile}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a436ee5100c9f7c541dc8648cf2afec59} 
+std::\+ofstream log\+File}
+
+
+
+Объект файлового потока для записи логов программы. 
+
+\Hypertarget{server__lib_8cpp_a0c7522e7c88b2dbaaf2fa0b2590d3293}\index{server\_lib.cpp@{server\_lib.cpp}!MAX\_CLIENTS@{MAX\_CLIENTS}}
+\index{MAX\_CLIENTS@{MAX\_CLIENTS}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{MAX\_CLIENTS}{MAX\_CLIENTS}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a0c7522e7c88b2dbaaf2fa0b2590d3293} 
+const int MAX\+\_\+\+CLIENTS = 10}
+
+
+
+Максимальное количество клиентов в очереди прослушивания. 
+
+\Hypertarget{server__lib_8cpp_a11717c934f77ad5167dac5d28562d85a}\index{server\_lib.cpp@{server\_lib.cpp}!PORT@{PORT}}
+\index{PORT@{PORT}!server\_lib.cpp@{server\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{PORT}{PORT}}
+{\footnotesize\ttfamily \label{server__lib_8cpp_a11717c934f77ad5167dac5d28562d85a} 
+const int PORT = 8080}
+
+
+
+Порт, на котором сервер ожидает входящие соединения. 
+

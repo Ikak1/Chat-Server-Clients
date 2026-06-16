@@ -1,0 +1,137 @@
+\doxysection{Файл client/\+src/\+client\+\_\+lib.cpp}
+\hypertarget{client__lib_8cpp}{}\label{client__lib_8cpp}\index{client/src/client\_lib.cpp@{client/src/client\_lib.cpp}}
+
+
+Реализация функций сетевого взаимодействия и определение констант.  
+
+
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$cstring$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include "{}client.\+h"{}}\newline
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{client__lib_8cpp_a68b726d0538e7e1465650c090b2fa27d}{send\+To\+Server}} (int sock\+Fd, const std::\+string \&message)
+\begin{DoxyCompactList}\small\item\em Отправляет текстовое сообщение на сервер через указанный сокет. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{client__lib_8cpp_aa4ebefebc0993b93fe33ebdc907fe90e}{receive\+Thread}} (int sock\+Fd)
+\begin{DoxyCompactList}\small\item\em Потоковая функция для непрерывного приема сообщений от сервера. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{client__lib_8cpp_a8c17f7c5a7f8adb163b462a12c962a82}{send\+Thread}} (int sock\+Fd)
+\begin{DoxyCompactList}\small\item\em Потоковая функция для чтения ввода пользователя и отправки на сервер. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+const int \doxymbox{\hyperlink{client__lib_8cpp_a11717c934f77ad5167dac5d28562d85a}{PORT}} = 8080
+\begin{DoxyCompactList}\small\item\em Порт, на котором сервер ожидает входящие соединения. \end{DoxyCompactList}\item 
+const std::\+string \doxymbox{\hyperlink{client__lib_8cpp_a8020ab8a401927e9dee707e5336e4d0c}{SERVER\+\_\+\+IP}} = "{}127.\+0.\+0.\+1"{}
+\begin{DoxyCompactList}\small\item\em IPv4-\/адрес по умолчанию. \end{DoxyCompactList}\item 
+const int \doxymbox{\hyperlink{client__lib_8cpp_a91f806c1bc7c1f4f402a627773840252}{BUFFER\+\_\+\+SIZE}} = 1024
+\begin{DoxyCompactList}\small\item\em Размер буфера (в байтах) для чтения сетевых пакетов. \end{DoxyCompactList}\item 
+std::\+atomic$<$ bool $>$ \doxymbox{\hyperlink{client__lib_8cpp_af53701aded99286de42137bffab9561a}{running}} \{true\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Реализация функций сетевого взаимодействия и определение констант. 
+
+
+
+\label{client__lib_8cpp_doc-func-members}
+\Hypertarget{client__lib_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{client__lib_8cpp_aa4ebefebc0993b93fe33ebdc907fe90e}\index{client\_lib.cpp@{client\_lib.cpp}!receiveThread@{receiveThread}}
+\index{receiveThread@{receiveThread}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{receiveThread()}{receiveThread()}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_aa4ebefebc0993b93fe33ebdc907fe90e} 
+void receive\+Thread (\begin{DoxyParamCaption}\item[{int}]{sock\+Fd}{}\end{DoxyParamCaption})}
+
+
+
+Потоковая функция для непрерывного приема сообщений от сервера. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock\+Fd} & Дескриптор сокета для чтения данных. \\
+\hline
+{\em sock\+Fd} & Дескриптор сокета для чтения данных.\\
+\hline
+\end{DoxyParams}
+Работает в бесконечном цикле, пока флаг running равен true. Принимает сырые данные, зануляет буфер и выводит сообщения в консоль. \Hypertarget{client__lib_8cpp_a8c17f7c5a7f8adb163b462a12c962a82}\index{client\_lib.cpp@{client\_lib.cpp}!sendThread@{sendThread}}
+\index{sendThread@{sendThread}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{sendThread()}{sendThread()}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_a8c17f7c5a7f8adb163b462a12c962a82} 
+void send\+Thread (\begin{DoxyParamCaption}\item[{int}]{sock\+Fd}{}\end{DoxyParamCaption})}
+
+
+
+Потоковая функция для чтения ввода пользователя и отправки на сервер. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock\+Fd} & Дескриптор сокета для отправки данных.\\
+\hline
+\end{DoxyParams}
+Ожидает ввод строки из стандартного потока std::\+cin. Если пользователь вводит команду /\+quit, выставляет флаг running в false и завершает свою работу. \Hypertarget{client__lib_8cpp_a68b726d0538e7e1465650c090b2fa27d}\index{client\_lib.cpp@{client\_lib.cpp}!sendToServer@{sendToServer}}
+\index{sendToServer@{sendToServer}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{sendToServer()}{sendToServer()}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_a68b726d0538e7e1465650c090b2fa27d} 
+void send\+To\+Server (\begin{DoxyParamCaption}\item[{int}]{sock\+Fd}{, }\item[{const std::\+string \&}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Отправляет текстовое сообщение на сервер через указанный сокет. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em sock\+Fd} & Дескриптор сокета, соединенного с сервером. \\
+\hline
+{\em message} & Строка, содержащая сообщение для отправки. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Исключения}
+{\em std::\+runtime\+\_\+error} & Если системный вызов send завершился ошибкой. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{client__lib_8cpp_doc-var-members}
+\Hypertarget{client__lib_8cpp_doc-var-members}
+\doxysubsection{Переменные}
+\Hypertarget{client__lib_8cpp_a91f806c1bc7c1f4f402a627773840252}\index{client\_lib.cpp@{client\_lib.cpp}!BUFFER\_SIZE@{BUFFER\_SIZE}}
+\index{BUFFER\_SIZE@{BUFFER\_SIZE}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{BUFFER\_SIZE}{BUFFER\_SIZE}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_a91f806c1bc7c1f4f402a627773840252} 
+const int BUFFER\+\_\+\+SIZE = 1024}
+
+
+
+Размер буфера (в байтах) для чтения сетевых пакетов. 
+
+\Hypertarget{client__lib_8cpp_a11717c934f77ad5167dac5d28562d85a}\index{client\_lib.cpp@{client\_lib.cpp}!PORT@{PORT}}
+\index{PORT@{PORT}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{PORT}{PORT}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_a11717c934f77ad5167dac5d28562d85a} 
+const int PORT = 8080}
+
+
+
+Порт, на котором сервер ожидает входящие соединения. 
+
+\Hypertarget{client__lib_8cpp_af53701aded99286de42137bffab9561a}\index{client\_lib.cpp@{client\_lib.cpp}!running@{running}}
+\index{running@{running}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{running}{running}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_af53701aded99286de42137bffab9561a} 
+std::\+atomic$<$bool$>$ running \{true\}}
+
+Атомарный флаг, управляющий жизненным циклом потоков программы. \Hypertarget{client__lib_8cpp_a8020ab8a401927e9dee707e5336e4d0c}\index{client\_lib.cpp@{client\_lib.cpp}!SERVER\_IP@{SERVER\_IP}}
+\index{SERVER\_IP@{SERVER\_IP}!client\_lib.cpp@{client\_lib.cpp}}
+\doxysubsubsection{\texorpdfstring{SERVER\_IP}{SERVER\_IP}}
+{\footnotesize\ttfamily \label{client__lib_8cpp_a8020ab8a401927e9dee707e5336e4d0c} 
+const std::\+string SERVER\+\_\+\+IP = "{}127.\+0.\+0.\+1"{}}
+
+
+
+IPv4-\/адрес по умолчанию. 
+

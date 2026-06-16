@@ -1,0 +1,299 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Command line</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_build_2__deps_2doctest-src_2doc_2markdown_2commandline.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Command line </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md83"></a></p>
+<p><b>doctest</b> works quite nicely without any command line options at all - but for more control a bunch are available.</p>
+<p><b>Query flags</b> - after the result is printed the program quits without executing any test cases (and if the framework is integrated into a client codebase which <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2main.html" title="The &lt;tt&gt;main()&lt;/tt&gt; entry point"><b>supplies its own <span class="tt">main()</span> entry point</b></a> - the program should check the result of <span class="tt">shouldExit()</span> method after calling <span class="tt">run()</span> on a <span class="tt"><a class="el" href="classdoctest_1_1_context.html">doctest::Context</a></span> object and should exit - this is left up to the user).</p>
+<p><b>Int/String options</b> - they require a value after the <span class="tt">=</span> sign - without spaces! For example: <span class="tt">--order-by=rand</span>.</p>
+<p><b>Bool options</b> - they expect <span class="tt">1</span>/<span class="tt">yes</span>/<span class="tt">on</span>/<span class="tt">true</span> or <span class="tt">0</span>/<span class="tt">no</span>/<span class="tt">off</span>/<span class="tt">false</span> after the <span class="tt">=</span> sign - but they can also be used like flags and the <span class="tt">=value</span> part can be skipped - then <span class="tt">true</span> is assumed.</p>
+<p><b>Filters</b> - a comma-separated list of wildcards for matching values - where <span class="tt">*</span> means "match any sequence" and <span class="tt">?</span> means "match any one character". To pass patterns with intervals use <span class="tt">""</span> like this: <span class="tt">--test-case="*no sound*,vaguely named <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a> number ?"</span>. Patterns that contain a comma or a backslash can be escaped with <span class="tt">\</span> (example: <span class="tt">--test-case=this\,<a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>\,has\,commas\,and\,a\\\,backslash\,followed\,by\,a\,comma</span>). If a backslash is followed by neither <span class="tt">\</span> nor <span class="tt">,</span> it's left as is, e.g. <span class="tt">--test-case="Test that \ works correctly"</span>. Be careful: your shell may use <span class="tt">\</span> for escaping as well, so <span class="tt">\</span> may actually get consumed by the shell instead of doctest.</p>
+<p>All the options can also be set with code (defaults/overrides) if the user <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2main.html" title="The &lt;tt&gt;main()&lt;/tt&gt; entry point"><b>supplies the <span class="tt">main()</span> function</b></a>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">Query Flags  </th><th class="markdownTableHeadNone">Description  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-?</span> &#160;&#160;&#160; <span class="tt">--help</span> <span class="tt">-h</span>  </td><td class="markdownTableBodyNone">Prints a help message listing all these flags/options  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-v</span> &#160;&#160;&#160; <span class="tt">--version</span>  </td><td class="markdownTableBodyNone">Prints the version of the <b>doctest</b> framework  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-c</span> &#160;&#160;&#160; <span class="tt">--count</span>  </td><td class="markdownTableBodyNone">Prints the number of test cases matching the current filters (see below)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ltc</span> <span class="tt">--list-test-cases</span>  </td><td class="markdownTableBodyNone">Lists all test cases by name which match the current filters (see below)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-lts</span> <span class="tt">--list-test-suites</span>  </td><td class="markdownTableBodyNone">Lists all test suites by name which have at least one test case matching the current filters (see below)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-lr</span> <span class="tt">--list-reporters</span>  </td><td class="markdownTableBodyNone">Lists all registered <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2reporters.html" title="Reporters"><b>reporters</b></a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><b>Int/String Options</b>  </td><td class="markdownTableBodyNone"><hr  />
+  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-tc</span> &#160; <span class="tt">--test-case=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Filters test cases based on their name. By default all test cases match but if a value is given to this filter like <span class="tt">--test-case=*math*,*sound*</span> then only test cases who match at least one of the patterns in the comma-separated list with wildcards will get executed/counted/listed  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-tce</span> <span class="tt">--test-case-exclude=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as the <span class="tt">-test-case=&lt;filters&gt;</span> option but if any of the patterns in the comma-separated list of values matches - then the test case is skipped  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-sf</span> &#160; <span class="tt">--source-file=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case=&lt;filters&gt;</span> but filters based on the file in which test cases are written  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-sfe</span> <span class="tt">--source-file-exclude=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case-exclude=&lt;filters&gt;</span> but filters based on the file in which test cases are written  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ts</span> &#160; <span class="tt">--test-suite=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case=&lt;filters&gt;</span> but filters based on the test suite in which test cases are in  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-tse</span> <span class="tt">--test-suite-exclude=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case-exclude=&lt;filters&gt;</span> but filters based on the test suite in which test cases are in  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-sc</span> &#160; <span class="tt">--<a class="el" href="how__subcases__work_8cpp.html#a233512ea2462b6cbda8d6c6598a88c10">subcase</a>=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case=&lt;filters&gt;</span> but filters subcases based on their names. Does not filter test cases (they have to be executed for subcases to be discovered) so you might want to use this together with <span class="tt">--test-case=&lt;filters&gt;</span>. This will <b>not</b> run any subcases within the selected subcase, however this behaviour will change in v2.6. See #519 for details.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-sce</span> <span class="tt">--subcase-exclude=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">Same as <span class="tt">--test-case-exclude=&lt;filters&gt;</span> but filters based on subcase names  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-r</span> <span class="tt">--reporters=&lt;filters&gt;</span>  </td><td class="markdownTableBodyNone">List of <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2reporters.html" title="Reporters"><b>reporters</b></a> to use (default is <span class="tt">console</span>)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-o</span> &#160; <span class="tt">--out=&lt;string&gt;</span>  </td><td class="markdownTableBodyNone">Output filename  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ob</span> &#160; <span class="tt">--order-by=&lt;string&gt;</span>  </td><td class="markdownTableBodyNone">Test cases will be sorted before being executed either by <b>the file in which they are</b> / <b>the test suite they are in</b> / <b>their name</b> / <b>random</b>. The possible values of <span class="tt">&lt;string&gt;</span> are <span class="tt">file</span>/<span class="tt">suite</span>/<span class="tt">name</span>/<span class="tt">rand</span>/<span class="tt">none</span>. The default is <span class="tt">file</span>. <b>NOTE: the order produced by the <span class="tt">file</span>, <span class="tt">suite</span> and <span class="tt">name</span> options is compiler-dependent and might differ depending on the compiler used.</b>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-rs</span> &#160; <span class="tt">--rand-seed=&lt;int&gt;</span>  </td><td class="markdownTableBodyNone">The seed for random ordering  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-f</span> &#160;&#160;&#160; <span class="tt">--first=&lt;int&gt;</span>  </td><td class="markdownTableBodyNone">The <b>first</b> test case to execute which passes the current filters - for range-based execution - see <a href="../../examples/range_based_execution.py"><b>the example python script</b></a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-l</span> &#160;&#160;&#160; <span class="tt">--last=&lt;int&gt;</span>  </td><td class="markdownTableBodyNone">The <b>last</b> test case to execute which passes the current filters - for range-based execution - see <a href="../../examples/range_based_execution.py"><b>the example python script</b></a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-aa</span> &#160; <span class="tt">--abort-after=&lt;int&gt;</span>  </td><td class="markdownTableBodyNone">The testing framework will stop executing test cases/assertions after this many failed assertions. The default is 0 which means don't stop at all. Note that the framework uses an exception to stop the current test case regardless of the level of the assert (<span class="tt"><a class="el" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a></span>/<span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span>) - so be careful with asserts in destructors...  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-scfl</span> <span class="tt">--subcase-filter-levels=&lt;int&gt;</span>  </td><td class="markdownTableBodyNone">Apply subcase filters only for the first <span class="tt">&lt;int&gt;</span> levels of nested subcases and just run the ones nested deeper. Default is a very high number which means <em>filter any subcase</em>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><b>Bool Options</b>  </td><td class="markdownTableBodyNone"><hr  />
+  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-s</span> &#160;&#160;&#160; <span class="tt">--success=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">To include successful assertions in the output  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-cs</span> &#160; <span class="tt">--case-sensitive=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Filters being treated as case sensitive  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-e</span> &#160;&#160;&#160; <span class="tt">--exit=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Exits after the tests finish - this is meaningful only when the client has <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2main.html" title="The &lt;tt&gt;main()&lt;/tt&gt; entry point"><b>provided the <span class="tt">main()</span> entry point</b></a> - the program should check the <span class="tt">shouldExit()</span> method after calling <span class="tt">run()</span> on a <span class="tt"><a class="el" href="classdoctest_1_1_context.html">doctest::Context</a></span> object and should exit - this is left up to the user. The idea is to be able to execute just the tests in a client program and to not continue with its execution  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-d</span> &#160; <span class="tt">--duration=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Prints the time each test case took in seconds  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-m</span> &#160; <span class="tt">--minimal=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Only prints failing tests  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-q</span> &#160; <span class="tt">--quiet=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Does not print any output  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-nt</span> &#160; <span class="tt">--no-throw=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Skips <a href="assertions.md#exceptions"><b>exceptions-related assertion</b></a> checks  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ne</span> &#160; <span class="tt">--no-exitcode=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Always returns a successful exit code - even if a test case has failed  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-nr</span> &#160; <span class="tt">--no-run=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Skips all runtime <b>doctest</b> operations (except the test registering which happens before the program enters <span class="tt"><a class="el" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main()</a></span>). This is useful if the testing framework is integrated into a client codebase which has <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2main.html" title="The &lt;tt&gt;main()&lt;/tt&gt; entry point"><b>provided the <span class="tt">main()</span> entry point</b></a> and the user wants to skip running the tests and just use the program  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ni</span> &#160; <span class="tt">--no-intro=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Omits the framework intro in the output  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-nv</span> &#160; <span class="tt">--no-version=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Omits the framework version in the output  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-nc</span> &#160; <span class="tt">--no-colors=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Disables colors in the output  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-fc</span> &#160; <span class="tt">--force-colors=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Forces the use of colors even when a tty cannot be detected  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-nb</span> &#160; <span class="tt">--no-breaks=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Disables breakpoints in debuggers when an assertion fails  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-ns</span> &#160; <span class="tt">--no-skip=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Don't skip test cases marked as skip with a decorator  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-gfl</span> <span class="tt">--gnu-file-line=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone"><span class="tt">:n:</span> vs <span class="tt">(n):</span> for line numbers in output (gnu mode is usually for linux tools/IDEs and is with the <span class="tt">:</span> separator)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-npf</span> <span class="tt">--no-path-filenames=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Paths are removed from the output when a filename is printed - useful if you want the same output from the testing framework on different environments  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-sfp</span> <span class="tt">--strip-file-prefixes=&lt;string&gt;</span>  </td><td class="markdownTableBodyNone">Remove the longest matching one in <a href="configuration.md#doctest_config_options_file_prefix_separator"><b>a list of prefixes</b></a> from any file path in the output - similar to <span class="tt">-npf</span>, but can preserve some context by not removing the entire relative paths. Try: <span class="tt">--sfp=${CMAKE_SOURCE_DIR}/:${CMAKE_BINARY_DIR}/</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft"><span class="tt">-nln</span> <span class="tt">--no-line-numbers=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Line numbers are replaced with <span class="tt">0</span> in the output when a source location is printed - useful if you want the same output from the testing framework even when test positions change within a source file  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft"><span class="tt">-ndo</span> <span class="tt">--no-debug-output=&lt;bool&gt;</span>  </td><td class="markdownTableBodyNone">Disables output in the debug console when a debugger is attached  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;  </td><td class="markdownTableBodyNone"></td></tr>
+</table>
+<p>All the flags/options also come with a prefixed version (with <span class="tt">--dt-</span> at the front by default) - for example <span class="tt">--version</span> can be used also with <span class="tt">--dt-version</span> or <span class="tt">--dt-v</span>.</p>
+<p>The default prefix is <span class="tt">--dt-</span>, but this can be changed by setting the <a href="configuration.md#doctest_config_options_prefix"><b><span class="tt">DOCTEST_CONFIG_OPTIONS_PREFIX</span></b></a> define.</p>
+<p>All the unprefixed versions listed here can be disabled with the <a href="configuration.md#doctest_config_no_unprefixed_options"><b><span class="tt">DOCTEST_CONFIG_NO_UNPREFIXED_OPTIONS</span></b></a> define.</p>
+<p>This is done for easy interoperability with client command line option handling when the testing framework is integrated within a client codebase - all <b>doctest</b> related flags/options can be prefixed so there are no clashes and so that the user can exclude everything starting with <span class="tt">--dt-</span> from their option parsing.</p>
+<p>If there isn't an option to exclude those starting with <span class="tt">--dt-</span> then the <span class="tt">dt_removed</span> helper class might help to filter them out:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define DOCTEST_CONFIG_NO_UNPREFIXED_OPTIONS</span></div>
+<div class="line"><span class="preprocessor">#define DOCTEST_CONFIG_IMPLEMENT</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="doctest_8h.html">doctest.h</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">class </span>dt_removed {</div>
+<div class="line">    std::vector&lt;const char *&gt; vec;</div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">public</span>:</div>
+<div class="line">    dt_removed(<span class="keyword">const</span> <span class="keywordtype">char</span> **argv_in) {</div>
+<div class="line">        <span class="keywordflow">for</span> (; *argv_in; ++argv_in)</div>
+<div class="line">            <span class="keywordflow">if</span> (strncmp(*argv_in, <span class="stringliteral">&quot;--dt-&quot;</span>, strlen(<span class="stringliteral">&quot;--dt-&quot;</span>)) != 0)</div>
+<div class="line">                vec.push_back(*argv_in);</div>
+<div class="line">        vec.push_back(NULL);</div>
+<div class="line">    }</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">int</span> argc() {</div>
+<div class="line">        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(vec.size()) - 1;</div>
+<div class="line">    }</div>
+<div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span> **argv() {</div>
+<div class="line">        <span class="keywordflow">return</span> &amp;vec[0];</div>
+<div class="line">    } <span class="comment">// Note: non-const char **:</span></div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="examples_2all__features_2main_8cpp.html#a73df63ac35a69790a063a10e1dd1d7f0">program</a>(<span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span> **argv);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">    <a class="code hl_class" href="classdoctest_1_1_context.html">doctest::Context</a> context(argc, argv);</div>
+<div class="line">    <span class="keywordtype">int</span> test_result = context.run(); <span class="comment">// run queries, or run tests unless --no-run</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (context.shouldExit()) <span class="comment">// honor query flags and --exit</span></div>
+<div class="line">        <span class="keywordflow">return</span> test_result;</div>
+<div class="line"> </div>
+<div class="line">    dt_removed <a class="code hl_variable" href="namespacebench.html#a608a03d270995ecd8974becbaa517116">args</a>(argv);</div>
+<div class="line">    <span class="keywordtype">int</span> app_result = <a class="code hl_function" href="examples_2all__features_2main_8cpp.html#a73df63ac35a69790a063a10e1dd1d7f0">program</a>(<a class="code hl_variable" href="namespacebench.html#a608a03d270995ecd8974becbaa517116">args</a>.argc(), <a class="code hl_variable" href="namespacebench.html#a608a03d270995ecd8974becbaa517116">args</a>.argv());</div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> test_result + app_result; <span class="comment">// combine the 2 results</span></div>
+<div class="line">}</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="examples_2all__features_2main_8cpp.html#a73df63ac35a69790a063a10e1dd1d7f0">program</a>(<span class="keywordtype">int</span> argc, <span class="keyword">const</span> <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">    printf(<span class="stringliteral">&quot;Program: %d arguments received:\n&quot;</span>, argc - 1);</div>
+<div class="line">    <span class="keywordflow">while</span> (*++argv)</div>
+<div class="line">        printf(<span class="stringliteral">&quot;&#39;%s&#39;\n&quot;</span>, *argv);</div>
+<div class="line">    <span class="keywordflow">return</span> EXIT_SUCCESS;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassdoctest_1_1_context_html"><div class="ttname"><a href="classdoctest_1_1_context.html">doctest::Context</a></div><div class="ttdef"><b>Определения</b> doctest.h:2595</div></div>
+<div class="ttc" id="adoctest_8h_html"><div class="ttname"><a href="doctest_8h.html">doctest.h</a></div></div>
+<div class="ttc" id="aexamples_2all__features_2main_8cpp_html_a73df63ac35a69790a063a10e1dd1d7f0"><div class="ttname"><a href="examples_2all__features_2main_8cpp.html#a73df63ac35a69790a063a10e1dd1d7f0">program</a></div><div class="ttdeci">int program()</div><div class="ttdef"><b>Определения</b> main.cpp:48</div></div>
+<div class="ttc" id="ahow__exception__translators__work_8cpp_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Определения</b> how_exception_translators_work.cpp:77</div></div>
+<div class="ttc" id="anamespacebench_html_a608a03d270995ecd8974becbaa517116"><div class="ttname"><a href="namespacebench.html#a608a03d270995ecd8974becbaa517116">bench.args</a></div><div class="ttdeci">args</div><div class="ttdef"><b>Определения</b> bench.py:44</div></div>
+</div><!-- fragment --><p>When run like this:</p>
+<div class="fragment"><div class="line">program.exe --dt-test-case=math* --my-option -s --dt-no-breaks</div>
+</div><!-- fragment --><p>Will output this:</p>
+<div class="fragment"><div class="line">Program: 2 arguments received:</div>
+<div class="line">&#39;--my-option&#39;</div>
+<div class="line">&#39;-s&#39;</div>
+</div><!-- fragment --><hr  />
+<p><a href="readme.md#reference">Home</a></p>
+<p align="center"></p>
+<p><img src="../../scripts/data/logo/icon_2.svg" alt="" style="pointer-events: none;" class="inline"/></p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

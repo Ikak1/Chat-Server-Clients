@@ -1,0 +1,63 @@
+\doxysection{test\+\_\+suite.\+h}
+\hypertarget{test__suite_8h_source}{}\label{test__suite_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/test\_suite.h@{build/\_deps/doctest-\/src/doctest/parts/public/test\_suite.h}}
+\doxymbox{\hyperlink{test__suite_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_TEST\_SUITE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_TEST\_SUITE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite}{TestSuite}}\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_test\_suite\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_description\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_skip\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_no\_breaks\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_no\_output\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_may\_fail\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_should\_fail\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_expected\_failures\ =\ 0;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{double}\ m\_timeout\ =\ 0;}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite}{TestSuite}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite_a268bc2cfd698850d95949f9d7d4ea642}{operator*}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *in)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite}{TestSuite}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite_afdc1ab4297a63b95b10e8c04582f2c0f}{operator*}}(\textcolor{keyword}{const}\ T\ \&in)\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ in.fill(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00030\ \ \ \ \ \}}
+\DoxyCodeLine{00031\ \};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ forward\ declarations\ of\ functions\ used\ by\ the\ macros}}
+\DoxyCodeLine{00034\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a0b6580f64718939efd5fd393e6d01f27}{setTestSuite}}(\textcolor{keyword}{const}\ TestSuite\ \&ts)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ in\ a\ separate\ namespace\ outside\ of\ doctest\ because\ the\ DOCTEST\_TEST\_SUITE\ macro}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ introduces\ an\ anonymous\ namespace\ in\ which\ getCurrentTestSuite\ gets\ overridden}}
+\DoxyCodeLine{00042\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest__detail__test__suite__ns}{doctest\_detail\_test\_suite\_ns}}\ \{}
+\DoxyCodeLine{00043\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ doctest::detail::TestSuite\ \&\doxymbox{\hyperlink{namespacedoctest__detail__test__suite__ns_aab2bced51d124d7db77d061a7cf199c7}{getCurrentTestSuite}}()\ noexcept;}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ this\ is\ here\ to\ clear\ the\ 'current\ test\ suite'\ for\ the\ current\ translation\ unit\ -\/\ at\ the\ top}}
+\DoxyCodeLine{00046\ \doxymbox{\hyperlink{doctest_8h_a14d41f3ce8df5419a66ac0c8bdf33b0d}{DOCTEST\_GLOBAL\_NO\_WARNINGS}}(\textcolor{comment}{/*\ NOLINT(cert-\/err58-\/cpp)\ */}}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_ac2799231daab4b10ca221f997ef94981}{DOCTEST\_ANONYMOUS}}(DOCTEST\_ANON\_VAR\_),}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ doctest::detail::setTestSuite(doctest::detail::TestSuite()\ *\ \textcolor{stringliteral}{"{}"{}})}
+\DoxyCodeLine{00049\ )}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \}\ \textcolor{comment}{//\ namespace\ doctest\_detail\_test\_suite\_ns}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_TEST\_SUITE}}
+
+\end{DoxyCode}

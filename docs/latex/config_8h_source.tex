@@ -1,0 +1,212 @@
+\doxysection{config.\+h}
+\hypertarget{config_8h_source}{}\label{config_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/config.h@{build/\_deps/doctest-\/src/doctest/parts/public/config.h}}
+\doxymbox{\hyperlink{config_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ ==\ FEATURE\ DETECTION\ ============================================================================}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_CONFIG}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_CONFIG}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ IWYU\ pragma:\ begin\_exports}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{version_8h}{doctest/parts/public/version.h}}"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{platform_8h}{doctest/parts/public/platform.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{compiler_8h}{doctest/parts/public/compiler.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{warnings_8h}{doctest/parts/public/warnings.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ IWYU\ pragma:\ end\_exports}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ general\ compiler\ feature\ support\ table:\ https://en.cppreference.com/w/cpp/compiler\_support}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ MSVC\ C++11\ feature\ support\ table:\ https://msdn.microsoft.com/en-\/us/library/hh567368.aspx}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ GCC\ C++11\ feature\ support\ table:\ https://gcc.gnu.org/projects/cxx-\/status.html}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ MSVC\ version\ table:}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ https://en.wikipedia.org/wiki/Microsoft\_Visual\_C\%2B\%2B\#Internal\_version\_numbering}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ MSVC++\ 14.3\ (17)\ \_MSC\_VER\ ==\ 1930\ (Visual\ Studio\ 2022)}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ MSVC++\ 14.2\ (16)\ \_MSC\_VER\ ==\ 1920\ (Visual\ Studio\ 2019)}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ MSVC++\ 14.1\ (15)\ \_MSC\_VER\ ==\ 1910\ (Visual\ Studio\ 2017)}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ MSVC++\ 14.0\ \ \ \ \ \ \_MSC\_VER\ ==\ 1900\ (Visual\ Studio\ 2015)}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ MSVC++\ 12.0\ \ \ \ \ \ \_MSC\_VER\ ==\ 1800\ (Visual\ Studio\ 2013)}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ MSVC++\ 11.0\ \ \ \ \ \ \_MSC\_VER\ ==\ 1700\ (Visual\ Studio\ 2012)}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ MSVC++\ 10.0\ \ \ \ \ \ \_MSC\_VER\ ==\ 1600\ (Visual\ Studio\ 2010)}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ MSVC++\ 9.0\ \ \ \ \ \ \ \_MSC\_VER\ ==\ 1500\ (Visual\ Studio\ 2008)}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ MSVC++\ 8.0\ \ \ \ \ \ \ \_MSC\_VER\ ==\ 1400\ (Visual\ Studio\ 2005)}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ Universal\ Windows\ Platform\ support}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#if\ defined(WINAPI\_FAMILY)\ \&\&\ (WINAPI\_FAMILY\ ==\ WINAPI\_FAMILY\_APP)}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_WINDOWS\_SEH}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ WINAPI\_FAMILY}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ \&\&\ !defined(DOCTEST\_CONFIG\_WINDOWS\_SEH)}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_WINDOWS\_SEH}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_NO\_WINDOWS\_SEH)\ \&\&\ defined(DOCTEST\_CONFIG\_WINDOWS\_SEH)}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#undef\ DOCTEST\_CONFIG\_WINDOWS\_SEH}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_WINDOWS\_SEH}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#if\ !defined(\_WIN32)\ \&\&\ !defined(\_\_QNX\_\_)\ \&\&\ !defined(DOCTEST\_CONFIG\_POSIX\_SIGNALS)\ \&\&\ !defined(\_\_EMSCRIPTEN\_\_)\ \&\&\ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\ \ \ \ !defined(\_\_wasi\_\_)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_POSIX\_SIGNALS}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_NO\_POSIX\_SIGNALS)\ \&\&\ defined(DOCTEST\_CONFIG\_POSIX\_SIGNALS)}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#undef\ DOCTEST\_CONFIG\_POSIX\_SIGNALS}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_POSIX\_SIGNALS}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#if\ !defined(\_\_cpp\_exceptions)\ \&\&\ !defined(\_\_EXCEPTIONS)\ \&\&\ !defined(\_CPPUNWIND)\ ||\ defined(\_\_wasi\_\_)}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ no\ exceptions}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\_BUT\_WITH\_ALL\_ASSERTS}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_NO\_EXCEPTIONS)\ \&\&\ !defined(DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS)}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS\ \&\&\ !DOCTEST\_CONFIG\_NO\_TRY\_CATCH\_IN\_ASSERTS}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#ifdef\ \_\_wasi\_\_}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_NO\_MULTITHREADING}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN)\ \&\&\ !defined(DOCTEST\_CONFIG\_IMPLEMENT)}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_IMPLEMENT}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#if\ defined(\_WIN32)\ ||\ defined(\_\_CYGWIN\_\_)}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_EXPORT\ \_\_declspec(dllexport)}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_IMPORT\ \_\_declspec(dllimport)}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_EXPORT\ \_\_attribute\_\_((dllexport))}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_IMPORT\ \_\_attribute\_\_((dllimport))}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_EXPORT\ \_\_attribute\_\_((visibility("{}default"{})))}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#define\ DOCTEST\_SYMBOL\_IMPORT}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_WIN32}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_IMPLEMENTATION\_IN\_DLL}}
+\DoxyCodeLine{00087\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_IMPLEMENT}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\ DOCTEST\_SYMBOL\_EXPORT}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_IMPLEMENT}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\ DOCTEST\_SYMBOL\_IMPORT}}
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_IMPLEMENT}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_IMPLEMENTATION\_IN\_DLL}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_IMPLEMENTATION\_IN\_DLL}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{comment}{//\ needed\ for\ extern\ template\ instantiations}}
+\DoxyCodeLine{00097\ \textcolor{comment}{//\ see\ https://github.com/fmtlib/fmt/issues/2228}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00099\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\_DECL}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\_DEF\ DOCTEST\_INTERFACE}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\_DECL\ DOCTEST\_INTERFACE}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERFACE\_DEF}}
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ DOCTEST\_EMPTY}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ DOCTEST\_NOINLINE\ \_\_declspec(noinline)}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#define\ DOCTEST\_UNUSED}}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#define\ DOCTEST\_ALIGNMENT(x)}}
+\DoxyCodeLine{00112\ \textcolor{preprocessor}{\#elif\ DOCTEST\_CLANG\ \&\&\ DOCTEST\_CLANG\ <\ DOCTEST\_COMPILER(3,\ 5,\ 0)}}
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#define\ DOCTEST\_NOINLINE}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ DOCTEST\_UNUSED}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#define\ DOCTEST\_ALIGNMENT(x)}}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ DOCTEST\_NOINLINE\ \_\_attribute\_\_((noinline))}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ DOCTEST\_UNUSED\ \_\_attribute\_\_((unused))}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ DOCTEST\_ALIGNMENT(x)\ \_\_attribute\_\_((aligned(x)))}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_CONTRADICTING\_INLINE}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ DOCTEST\_INLINE\_NOINLINE\ inline}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#define\ DOCTEST\_INLINE\_NOINLINE\ inline\ DOCTEST\_NOINLINE}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_NORETURN}}
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ \&\&\ (DOCTEST\_MSVC\ <\ DOCTEST\_COMPILER(19,\ 0,\ 0))}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ DOCTEST\_NORETURN}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#define\ DOCTEST\_NORETURN\ [[noreturn]]}}
+\DoxyCodeLine{00133\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00134\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_NORETURN}}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_NOEXCEPT}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ \&\&\ (DOCTEST\_MSVC\ <\ DOCTEST\_COMPILER(19,\ 0,\ 0))}}
+\DoxyCodeLine{00138\ \textcolor{preprocessor}{\#define\ DOCTEST\_NOEXCEPT}}
+\DoxyCodeLine{00139\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ DOCTEST\_NOEXCEPT\ noexcept}}
+\DoxyCodeLine{00141\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_NOEXCEPT}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONSTEXPR}}
+\DoxyCodeLine{00145\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ \&\&\ (DOCTEST\_MSVC\ <\ DOCTEST\_COMPILER(19,\ 0,\ 0))}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONSTEXPR\ const}}
+\DoxyCodeLine{00147\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONSTEXPR\_FUNC\ inline}}
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONSTEXPR\ constexpr}}
+\DoxyCodeLine{00150\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONSTEXPR\_FUNC\ constexpr}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONSTEXPR}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_NO\_SANITIZE\_INTEGER}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ >=\ DOCTEST\_COMPILER(3,\ 7,\ 0)}}
+\DoxyCodeLine{00156\ \textcolor{preprocessor}{\#define\ DOCTEST\_NO\_SANITIZE\_INTEGER\ \_\_attribute\_\_((no\_sanitize("{}integer"{})))}}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00158\ \textcolor{preprocessor}{\#define\ DOCTEST\_NO\_SANITIZE\_INTEGER}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00160\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_NO\_SANITIZE\_INTEGER}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \textcolor{comment}{//\ this\ is\ kept\ here\ for\ backwards\ compatibility\ since\ the\ config\ option\ was\ changed}}
+\DoxyCodeLine{00163\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_USE\_IOSFWD}}
+\DoxyCodeLine{00164\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00166\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_USE\_IOSFWD}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \textcolor{comment}{//\ for\ clang\ -\/\ always\ include\ <version>\ or\ <ciso646>\ (which\ drags\ some\ std\ stuff)}}
+\DoxyCodeLine{00170\ \textcolor{comment}{//\ because\ we\ want\ to\ check\ if\ we\ are\ using\ libc++\ with\ the\ \_LIBCPP\_VERSION\ macro\ in}}
+\DoxyCodeLine{00171\ \textcolor{comment}{//\ which\ case\ we\ don't\ want\ to\ forward\ declare\ stuff\ from\ std\ -\/\ for\ reference:}}
+\DoxyCodeLine{00172\ \textcolor{comment}{//\ https://github.com/doctest/doctest/issues/126}}
+\DoxyCodeLine{00173\ \textcolor{comment}{//\ https://github.com/doctest/doctest/issues/356}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG}}
+\DoxyCodeLine{00175\ \doxymbox{\hyperlink{doctest_8h_ad3e5c37dc8bd7b0f9346c99c6aab2d1d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_BEGIN}}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#if\ DOCTEST\_CPLUSPLUS\ >=\ 201703L\ \&\&\ \_\_has\_include(<version>)}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#include\ <version>}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#include\ <ciso646>}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00181\ \doxymbox{\hyperlink{namespace_d_o_c_t_e_s_t___m_a_k_e___s_t_d___h_e_a_d_e_r_s___c_l_e_a_n___f_r_o_m___w_a_r_n_i_n_g_s___o_n___w_a_l_l___e_n_d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_END}}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ clang}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#ifdef\ \_LIBCPP\_VERSION}}
+\DoxyCodeLine{00185\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_LIBCPP\_VERSION}}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\#if\ defined(\_\_has\_builtin)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\#define\ DOCTEST\_HAS\_BUILTIN(x)\ \_\_has\_builtin(x)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\#define\ DOCTEST\_HAS\_BUILTIN(x)\ 0}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_\_has\_builtin}}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_CONFIG}}
+\DoxyCodeLine{00203\ }
+\DoxyCodeLine{00204\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00205\ \textcolor{comment}{//\ ==\ FEATURE\ DETECTION\ END\ ========================================================================}}
+\DoxyCodeLine{00206\ \textcolor{comment}{//\ =================================================================================================}}
+
+\end{DoxyCode}

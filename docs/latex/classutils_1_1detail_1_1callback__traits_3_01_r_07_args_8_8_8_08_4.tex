@@ -1,0 +1,67 @@
+\doxysection{Шаблон класса utils::\+detail::\+callback\+\_\+traits\texorpdfstring{$<$}{<} R(Args...)\texorpdfstring{$>$}{>}}
+\hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4}{}\label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4}\index{utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}}
+
+
+{\ttfamily \+\#include $<$callback.\+h$>$}
+
+\doxysubsubsection*{Открытые типы}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a82fe5e34b6c6efc6bc77541fe820b165}{function\+\_\+type}} = std::\+function$<$R(Args...)$>$
+\item 
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a771f1bf86344b5909c0e3a4f714d1b65}{args\+\_\+type}} = \doxymbox{\hyperlink{classstd_1_1tuple}{std::\+tuple}}$<$typename std::\+decay$<$Args$>$::\+type...$>$
+\item 
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}{return\+\_\+type}} = R
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}{return\+\_\+type}} \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_af50f233d613cbce11286c70101809922}{default\+\_\+handler}} (Args...) noexcept
+\begin{DoxyCompactList}\small\item\em Ignores all arguments and returns a default-\/constructed R value. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_doc-typedef-members}
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_doc-typedef-members}
+\doxysubsection{Определения типов}
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a771f1bf86344b5909c0e3a4f714d1b65}\index{utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}!args\_type@{args\_type}}
+\index{args\_type@{args\_type}!utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}}
+\doxysubsubsection{\texorpdfstring{args\_type}{args\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a771f1bf86344b5909c0e3a4f714d1b65} 
+template$<$typename R, typename... Args$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{utils::\+detail::\+callback\+\_\+traits}}$<$ R(Args...)$>$::\+args\+\_\+type = \doxymbox{\hyperlink{classstd_1_1tuple}{std::\+tuple}}$<$typename std::\+decay$<$Args$>$::\+type...$>$}
+
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a82fe5e34b6c6efc6bc77541fe820b165}\index{utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}!function\_type@{function\_type}}
+\index{function\_type@{function\_type}!utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}}
+\doxysubsubsection{\texorpdfstring{function\_type}{function\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a82fe5e34b6c6efc6bc77541fe820b165} 
+template$<$typename R, typename... Args$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{utils::\+detail::\+callback\+\_\+traits}}$<$ R(Args...)$>$::\+function\+\_\+type = std::\+function$<$R(Args...)$>$}
+
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}\index{utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}!return\_type@{return\_type}}
+\index{return\_type@{return\_type}!utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}}
+\doxysubsubsection{\texorpdfstring{return\_type}{return\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d} 
+template$<$typename R, typename... Args$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{utils::\+detail::\+callback\+\_\+traits}}$<$ R(Args...)$>$::\+return\+\_\+type = R}
+
+
+
+\label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_doc-func-members}
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_af50f233d613cbce11286c70101809922}\index{utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}!default\_handler@{default\_handler}}
+\index{default\_handler@{default\_handler}!utils::detail::callback\_traits$<$ R(Args...)$>$@{utils::detail::callback\_traits$<$ R(Args...)$>$}}
+\doxysubsubsection{\texorpdfstring{default\_handler()}{default\_handler()}}
+{\footnotesize\ttfamily \label{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_af50f233d613cbce11286c70101809922} 
+template$<$typename R, typename... Args$>$ \\
+\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}{return\+\_\+type}} \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{utils::\+detail::\+callback\+\_\+traits}}$<$ R(Args...)$>$::\+default\+\_\+handler (\begin{DoxyParamCaption}\item[{Args...}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [noexcept]}}
+
+
+
+Ignores all arguments and returns a default-\/constructed R value. 
+
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+tests/\+common/\+utils/\+\doxymbox{\hyperlink{callback_8h}{callback.\+h}}\end{DoxyCompactItemize}

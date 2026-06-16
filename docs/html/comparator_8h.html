@@ -1,0 +1,381 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/doctest/parts/public/assert/comparator.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('comparator_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл comparator.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="string_8h_source.html">doctest/parts/public/string.h</a>&quot;</code><br />
+</div>
+<p><a href="comparator_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:doctest_3A_3Adetail_3A_3ARelationalComparator_3C_20int_2C_20L_2C_20R_20_3E" id="r_doctest_3A_3Adetail_3A_3ARelationalComparator_3C_20int_2C_20L_2C_20R_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1detail_1_1_relational_comparator.html">doctest::detail::RelationalComparator&lt; int, L, R &gt;</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:doctest" id="r_doctest"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html">doctest</a></td></tr>
+<tr class="memitem:doctest_3A_3Adetail" id="r_doctest_3A_3Adetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail.html">doctest::detail</a></td></tr>
+<tr class="memitem:doctest_3A_3Adetail_3A_3AbinaryAssertComparison" id="r_doctest_3A_3Adetail_3A_3AbinaryAssertComparison"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html">doctest::detail::binaryAssertComparison</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a4a746a6cb24ff5b89c7b9a86a20335e8" id="r_a4a746a6cb24ff5b89c7b9a86a20335e8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4a746a6cb24ff5b89c7b9a86a20335e8">DOCTEST_COMPARISON_RETURN_TYPE</a>&#160;&#160;&#160;bool</td></tr>
+<tr class="memitem:a2fb9073f4525cca30d5a8bb5d32f62c4" id="r_a2fb9073f4525cca30d5a8bb5d32f62c4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2fb9073f4525cca30d5a8bb5d32f62c4">DOCTEST_RELATIONAL_OP</a>(name,  op)</td></tr>
+<tr class="memitem:affded31d2dc937d95785e3d17332765b" id="r_affded31d2dc937d95785e3d17332765b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#affded31d2dc937d95785e3d17332765b">DOCTEST_CMP_EQ</a>(l,  r)</td></tr>
+<tr class="memitem:a4848f1d467fb5ef1dae4f31d56b8760a" id="r_a4848f1d467fb5ef1dae4f31d56b8760a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4848f1d467fb5ef1dae4f31d56b8760a">DOCTEST_CMP_NE</a>(l,  r)</td></tr>
+<tr class="memitem:a6cd6ec78f910453372adbdca54d28e96" id="r_a6cd6ec78f910453372adbdca54d28e96"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6cd6ec78f910453372adbdca54d28e96">DOCTEST_CMP_GT</a>(l,  r)</td></tr>
+<tr class="memitem:ad17ac1cc3242c45a461b1364c13cde55" id="r_ad17ac1cc3242c45a461b1364c13cde55"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad17ac1cc3242c45a461b1364c13cde55">DOCTEST_CMP_LT</a>(l,  r)</td></tr>
+<tr class="memitem:a8d05cc6960a068bd84bc215d98112973" id="r_a8d05cc6960a068bd84bc215d98112973"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8d05cc6960a068bd84bc215d98112973">DOCTEST_CMP_GE</a>(l,  r)</td></tr>
+<tr class="memitem:a324adcbcbb7e31481c2f619a5a0d5a56" id="r_a324adcbcbb7e31481c2f619a5a0d5a56"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a324adcbcbb7e31481c2f619a5a0d5a56">DOCTEST_CMP_LE</a>(l,  r)</td></tr>
+<tr class="memitem:a709ccd44cac02b9af890e6e1880e406e" id="r_a709ccd44cac02b9af890e6e1880e406e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a709ccd44cac02b9af890e6e1880e406e">DOCTEST_BINARY_RELATIONAL_OP</a>(n,  op)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:a2117cafa5b007d26f2e0988f3a081569" id="r_a2117cafa5b007d26f2e0988f3a081569"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569">doctest::detail::binaryAssertComparison::Enum</a> { <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a31400b6aee9c81d74967037c7454f5f9">doctest::detail::binaryAssertComparison::eq</a> = 0
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b">doctest::detail::binaryAssertComparison::ne</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178">doctest::detail::binaryAssertComparison::gt</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6">doctest::detail::binaryAssertComparison::lt</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927">doctest::detail::binaryAssertComparison::ge</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474">doctest::detail::binaryAssertComparison::le</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a31400b6aee9c81d74967037c7454f5f9">doctest::detail::binaryAssertComparison::eq</a> = 0
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b">doctest::detail::binaryAssertComparison::ne</a>
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178">doctest::detail::binaryAssertComparison::gt</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6">doctest::detail::binaryAssertComparison::lt</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927">doctest::detail::binaryAssertComparison::ge</a>
+, <a class="el" href="namespacedoctest_1_1detail_1_1binary_assert_comparison.html#a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474">doctest::detail::binaryAssertComparison::le</a>
+<br />
+ }</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Макросы</h2>
+<a id="a709ccd44cac02b9af890e6e1880e406e" name="a709ccd44cac02b9af890e6e1880e406e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a709ccd44cac02b9af890e6e1880e406e">&#9670;&#160;</a></span>DOCTEST_BINARY_RELATIONAL_OP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_BINARY_RELATIONAL_OP</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line"><span class="keyword">template</span> &lt;<span class="keyword">class</span> L, <span class="keyword">class</span> R&gt; <span class="keyword">struct </span>RelationalComparator&lt;n, L, R&gt; { <span class="keywordtype">bool</span> operator()(<span class="keyword">const</span> <a class="code hl_define" href="doctest_8h.html#af2901cafb023c57fb672ccb1bf14f2eb">DOCTEST_REF_WRAP</a>(L) lhs, <span class="keyword">const</span> <a class="code hl_define" href="doctest_8h.html#af2901cafb023c57fb672ccb1bf14f2eb">DOCTEST_REF_WRAP</a>(R) rhs)<span class="keyword"> const </span>{ <span class="keywordflow">return</span> op(lhs, rhs); } };</div>
+<div class="ttc" id="adoctest_8h_html_af2901cafb023c57fb672ccb1bf14f2eb"><div class="ttname"><a href="doctest_8h.html#af2901cafb023c57fb672ccb1bf14f2eb">DOCTEST_REF_WRAP</a></div><div class="ttdeci">#define DOCTEST_REF_WRAP(x)</div><div class="ttdef"><b>Определения</b> doctest.h:572</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="affded31d2dc937d95785e3d17332765b" name="affded31d2dc937d95785e3d17332765b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affded31d2dc937d95785e3d17332765b">&#9670;&#160;</a></span>DOCTEST_CMP_EQ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_EQ</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l == r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a8d05cc6960a068bd84bc215d98112973" name="a8d05cc6960a068bd84bc215d98112973"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d05cc6960a068bd84bc215d98112973">&#9670;&#160;</a></span>DOCTEST_CMP_GE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_GE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l &gt;= r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6cd6ec78f910453372adbdca54d28e96" name="a6cd6ec78f910453372adbdca54d28e96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cd6ec78f910453372adbdca54d28e96">&#9670;&#160;</a></span>DOCTEST_CMP_GT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_GT</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l &gt; r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a324adcbcbb7e31481c2f619a5a0d5a56" name="a324adcbcbb7e31481c2f619a5a0d5a56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a324adcbcbb7e31481c2f619a5a0d5a56">&#9670;&#160;</a></span>DOCTEST_CMP_LE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_LE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l &lt;= r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad17ac1cc3242c45a461b1364c13cde55" name="ad17ac1cc3242c45a461b1364c13cde55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad17ac1cc3242c45a461b1364c13cde55">&#9670;&#160;</a></span>DOCTEST_CMP_LT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_LT</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l &lt; r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a4848f1d467fb5ef1dae4f31d56b8760a" name="a4848f1d467fb5ef1dae4f31d56b8760a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4848f1d467fb5ef1dae4f31d56b8760a">&#9670;&#160;</a></span>DOCTEST_CMP_NE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CMP_NE</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>r</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">l != r</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a4a746a6cb24ff5b89c7b9a86a20335e8" name="a4a746a6cb24ff5b89c7b9a86a20335e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a746a6cb24ff5b89c7b9a86a20335e8">&#9670;&#160;</a></span>DOCTEST_COMPARISON_RETURN_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_COMPARISON_RETURN_TYPE&#160;&#160;&#160;bool</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2fb9073f4525cca30d5a8bb5d32f62c4" name="a2fb9073f4525cca30d5a8bb5d32f62c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb9073f4525cca30d5a8bb5d32f62c4">&#9670;&#160;</a></span>DOCTEST_RELATIONAL_OP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_RELATIONAL_OP</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>op</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> L, <span class="keyword">typename</span> R&gt;                                                                                  \</div>
+<div class="line"><a class="code hl_define" href="doctest_8h.html#a4a746a6cb24ff5b89c7b9a86a20335e8">DOCTEST_COMPARISON_RETURN_TYPE</a> name(<span class="keyword">const</span> <a class="code hl_define" href="doctest_8h.html#af2901cafb023c57fb672ccb1bf14f2eb">DOCTEST_REF_WRAP</a>(L) lhs, <span class="keyword">const</span> <a class="code hl_define" href="doctest_8h.html#af2901cafb023c57fb672ccb1bf14f2eb">DOCTEST_REF_WRAP</a>(R) rhs) {                \</div>
+<div class="line">    <span class="keywordflow">return</span> lhs op rhs;                                                                                             \</div>
+<div class="line">}</div>
+<div class="ttc" id="adoctest_8h_html_a4a746a6cb24ff5b89c7b9a86a20335e8"><div class="ttname"><a href="doctest_8h.html#a4a746a6cb24ff5b89c7b9a86a20335e8">DOCTEST_COMPARISON_RETURN_TYPE</a></div><div class="ttdeci">#define DOCTEST_COMPARISON_RETURN_TYPE</div><div class="ttdef"><b>Определения</b> doctest.h:1725</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_6bfdab46f014b848d1179c5936885fe7.html">public</a></li><li class="navelem"><a href="dir_3ea4419120493035b034b276cdd68be1.html">assert</a></li><li class="navelem"><a href="comparator_8h.html">comparator.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

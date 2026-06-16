@@ -1,0 +1,73 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+reporter.h}
+\hypertarget{public_2reporter_8h}{}\label{public_2reporter_8h}\index{build/\_deps/doctest-\/src/doctest/parts/public/reporter.h@{build/\_deps/doctest-\/src/doctest/parts/public/reporter.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+data.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+message.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+context\+\_\+scope.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+context/\+options.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+string.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+subcase.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+test\+\_\+case.\+h"{}}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{doctest::\+\+Current\+Test\+Case\+Stats}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{doctest::\+\+Test\+Case\+Exception}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{doctest::\+\+Test\+Run\+Stats}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_query_data}{doctest::\+\+Query\+Data}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{doctest::\+\+IReporter}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason}{doctest::\+\+Test\+Case\+Failure\+Reason}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Перечисления}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3c}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Enum}} \{ \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f15910d10778eefaaaa8887b9495784}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+None}} = 0
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca761ed6272c6b5a28331098bc5dc0ee5e}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Assert\+Failure}} = 1
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca181c1c207ded629c9ad4232e138551cf}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Exception}} = 2
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca896e419208c7e3fa2b278b633f81df40}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Crash}} = 4
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca242c0cf46e6519678bab9edb1754ff7c}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Too\+Many\+Failed\+Asserts}} = 8
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca5aa2b9ef1d3ca5c10b4bf255707cc7b4}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Timeout}} = 16
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3cab494df14d91aab9717d0da875f40deae}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Should\+Have\+Failed\+But\+Didnt}} = 32
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f8693d44118d3e873608bda76a4962f}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Should\+Have\+Failed\+And\+Did}} = 64
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca2090673a7a700a62f9dcbd89955ccf65}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Didnt\+Fail\+Exactly\+Num\+Times}} = 128
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca127f67bd6b608d4ea828d6d390dc8511}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Failed\+Exactly\+Num\+Times}} = 256
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca849e81a84122d2eaa7eb880db782dace}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Could\+Have\+Failed\+And\+Did}} = 512
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f15910d10778eefaaaa8887b9495784}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+None}} = 0
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca761ed6272c6b5a28331098bc5dc0ee5e}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Assert\+Failure}} = 1
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca181c1c207ded629c9ad4232e138551cf}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Exception}} = 2
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca896e419208c7e3fa2b278b633f81df40}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Crash}} = 4
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca242c0cf46e6519678bab9edb1754ff7c}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Too\+Many\+Failed\+Asserts}} = 8
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca5aa2b9ef1d3ca5c10b4bf255707cc7b4}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Timeout}} = 16
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3cab494df14d91aab9717d0da875f40deae}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Should\+Have\+Failed\+But\+Didnt}} = 32
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca4f8693d44118d3e873608bda76a4962f}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Should\+Have\+Failed\+And\+Did}} = 64
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca2090673a7a700a62f9dcbd89955ccf65}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Didnt\+Fail\+Exactly\+Num\+Times}} = 128
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca127f67bd6b608d4ea828d6d390dc8511}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Failed\+Exactly\+Num\+Times}} = 256
+, \doxymbox{\hyperlink{namespacedoctest_1_1_test_case_failure_reason_aecb2ca1f80416d60f0d6b96f65859d3ca849e81a84122d2eaa7eb880db782dace}{doctest::\+\+Test\+Case\+Failure\+Reason::\+\+Could\+Have\+Failed\+And\+Did}} = 512
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} void \doxymbox{\hyperlink{namespacedoctest_1_1detail_abfc4121df0d9cb2b33316aeaa0795148}{doctest::\+detail::\+register\+Reporter\+Impl}} (const char \texorpdfstring{$\ast$}{*}name, int prio, \doxymbox{\hyperlink{namespacedoctest_1_1detail_a6123fb0d74a23d42ea5f09ef324a703b}{reporter\+Creator\+Func}} c, bool is\+Reporter) noexcept
+\item 
+{\footnotesize template$<$typename Reporter$>$ }\\\doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacedoctest_1_1detail_ac78a52271e895d8485356c4516a18685}{doctest::\+detail::\+reporter\+Creator}} (const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \&o)
+\item 
+{\footnotesize template$<$typename Reporter$>$ }\\int \doxymbox{\hyperlink{namespacedoctest_a89a5a1fe86004e1f426f7bf0f08d97ea}{doctest::\+register\+Reporter}} (const char \texorpdfstring{$\ast$}{*}name, int priority, bool is\+Reporter) noexcept
+\end{DoxyCompactItemize}

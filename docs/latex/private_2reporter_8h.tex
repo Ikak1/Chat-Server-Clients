@@ -1,0 +1,45 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+reporter.h}
+\hypertarget{private_2reporter_8h}{}\label{private_2reporter_8h}\index{build/\_deps/doctest-\/src/doctest/parts/private/reporter.h@{build/\_deps/doctest-\/src/doctest/parts/private/reporter.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+prelude.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+context\+\_\+state.\+h"{}}\newline
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{private_2reporter_8h_a590edce32e9348c4b55365ef126426d7}{DOCTEST\+\_\+\+ITERATE\+\_\+\+THROUGH\+\_\+\+REPORTERS}}(function, ...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Определения типов}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{doctest::\+detail::\+reporter\+Map}} = std::\+map$<$std::\+pair$<$int, \doxymbox{\hyperlink{class_string}{String}}$>$, \doxymbox{\hyperlink{namespacedoctest_1_1detail_a6123fb0d74a23d42ea5f09ef324a703b}{detail::\+reporter\+Creator\+Func}}$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{reporter\+Map}} \& \doxymbox{\hyperlink{namespacedoctest_1_1detail_addb05da06b7dedda48664406f8536b11}{doctest::\+detail::\+get\+Reporters}} () noexcept
+\item 
+\doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{reporter\+Map}} \& \doxymbox{\hyperlink{namespacedoctest_1_1detail_a3a10feff4b92c5102485abace5441086}{doctest::\+detail::\+get\+Listeners}} () noexcept
+\end{DoxyCompactItemize}
+
+
+\label{private_2reporter_8h_doc-define-members}
+\Hypertarget{private_2reporter_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{private_2reporter_8h_a590edce32e9348c4b55365ef126426d7}\index{reporter.h@{reporter.h}!DOCTEST\_ITERATE\_THROUGH\_REPORTERS@{DOCTEST\_ITERATE\_THROUGH\_REPORTERS}}
+\index{DOCTEST\_ITERATE\_THROUGH\_REPORTERS@{DOCTEST\_ITERATE\_THROUGH\_REPORTERS}!reporter.h@{reporter.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_ITERATE\_THROUGH\_REPORTERS}{DOCTEST\_ITERATE\_THROUGH\_REPORTERS}}
+{\footnotesize\ttfamily \label{private_2reporter_8h_a590edce32e9348c4b55365ef126426d7} 
+\+\#define DOCTEST\+\_\+\+ITERATE\+\_\+\+THROUGH\+\_\+\+REPORTERS(\begin{DoxyParamCaption}\item[{}]{function}{, }\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&curr\_rep:\ g\_cs-\/>\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_state_abe7b908f2d0ddd7e637b0d1bf793c9f0}{reporters\_currently\_used}})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{curr\_rep-\/>function(\_\_VA\_ARGS\_\_)}
+
+\end{DoxyCode}

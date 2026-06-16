@@ -1,0 +1,69 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+scripts/\+bench/\+bench.py}
+\hypertarget{bench_8py}{}\label{bench_8py}\index{build/\_deps/doctest-\/src/scripts/bench/bench.py@{build/\_deps/doctest-\/src/scripts/bench/bench.py}}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacebench}{bench}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacebench_a38d1a2aef49378951d2da68546b20327}{bench.\+add\+Common\+Flags}} (parser)
+\item 
+\doxymbox{\hyperlink{namespacebench_a58c661e464cd19a3df133eabfdfe3671}{bench.\+compile}} (args)
+\item 
+\doxymbox{\hyperlink{namespacebench_ab9ca5288bd9b3e8a99df88f8ff46698b}{bench.\+runtime}} (args)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacebench_abd56138379be6816ab86ff1d7695a816}{bench.\+parser}} = argparse.\+Argument\+Parser()
+\item 
+\doxymbox{\hyperlink{namespacebench_a3c99f96895a47f4328cbabd7d72d44d6}{bench.\+subparsers}} = parser.\+add\+\_\+subparsers()
+\item 
+\doxymbox{\hyperlink{namespacebench_a7d9d10649b50acc709ce1f6338d34f48}{bench.\+parser\+\_\+c}} = subparsers.\+add\+\_\+parser(\textquotesingle{}\doxymbox{\hyperlink{namespacebench_a58c661e464cd19a3df133eabfdfe3671}{compile}}\textquotesingle{}, \doxymbox{\hyperlink{namespacebench_ab56ea727fb0f04b558c15f39c5c9ce03}{help}}=\textquotesingle{}benchmark \doxymbox{\hyperlink{namespacebench_a58c661e464cd19a3df133eabfdfe3671}{compile}} times\textquotesingle{})
+\item 
+\doxymbox{\hyperlink{namespacebench_ae2deebb589c32069d49dd046c3a5d800}{bench.\+action}}
+\item 
+\doxymbox{\hyperlink{namespacebench_ab56ea727fb0f04b558c15f39c5c9ce03}{bench.\+help}}
+\item 
+\doxymbox{\hyperlink{namespacebench_a2bf40612e01424144f5520a36a5d878f}{bench.\+parser\+\_\+r}} = subparsers.\+add\+\_\+parser(\textquotesingle{}\doxymbox{\hyperlink{namespacebench_ab9ca5288bd9b3e8a99df88f8ff46698b}{runtime}}\textquotesingle{}, \doxymbox{\hyperlink{namespacebench_ab56ea727fb0f04b558c15f39c5c9ce03}{help}}=\textquotesingle{}benchmark \doxymbox{\hyperlink{namespacebench_ab9ca5288bd9b3e8a99df88f8ff46698b}{runtime}}\textquotesingle{})
+\item 
+\doxymbox{\hyperlink{namespacebench_a9c991e4e8b85fe943346b8c680952727}{bench.\+type}}
+\item 
+\doxymbox{\hyperlink{namespacebench_a749bf9cb640c901dd75d5782959df4b8}{bench.\+int}}
+\item 
+\doxymbox{\hyperlink{namespacebench_a1a2e7ce3cad58089c2bbef352dff6145}{bench.\+default}}
+\item 
+\doxymbox{\hyperlink{namespacebench_ab1d526655bd5cba92fe4f0a8e7575a45}{bench.\+func}}
+\item 
+\doxymbox{\hyperlink{namespacebench_a608a03d270995ecd8974becbaa517116}{bench.\+args}} = parser.\+parse\+\_\+args()
+\item 
+\doxymbox{\hyperlink{namespacebench_ac8589b144c2f4f80126edb5b64100a21}{bench.\+width}}
+\item 
+str \doxymbox{\hyperlink{namespacebench_aaf162e97c86d20737a3dd19ae840a75a}{bench.\+catch\+\_\+ver}} = "{}2.\+3.\+0"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a5f7a535dd21725a2ef95b009229d31e6}{bench.\+catch\+\_\+header}} = "{}catch."{} + \doxymbox{\hyperlink{namespacebench_aaf162e97c86d20737a3dd19ae840a75a}{catch\+\_\+ver}} + "{}.hpp"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a90155a3ff0c753a5b68d36269c22e632}{bench.\+the\+\_\+folder}} = \textquotesingle{}project\textquotesingle{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_aca215d1f68c4c6458b91196126dcd679}{bench.\+defines}} = "{}"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a06c00e105126c360df08009082bd4ea7}{bench.\+define\+\_\+implement}} = "{}\+\#define DOCTEST\+\_\+\+CONFIG\+\_\+\+IMPLEMENT\textbackslash{}n"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a17612ed414826e8a0316114d40f3fcbd}{bench.\+macro}} = "{} CHECK(a == b);\textbackslash{}n"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a4be165b4d9ec3b9bae038c34439ac328}{bench.\+include}} = \textquotesingle{}\+\#include "{}doctest.\+h"{}\textbackslash{}n\textquotesingle{}
+\item 
+\doxymbox{\hyperlink{namespacebench_a77947313af56951cedb44c9592bbf758}{bench.\+f}} = open(str(i) + \textquotesingle{}.cpp\textquotesingle{}, \textquotesingle{}w\textquotesingle{}, encoding="{}utf-\/8"{}, newline="{}\textbackslash{}n"{})
+\item 
+str \doxymbox{\hyperlink{namespacebench_a6777e8af8550d7f48e2e26165aa35a2c}{bench.\+compiler}} = "{}"{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a0b7682cb1c563c989bbecf8678778bff}{bench.\+cmake\+\_\+command}} = \textquotesingle{}cmake . -\/G "{}Visual Studio 15 Win64"{}\textquotesingle{}
+\item 
+str \doxymbox{\hyperlink{namespacebench_a620e7db8ca35c983633873f4ed59e6e2}{bench.\+the\+\_\+config}} = \textquotesingle{}\textquotesingle{}
+\item 
+\doxymbox{\hyperlink{namespacebench_a8bb2558915414b0e3454fd161abd7227}{bench.\+start}} = datetime.\+now()
+\item 
+\doxymbox{\hyperlink{namespacebench_a7ce78ea39893edd8f6e84722cda05eff}{bench.\+end}} = datetime.\+now()
+\end{DoxyCompactItemize}

@@ -1,0 +1,351 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/doctest/parts/private/prelude.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('prelude_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл prelude.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="doctest__fwd_8h_source.html">doctest/parts/doctest_fwd.h</a>&quot;</code><br />
+<code>#include &lt;ctime&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;climits&gt;</code><br />
+<code>#include &lt;new&gt;</code><br />
+<code>#include &lt;cstdio&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
+<code>#include &lt;cstring&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;iomanip&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;atomic&gt;</code><br />
+<code>#include &lt;mutex&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;unordered_set&gt;</code><br />
+<code>#include &lt;exception&gt;</code><br />
+<code>#include &lt;stdexcept&gt;</code><br />
+<code>#include &lt;cfloat&gt;</code><br />
+<code>#include &lt;cctype&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;sys/time.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+</div>
+<p><a href="prelude_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a5962860c69c4e8f270e8a4305b0b10c1" id="r_a5962860c69c4e8f270e8a4305b0b10c1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5962860c69c4e8f270e8a4305b0b10c1">DOCTEST_DECLARE_MUTEX</a>(name)</td></tr>
+<tr class="memitem:ae423a042928382c76334d70b7f501c9f" id="r_ae423a042928382c76334d70b7f501c9f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae423a042928382c76334d70b7f501c9f">DOCTEST_DECLARE_STATIC_MUTEX</a>(name)</td></tr>
+<tr class="memitem:a32807dcba98f24c61716160bff8025c7" id="r_a32807dcba98f24c61716160bff8025c7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a32807dcba98f24c61716160bff8025c7">DOCTEST_LOCK_MUTEX</a>(name)</td></tr>
+<tr class="memitem:abd165ee6474b5b75bf075842fff13a04" id="r_abd165ee6474b5b75bf075842fff13a04"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abd165ee6474b5b75bf075842fff13a04">STDOUT_FILENO</a>&#160;&#160;&#160;fileno(stdout)</td></tr>
+<tr class="memitem:a613ab1d060fe3fb972c3b777744e7579" id="r_a613ab1d060fe3fb972c3b777744e7579"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a613ab1d060fe3fb972c3b777744e7579">DOCTEST_COUNTOF</a>(x)</td></tr>
+<tr class="memitem:ad560d71151aef18edd4ca7a13e1c16ee" id="r_ad560d71151aef18edd4ca7a13e1c16ee"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad560d71151aef18edd4ca7a13e1c16ee">DOCTEST_BRANCH_ON_DISABLED</a>(if_disabled,  if_not_disabled)</td></tr>
+<tr class="memitem:a8f3293f622cc7fbd71ddfeb73fb37340" id="r_a8f3293f622cc7fbd71ddfeb73fb37340"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8f3293f622cc7fbd71ddfeb73fb37340">DOCTEST_THREAD_LOCAL</a>&#160;&#160;&#160;thread_local</td></tr>
+<tr class="memitem:a9287b3dcfc1184fca554e6e1674fee4c" id="r_a9287b3dcfc1184fca554e6e1674fee4c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9287b3dcfc1184fca554e6e1674fee4c">DOCTEST_MULTI_LANE_ATOMICS_THREAD_LANES</a>&#160;&#160;&#160;32</td></tr>
+<tr class="memitem:ace932f88ae6fa26ad3862e9abb187867" id="r_ace932f88ae6fa26ad3862e9abb187867"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ace932f88ae6fa26ad3862e9abb187867">DOCTEST_MULTI_LANE_ATOMICS_CACHE_LINE_SIZE</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a6f9f6fd57a2d5f380767593ae98a71e2" id="r_a6f9f6fd57a2d5f380767593ae98a71e2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6f9f6fd57a2d5f380767593ae98a71e2">DOCTEST_CDECL</a>&#160;&#160;&#160;__cdecl</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Макросы</h2>
+<a id="ad560d71151aef18edd4ca7a13e1c16ee" name="ad560d71151aef18edd4ca7a13e1c16ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad560d71151aef18edd4ca7a13e1c16ee">&#9670;&#160;</a></span>DOCTEST_BRANCH_ON_DISABLED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_BRANCH_ON_DISABLED</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>if_disabled</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>if_not_disabled</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">if_not_disabled</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a6f9f6fd57a2d5f380767593ae98a71e2" name="a6f9f6fd57a2d5f380767593ae98a71e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f9f6fd57a2d5f380767593ae98a71e2">&#9670;&#160;</a></span>DOCTEST_CDECL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CDECL&#160;&#160;&#160;__cdecl</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a613ab1d060fe3fb972c3b777744e7579" name="a613ab1d060fe3fb972c3b777744e7579"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a613ab1d060fe3fb972c3b777744e7579">&#9670;&#160;</a></span>DOCTEST_COUNTOF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_COUNTOF</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">(<span class="keyword">sizeof</span>(x) / <span class="keyword">sizeof</span>(x[0]))</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a5962860c69c4e8f270e8a4305b0b10c1" name="a5962860c69c4e8f270e8a4305b0b10c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5962860c69c4e8f270e8a4305b0b10c1">&#9670;&#160;</a></span>DOCTEST_DECLARE_MUTEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_DECLARE_MUTEX</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">std::mutex name;</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ae423a042928382c76334d70b7f501c9f" name="ae423a042928382c76334d70b7f501c9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae423a042928382c76334d70b7f501c9f">&#9670;&#160;</a></span>DOCTEST_DECLARE_STATIC_MUTEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_DECLARE_STATIC_MUTEX</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line"><span class="keyword">static</span> <a class="code hl_define" href="#a5962860c69c4e8f270e8a4305b0b10c1">DOCTEST_DECLARE_MUTEX</a>(name)</div>
+<div class="ttc" id="aprelude_8h_html_a5962860c69c4e8f270e8a4305b0b10c1"><div class="ttname"><a href="#a5962860c69c4e8f270e8a4305b0b10c1">DOCTEST_DECLARE_MUTEX</a></div><div class="ttdeci">#define DOCTEST_DECLARE_MUTEX(name)</div><div class="ttdef"><b>Определения</b> prelude.h:36</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a32807dcba98f24c61716160bff8025c7" name="a32807dcba98f24c61716160bff8025c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32807dcba98f24c61716160bff8025c7">&#9670;&#160;</a></span>DOCTEST_LOCK_MUTEX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_LOCK_MUTEX</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line"><span class="keyword">const</span> std::lock_guard&lt;std::mutex&gt; <a class="code hl_define" href="doctest_8h.html#ac2799231daab4b10ca221f997ef94981">DOCTEST_ANONYMOUS</a>(DOCTEST_ANON_LOCK_)(name);</div>
+<div class="ttc" id="adoctest_8h_html_ac2799231daab4b10ca221f997ef94981"><div class="ttname"><a href="doctest_8h.html#ac2799231daab4b10ca221f997ef94981">DOCTEST_ANONYMOUS</a></div><div class="ttdeci">#define DOCTEST_ANONYMOUS(x)</div><div class="ttdef"><b>Определения</b> doctest.h:569</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ace932f88ae6fa26ad3862e9abb187867" name="ace932f88ae6fa26ad3862e9abb187867"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace932f88ae6fa26ad3862e9abb187867">&#9670;&#160;</a></span>DOCTEST_MULTI_LANE_ATOMICS_CACHE_LINE_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MULTI_LANE_ATOMICS_CACHE_LINE_SIZE&#160;&#160;&#160;64</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9287b3dcfc1184fca554e6e1674fee4c" name="a9287b3dcfc1184fca554e6e1674fee4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9287b3dcfc1184fca554e6e1674fee4c">&#9670;&#160;</a></span>DOCTEST_MULTI_LANE_ATOMICS_THREAD_LANES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MULTI_LANE_ATOMICS_THREAD_LANES&#160;&#160;&#160;32</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8f3293f622cc7fbd71ddfeb73fb37340" name="a8f3293f622cc7fbd71ddfeb73fb37340"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f3293f622cc7fbd71ddfeb73fb37340">&#9670;&#160;</a></span>DOCTEST_THREAD_LOCAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_THREAD_LOCAL&#160;&#160;&#160;thread_local</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd165ee6474b5b75bf075842fff13a04" name="abd165ee6474b5b75bf075842fff13a04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd165ee6474b5b75bf075842fff13a04">&#9670;&#160;</a></span>STDOUT_FILENO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define STDOUT_FILENO&#160;&#160;&#160;fileno(stdout)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_422f51921bbd02d434839afe9399a3ac.html">private</a></li><li class="navelem"><a href="prelude_8h.html">prelude.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

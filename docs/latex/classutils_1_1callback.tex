@@ -1,0 +1,175 @@
+\doxysection{Шаблон класса utils::\+callback\texorpdfstring{$<$}{<} Fn \texorpdfstring{$>$}{>}}
+\hypertarget{classutils_1_1callback}{}\label{classutils_1_1callback}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+
+
+{\ttfamily \+\#include $<$callback.\+h$>$}
+
+\doxysubsubsection*{Открытые типы}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{classutils_1_1callback_a4fba476087f4945885eacafafc3a201a}{traits\+\_\+type}} = \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{detail::\+callback\+\_\+traits}}$<$Fn$>$
+\item 
+using \doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}} = typename traits\+\_\+type::\+function\+\_\+type
+\item 
+using \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\+\_\+type}} = typename traits\+\_\+type::\+args\+\_\+type
+\item 
+using \doxymbox{\hyperlink{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}{return\+\_\+type}} = typename traits\+\_\+type::\+return\+\_\+type
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}} ()
+\begin{DoxyCompactList}\small\item\em Constructs a callback with the default handler. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classutils_1_1callback_ad5232f51a0a30f4e08d0fc8fa620cb99}{callback}} (\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}} fn)
+\begin{DoxyCompactList}\small\item\em Constructs a callback with the supplied handler. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}} \& \doxymbox{\hyperlink{classutils_1_1callback_ab940d8b51aa47cceda7907971a3603f1}{operator=}} (\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}} fn)
+\begin{DoxyCompactList}\small\item\em Sets a new handler for the callback. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classutils_1_1callback_a861ad88dab8dc3bbf7f31d0de1a9cf75}{set\+\_\+handler}} (\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}} fn)
+\begin{DoxyCompactList}\small\item\em Sets a new handler for the callback. \end{DoxyCompactList}\item 
+const std::\+vector$<$ \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\+\_\+type}} $>$ \& \doxymbox{\hyperlink{classutils_1_1callback_a15f2818d3106e294356c8d89ae6fcb58}{call\+\_\+history}} () noexcept
+\item 
+const \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\+\_\+type}} \& \doxymbox{\hyperlink{classutils_1_1callback_acda534cbfab0442c111c268ffa77082a}{latest\+\_\+call}} ()
+\item 
+\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::\+size\+\_\+t}} \doxymbox{\hyperlink{classutils_1_1callback_a616f16214f3666bbcf10fdbb07b74375}{call\+\_\+count}} () noexcept
+\item 
+{\footnotesize template$<$typename... Inner\+Args$>$ }\\\doxymbox{\hyperlink{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}{return\+\_\+type}} \doxymbox{\hyperlink{classutils_1_1callback_a74eeb8ee5c0188cec591263bcd253087}{operator()}} (Inner\+Args \&\&...args)
+\begin{DoxyCompactList}\small\item\em Records the arguments, and forwards them to the handler. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+\subsubsection*{template$<$typename Fn$>$\newline
+class utils::\+callback$<$ Fn $>$}
+\doxylink{classutils_1_1callback}{utils::\+callback$<$\+Fn$>$} is analogous to std::\+function$<$\+Fn$>$, except it automatically tracks call histories. This is to support patterns in function where we need to confirm that the callback was called, without having to resort to hacks like shared state. 
+
+\label{classutils_1_1callback_doc-typedef-members}
+\Hypertarget{classutils_1_1callback_doc-typedef-members}
+\doxysubsection{Определения типов}
+\Hypertarget{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!args\_type@{args\_type}}
+\index{args\_type@{args\_type}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{args\_type}{args\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1} 
+template$<$typename Fn$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+args\+\_\+type = typename traits\+\_\+type::\+args\+\_\+type}
+
+\Hypertarget{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!function\_type@{function\_type}}
+\index{function\_type@{function\_type}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{function\_type}{function\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068} 
+template$<$typename Fn$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+function\+\_\+type = typename traits\+\_\+type::\+function\+\_\+type}
+
+\Hypertarget{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!return\_type@{return\_type}}
+\index{return\_type@{return\_type}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{return\_type}{return\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918} 
+template$<$typename Fn$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+return\+\_\+type = typename traits\+\_\+type::\+return\+\_\+type}
+
+\Hypertarget{classutils_1_1callback_a4fba476087f4945885eacafafc3a201a}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!traits\_type@{traits\_type}}
+\index{traits\_type@{traits\_type}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{traits\_type}{traits\_type}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a4fba476087f4945885eacafafc3a201a} 
+template$<$typename Fn$>$ \\
+using \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+traits\+\_\+type = \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{detail::\+callback\+\_\+traits}}$<$Fn$>$}
+
+
+
+\label{classutils_1_1callback_doc-constructors}
+\Hypertarget{classutils_1_1callback_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!callback@{callback}}
+\index{callback@{callback}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{callback()}{callback()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb} 
+template$<$typename Fn$>$ \\
+\doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+callback (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a callback with the default handler. 
+
+\Hypertarget{classutils_1_1callback_ad5232f51a0a30f4e08d0fc8fa620cb99}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!callback@{callback}}
+\index{callback@{callback}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{callback()}{callback()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_ad5232f51a0a30f4e08d0fc8fa620cb99} 
+template$<$typename Fn$>$ \\
+\doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+callback (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}}}]{fn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructs a callback with the supplied handler. 
+
+
+
+\label{classutils_1_1callback_doc-func-members}
+\Hypertarget{classutils_1_1callback_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{classutils_1_1callback_a616f16214f3666bbcf10fdbb07b74375}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!call\_count@{call\_count}}
+\index{call\_count@{call\_count}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{call\_count()}{call\_count()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a616f16214f3666bbcf10fdbb07b74375} 
+template$<$typename Fn$>$ \\
+\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::\+size\+\_\+t}} \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+call\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+\begin{DoxyReturn}{Возвращает}
+the number of calls made to the callback 
+\end{DoxyReturn}
+\Hypertarget{classutils_1_1callback_a15f2818d3106e294356c8d89ae6fcb58}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!call\_history@{call\_history}}
+\index{call\_history@{call\_history}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{call\_history()}{call\_history()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a15f2818d3106e294356c8d89ae6fcb58} 
+template$<$typename Fn$>$ \\
+const std::\+vector$<$ \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\+\_\+type}} $>$ \& \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+call\+\_\+history (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [noexcept]}}
+
+\begin{DoxyReturn}{Возвращает}
+the call history of the callback 
+\end{DoxyReturn}
+\Hypertarget{classutils_1_1callback_acda534cbfab0442c111c268ffa77082a}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!latest\_call@{latest\_call}}
+\index{latest\_call@{latest\_call}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{latest\_call()}{latest\_call()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_acda534cbfab0442c111c268ffa77082a} 
+template$<$typename Fn$>$ \\
+const \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\+\_\+type}} \& \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+latest\+\_\+call (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\begin{DoxyReturn}{Возвращает}
+the most recent call history of the callback 
+\end{DoxyReturn}
+\Hypertarget{classutils_1_1callback_a74eeb8ee5c0188cec591263bcd253087}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a74eeb8ee5c0188cec591263bcd253087} 
+template$<$typename Fn$>$ \\
+template$<$typename... Inner\+Args$>$ \\
+\doxymbox{\hyperlink{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}{return\+\_\+type}} \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+operator() (\begin{DoxyParamCaption}\item[{Inner\+Args \&\&...}]{args}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Records the arguments, and forwards them to the handler. 
+
+\Hypertarget{classutils_1_1callback_ab940d8b51aa47cceda7907971a3603f1}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!operator=@{operator=}}
+\index{operator=@{operator=}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_ab940d8b51aa47cceda7907971a3603f1} 
+template$<$typename Fn$>$ \\
+\doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}} \& \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}}}]{fn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets a new handler for the callback. 
+
+\Hypertarget{classutils_1_1callback_a861ad88dab8dc3bbf7f31d0de1a9cf75}\index{utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}!set\_handler@{set\_handler}}
+\index{set\_handler@{set\_handler}!utils::callback$<$ Fn $>$@{utils::callback$<$ Fn $>$}}
+\doxysubsubsection{\texorpdfstring{set\_handler()}{set\_handler()}}
+{\footnotesize\ttfamily \label{classutils_1_1callback_a861ad88dab8dc3bbf7f31d0de1a9cf75} 
+template$<$typename Fn$>$ \\
+void \doxymbox{\hyperlink{classutils_1_1callback}{utils::\+callback}}$<$ Fn $>$::\+set\+\_\+handler (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\+\_\+type}}}]{fn}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Sets a new handler for the callback. 
+
+
+
+Объявления и описания членов класса находятся в файле:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+tests/\+common/\+utils/\+\doxymbox{\hyperlink{callback_8h}{callback.\+h}}\end{DoxyCompactItemize}

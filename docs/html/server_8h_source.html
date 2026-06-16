@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Исходный файл server/include/server.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('server_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">server.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="server_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef SERVER_H</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define SERVER_H</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;mutex&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">extern</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="server_8h.html#a11717c934f77ad5167dac5d28562d85a">PORT</a>;             </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">extern</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="server_8h.html#a0c7522e7c88b2dbaaf2fa0b2590d3293">MAX_CLIENTS</a>;      </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">extern</span> <span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="server_8h.html#a91f806c1bc7c1f4f402a627773840252">BUFFER_SIZE</a>;      </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">extern</span> <span class="keyword">const</span> std::string <a class="code hl_variable" href="server_8h.html#a48eab280d604712ae568bf6a6b00312e">LOG_FILE</a>; </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">extern</span> std::mutex <a class="code hl_variable" href="server_8h.html#a1fc673d29ec13c406c140b4bbe7ff31c">clientsMutex</a>;    </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">extern</span> std::ofstream <a class="code hl_variable" href="server_8h.html#a436ee5100c9f7c541dc8648cf2afec59">logFile</a>;      </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="struct_client.html">   24</a></span><span class="keyword">struct </span><a class="code hl_struct" href="struct_client.html">Client</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="struct_client.html#ad085d064e89a4f4b5772e049e75d806b">   25</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="struct_client.html#ad085d064e89a4f4b5772e049e75d806b">fd</a>;               </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="struct_client.html#a698016dabdfb42e5e3d8c506b4272163">   26</a></span>    std::string <a class="code hl_variable" href="struct_client.html#a698016dabdfb42e5e3d8c506b4272163">nickname</a>; </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>};</div>
+</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keyword">extern</span> std::vector&lt;Client&gt; <a class="code hl_variable" href="server_8h.html#a8c15579eea40e5573f26bcf671f3fda9">clients</a>; </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>std::string <a class="code hl_function" href="server_8h.html#ad071810deec42b0244cfc9e838a7aff1">currentTime</a>();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#af7c39e404c1b294b3fd521751c088fe5">writeLog</a>(<span class="keyword">const</span> std::string &amp;message);</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#ac99486658ab584d1140fa613bd01a470">sendTo</a>(<span class="keywordtype">int</span> fd, <span class="keyword">const</span> std::string &amp;message);</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#a37081e8ca3fe8064847736435ea8eb42">broadcast</a>(<span class="keyword">const</span> std::string &amp;message, <span class="keywordtype">int</span> senderFd);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#a9349aa6d104efb9d88a0713422fca55f">broadcastAll</a>(<span class="keyword">const</span> std::string &amp;message);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keywordtype">int</span> <a class="code hl_function" href="server_8h.html#a9d5317e48d3c45be55ec2618cbbca73b">findFdByNickname</a>(<span class="keyword">const</span> std::string &amp;nick);</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#a62f0cee72ce14d1188b070607d12f5ab">handleCommand</a>(<span class="keyword">const</span> std::string &amp;cmd, <a class="code hl_struct" href="struct_client.html">Client</a> &amp;sender);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span><span class="keywordtype">void</span> <a class="code hl_function" href="server_8h.html#ac3237ccc33941dc1b0ead4c177dde9b3">handleClient</a>(<span class="keywordtype">int</span> clientFd);</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aserver_8h_html_a0c7522e7c88b2dbaaf2fa0b2590d3293"><div class="ttname"><a href="server_8h.html#a0c7522e7c88b2dbaaf2fa0b2590d3293">MAX_CLIENTS</a></div><div class="ttdeci">const int MAX_CLIENTS</div><div class="ttdoc">Максимальное количество клиентов в очереди прослушивания.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:20</div></div>
+<div class="ttc" id="aserver_8h_html_a11717c934f77ad5167dac5d28562d85a"><div class="ttname"><a href="server_8h.html#a11717c934f77ad5167dac5d28562d85a">PORT</a></div><div class="ttdeci">const int PORT</div><div class="ttdoc">Порт, на котором сервер ожидает входящие соединения.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:19</div></div>
+<div class="ttc" id="aserver_8h_html_a1fc673d29ec13c406c140b4bbe7ff31c"><div class="ttname"><a href="server_8h.html#a1fc673d29ec13c406c140b4bbe7ff31c">clientsMutex</a></div><div class="ttdeci">std::mutex clientsMutex</div><div class="ttdef"><b>Определения</b> server_lib.cpp:24</div></div>
+<div class="ttc" id="aserver_8h_html_a37081e8ca3fe8064847736435ea8eb42"><div class="ttname"><a href="server_8h.html#a37081e8ca3fe8064847736435ea8eb42">broadcast</a></div><div class="ttdeci">void broadcast(const std::string &amp;message, int senderFd)</div><div class="ttdoc">Рассылает сообщение всем участникам чата, кроме автора.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:44</div></div>
+<div class="ttc" id="aserver_8h_html_a436ee5100c9f7c541dc8648cf2afec59"><div class="ttname"><a href="server_8h.html#a436ee5100c9f7c541dc8648cf2afec59">logFile</a></div><div class="ttdeci">std::ofstream logFile</div><div class="ttdoc">Объект файлового потока для записи логов программы.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:25</div></div>
+<div class="ttc" id="aserver_8h_html_a48eab280d604712ae568bf6a6b00312e"><div class="ttname"><a href="server_8h.html#a48eab280d604712ae568bf6a6b00312e">LOG_FILE</a></div><div class="ttdeci">const std::string LOG_FILE</div><div class="ttdoc">Имя файла, в который сохраняется история чата.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:22</div></div>
+<div class="ttc" id="aserver_8h_html_a62f0cee72ce14d1188b070607d12f5ab"><div class="ttname"><a href="server_8h.html#a62f0cee72ce14d1188b070607d12f5ab">handleCommand</a></div><div class="ttdeci">void handleCommand(const std::string &amp;cmd, Client &amp;sender)</div><div class="ttdoc">Разбирает и обрабатывает пользовательские команды, начинающиеся с символа &#39;/&#39;.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:67</div></div>
+<div class="ttc" id="aserver_8h_html_a8c15579eea40e5573f26bcf671f3fda9"><div class="ttname"><a href="server_8h.html#a8c15579eea40e5573f26bcf671f3fda9">clients</a></div><div class="ttdeci">std::vector&lt; Client &gt; clients</div><div class="ttdoc">Динамический массив (вектор) всех активных клиентов.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:23</div></div>
+<div class="ttc" id="aserver_8h_html_a91f806c1bc7c1f4f402a627773840252"><div class="ttname"><a href="server_8h.html#a91f806c1bc7c1f4f402a627773840252">BUFFER_SIZE</a></div><div class="ttdeci">const int BUFFER_SIZE</div><div class="ttdoc">Размер буфера (в байтах) для чтения сетевых пакетов.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:21</div></div>
+<div class="ttc" id="aserver_8h_html_a9349aa6d104efb9d88a0713422fca55f"><div class="ttname"><a href="server_8h.html#a9349aa6d104efb9d88a0713422fca55f">broadcastAll</a></div><div class="ttdeci">void broadcastAll(const std::string &amp;message)</div><div class="ttdoc">Рассылает сообщение абсолютно всем подключенным пользователям.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:53</div></div>
+<div class="ttc" id="aserver_8h_html_a9d5317e48d3c45be55ec2618cbbca73b"><div class="ttname"><a href="server_8h.html#a9d5317e48d3c45be55ec2618cbbca73b">findFdByNickname</a></div><div class="ttdeci">int findFdByNickname(const std::string &amp;nick)</div><div class="ttdoc">Ищет сокет пользователя по его текстовому никнейму.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:60</div></div>
+<div class="ttc" id="aserver_8h_html_ac3237ccc33941dc1b0ead4c177dde9b3"><div class="ttname"><a href="server_8h.html#ac3237ccc33941dc1b0ead4c177dde9b3">handleClient</a></div><div class="ttdeci">void handleClient(int clientFd)</div><div class="ttdoc">Рабочая функция потока для индивидуального обслуживания клиента.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:133</div></div>
+<div class="ttc" id="aserver_8h_html_ac99486658ab584d1140fa613bd01a470"><div class="ttname"><a href="server_8h.html#ac99486658ab584d1140fa613bd01a470">sendTo</a></div><div class="ttdeci">void sendTo(int fd, const std::string &amp;message)</div><div class="ttdoc">Отправляет текстовое сообщение конкретному сокету.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:39</div></div>
+<div class="ttc" id="aserver_8h_html_ad071810deec42b0244cfc9e838a7aff1"><div class="ttname"><a href="server_8h.html#ad071810deec42b0244cfc9e838a7aff1">currentTime</a></div><div class="ttdeci">std::string currentTime()</div><div class="ttdoc">Получает текущее системное время.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:26</div></div>
+<div class="ttc" id="aserver_8h_html_af7c39e404c1b294b3fd521751c088fe5"><div class="ttname"><a href="server_8h.html#af7c39e404c1b294b3fd521751c088fe5">writeLog</a></div><div class="ttdeci">void writeLog(const std::string &amp;message)</div><div class="ttdoc">Записывает текстовое сообщение в лог-файл с автоматическим указанием времени.</div><div class="ttdef"><b>Определения</b> server_lib.cpp:32</div></div>
+<div class="ttc" id="astruct_client_html"><div class="ttname"><a href="struct_client.html">Client</a></div><div class="ttdoc">Структура, представляющая подключенного к серверу пользователя.</div><div class="ttdef"><b>Определения</b> server.h:24</div></div>
+<div class="ttc" id="astruct_client_html_a698016dabdfb42e5e3d8c506b4272163"><div class="ttname"><a href="struct_client.html#a698016dabdfb42e5e3d8c506b4272163">Client::nickname</a></div><div class="ttdeci">std::string nickname</div><div class="ttdoc">Ник клиента</div><div class="ttdef"><b>Определения</b> server.h:26</div></div>
+<div class="ttc" id="astruct_client_html_ad085d064e89a4f4b5772e049e75d806b"><div class="ttname"><a href="struct_client.html#ad085d064e89a4f4b5772e049e75d806b">Client::fd</a></div><div class="ttdeci">int fd</div><div class="ttdoc">дескриптор клиента</div><div class="ttdef"><b>Определения</b> server.h:25</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li><li class="navelem"><a href="server_8h.html">server.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

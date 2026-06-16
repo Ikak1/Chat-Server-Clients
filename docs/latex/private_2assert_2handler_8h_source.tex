@@ -1,0 +1,34 @@
+\doxysection{handler.\+h}
+\hypertarget{private_2assert_2handler_8h_source}{}\label{private_2assert_2handler_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/assert/handler.h@{build/\_deps/doctest-\/src/doctest/parts/private/assert/handler.h}}
+\doxymbox{\hyperlink{private_2assert_2handler_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_ASSERT\_HANDLER}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_ASSERT\_HANDLER}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a6894c562e20956862bff873c68de7000}{addAssert}}(\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ at);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_aa6ecd6b157be09c5c2dd6718fdafc82a}{addFailedAssert}}(\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assertType::Enum}}\ at);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_POSIX\_SIGNALS)\ ||\ defined(DOCTEST\_CONFIG\_WINDOWS\_SEH)}}
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{void}\ reportFatal(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&message);}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_POSIX\_SIGNALS\ ||\ DOCTEST\_CONFIG\_WINDOWS\_SEH}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00022\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_ASSERT\_HANDLER}}
+
+\end{DoxyCode}

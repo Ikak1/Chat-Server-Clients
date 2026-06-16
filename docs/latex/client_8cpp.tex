@@ -1,0 +1,49 @@
+\doxysection{Файл src/\+client.cpp}
+\hypertarget{client_8cpp}{}\label{client_8cpp}\index{src/client.cpp@{src/client.cpp}}
+
+
+Точка входа в программу сетевого клиента.  
+
+
+{\ttfamily \+\#include "{}client.\+h"{}}\newline
+{\ttfamily \+\#include $<$arpa/\+inet.\+h$>$}\newline
+{\ttfamily \+\#include $<$netinet/\+in.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$thread$>$}\newline
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{client_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Главная функция программы. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Точка входа в программу сетевого клиента. 
+
+Файл отвечает за инициализацию сокета, разбор аргументов командной строки, установку соединения с сервером и запуск рабочих потоков. 
+
+\label{client_8cpp_doc-func-members}
+\Hypertarget{client_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{client_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\index{client.cpp@{client.cpp}!main@{main}}
+\index{main@{main}!client.cpp@{client.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{client_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+int main (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\+[$\,$]\+}\end{DoxyParamCaption})}
+
+
+
+Главная функция программы. 
+
+
+\begin{DoxyParams}{Аргументы}
+{\em argc} & Количество аргументов командной строки. \\
+\hline
+{\em argv} & Массив аргументов. Опционально argv\+[1]\+ может содержать IP-\/адрес сервера. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Возвращает}
+int Итог работы программы (0 — успех, 1 — критическая ошибка). 
+\end{DoxyReturn}

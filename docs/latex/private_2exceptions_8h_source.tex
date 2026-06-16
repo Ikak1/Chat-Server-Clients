@@ -1,0 +1,44 @@
+\doxysection{exceptions.\+h}
+\hypertarget{private_2exceptions_8h_source}{}\label{private_2exceptions_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/exceptions.h@{build/\_deps/doctest-\/src/doctest/parts/private/exceptions.h}}
+\doxymbox{\hyperlink{private_2exceptions_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTIONS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTIONS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Ex>}
+\DoxyCodeLine{00012\ \doxymbox{\hyperlink{doctest_8h_a4ef00bd4c0653f31a2e60e5e5f2fcf10}{DOCTEST\_NORETURN}}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8ad8c2ab6e9e35a5c6b21d7345906c1e}{throw\_exception}}(\textcolor{keyword}{const}\ Ex\ \&e)\ \{}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordflow}{throw}\ e;}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_HANDLE\_EXCEPTION}}
+\DoxyCodeLine{00017\ \ \ \ \ DOCTEST\_CONFIG\_HANDLE\_EXCEPTION(e);}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_HANDLE\_EXCEPTION}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_INCLUDE\_IOSTREAM}}
+\DoxyCodeLine{00020\ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}doctest\ will\ terminate\ because\ it\ needed\ to\ throw\ an\ exception.\(\backslash\)n"{}}}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}The\ message\ was:\ "{}}\ <<\ e.what()\ <<\ \textcolor{charliteral}{'\(\backslash\)n'};}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_INCLUDE\_IOSTREAM}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_HANDLE\_EXCEPTION}}
+\DoxyCodeLine{00024\ \ \ \ \ std::terminate();}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_EXCEPTIONS}}
+\DoxyCodeLine{00026\ \}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_INTERNAL\_ERROR}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ DOCTEST\_INTERNAL\_ERROR(msg)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\ \ \ \ detail::throw\_exception(std::logic\_error(\_\_FILE\_\_\ "{}:"{}\ DOCTEST\_TOSTR(\_\_LINE\_\_)\ "{}:\ Internal\ doctest\ error:\ "{}\ msg))}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_INTERNAL\_ERROR}}
+\DoxyCodeLine{00032\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTIONS}}
+
+\end{DoxyCode}

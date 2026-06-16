@@ -1,0 +1,95 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+examples/\+all\+\_\+features/\+logging.cpp}
+\hypertarget{logging_8cpp}{}\label{logging_8cpp}\index{build/\_deps/doctest-\/src/examples/all\_features/logging.cpp@{build/\_deps/doctest-\/src/examples/all\_features/logging.cpp}}
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+{\ttfamily \+\#include "{}header.\+h"{}}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{logging_8cpp_adfcbd19768771f2e9ec8c0ab7b2dbaec}{MY\+\_\+\+ASSERT}}(x)
+\item 
+\+\#define \doxymbox{\hyperlink{logging_8cpp_a0f7d2df99fd18d442aa70f537886a7e8}{MY\+\_\+\+ASSERT\+\_\+\+FATAL}}(x)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_ad3e5c37dc8bd7b0f9346c99c6aab2d1d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+BEGIN}} \doxymbox{\hyperlink{doctest_8h_acca96650713994a51c3deb8e4bdec43d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+END}} \doxymbox{\hyperlink{logging_8cpp_abd9bbde182bac9203874ebe68824ac77}{TEST\+\_\+\+CASE}} ("{}logging the counter of a loop"{})
+\item 
+\doxymbox{\hyperlink{logging_8cpp_a12922916914c906add3fa833d0180fde}{TEST\+\_\+\+CASE}} ("{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that will end from an exception"{})
+\item 
+\doxymbox{\hyperlink{logging_8cpp_a689a29deb73f051ef0cf50c0ed602bc3}{TEST\+\_\+\+CASE}} ("{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that will end from an exception and should print the unprinted context"{})
+\item 
+\doxymbox{\hyperlink{logging_8cpp_a3a03dd7be6598773ad524243271fd31d}{TEST\+\_\+\+CASE}} ("{}third party asserts can report failures to doctest"{})
+\item 
+\doxymbox{\hyperlink{logging_8cpp_abdf6bdcced5ed9f784bdc7df2ec90de9}{TEST\+\_\+\+CASE}} ("{}explicit failures 1"{})
+\item 
+\doxymbox{\hyperlink{logging_8cpp_a278a790732e171021d8af146071bb61f}{TEST\+\_\+\+CASE}} ("{}explicit failures 2"{})
+\end{DoxyCompactItemize}
+
+
+\label{logging_8cpp_doc-define-members}
+\Hypertarget{logging_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{logging_8cpp_adfcbd19768771f2e9ec8c0ab7b2dbaec}\index{logging.cpp@{logging.cpp}!MY\_ASSERT@{MY\_ASSERT}}
+\index{MY\_ASSERT@{MY\_ASSERT}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{MY\_ASSERT}{MY\_ASSERT}}
+{\footnotesize\ttfamily \label{logging_8cpp_adfcbd19768771f2e9ec8c0ab7b2dbaec} 
+\+\#define MY\+\_\+\+ASSERT(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{thirdPartyAssert(x,\ \textcolor{keyword}{false},\ \_\_FILE\_\_,\ \_\_LINE\_\_)}
+
+\end{DoxyCode}
+\Hypertarget{logging_8cpp_a0f7d2df99fd18d442aa70f537886a7e8}\index{logging.cpp@{logging.cpp}!MY\_ASSERT\_FATAL@{MY\_ASSERT\_FATAL}}
+\index{MY\_ASSERT\_FATAL@{MY\_ASSERT\_FATAL}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{MY\_ASSERT\_FATAL}{MY\_ASSERT\_FATAL}}
+{\footnotesize\ttfamily \label{logging_8cpp_a0f7d2df99fd18d442aa70f537886a7e8} 
+\+\#define MY\+\_\+\+ASSERT\+\_\+\+FATAL(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{thirdPartyAssert(x,\ \textcolor{keyword}{true},\ \_\_FILE\_\_,\ \_\_LINE\_\_)}
+
+\end{DoxyCode}
+
+
+\label{logging_8cpp_doc-func-members}
+\Hypertarget{logging_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{logging_8cpp_a689a29deb73f051ef0cf50c0ed602bc3}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_a689a29deb73f051ef0cf50c0ed602bc3} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that will end from an exception and should print the unprinted context"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{logging_8cpp_a12922916914c906add3fa833d0180fde}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_a12922916914c906add3fa833d0180fde} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that will end from an exception"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{logging_8cpp_abdf6bdcced5ed9f784bdc7df2ec90de9}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_abdf6bdcced5ed9f784bdc7df2ec90de9} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}explicit failures 1"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{logging_8cpp_a278a790732e171021d8af146071bb61f}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_a278a790732e171021d8af146071bb61f} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}explicit failures 2"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{logging_8cpp_abd9bbde182bac9203874ebe68824ac77}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_abd9bbde182bac9203874ebe68824ac77} 
+\doxymbox{\hyperlink{doctest_8h_ad3e5c37dc8bd7b0f9346c99c6aab2d1d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+BEGIN}} \doxymbox{\hyperlink{doctest_8h_acca96650713994a51c3deb8e4bdec43d}{DOCTEST\+\_\+\+MAKE\+\_\+\+STD\+\_\+\+HEADERS\+\_\+\+CLEAN\+\_\+\+FROM\+\_\+\+WARNINGS\+\_\+\+ON\+\_\+\+WALL\+\_\+\+END}} TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}logging the counter of a loop"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{logging_8cpp_a3a03dd7be6598773ad524243271fd31d}\index{logging.cpp@{logging.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!logging.cpp@{logging.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily \label{logging_8cpp_a3a03dd7be6598773ad524243271fd31d} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}third party asserts can report failures to doctest"{}}]{}{}\end{DoxyParamCaption})}
+

@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Исходный файл build/_deps/doctest-src/doctest/parts/private/reporters/junit.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('junit_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">junit.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="junit_8h.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef DOCTEST_PARTS_PRIVATE_REPORTERS_JUNIT</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define DOCTEST_PARTS_PRIVATE_REPORTERS_JUNIT</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="prelude_8h.html">doctest/parts/private/prelude.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="xml_8h.html">doctest/parts/private/xml.h</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &quot;<a class="code" href="timer_8h.html">doctest/parts/private/timer.h</a>&quot;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><a class="code hl_define" href="doctest_8h.html#af9432e70db61ee2dbd42de1961c72773">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</a></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#ifndef DOCTEST_CONFIG_DISABLE</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedoctest.html">doctest</a> {</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment">// TODO:</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment">// - log_message()</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment">// - respond to queries</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment">// - honor remaining options</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">// - more attributes in tags</span></div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html">   19</a></span><span class="keyword">struct </span><a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a1f3a34362c0748db34477fa7cf4c0ee7">JUnitReporter</a> : <span class="keyword">public</span> <a class="code hl_struct" href="structdoctest_1_1_i_reporter.html">IReporter</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#a95734b67b3efc949d1560fc4df1dbd02">   20</a></span>    <a class="code hl_class" href="classdoctest_1_1detail_1_1_xml_writer.html">detail::XmlWriter</a> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#a95734b67b3efc949d1560fc4df1dbd02">xml</a>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <a class="code hl_define" href="prelude_8h.html#a5962860c69c4e8f270e8a4305b0b10c1">DOCTEST_DECLARE_MUTEX</a>(mutex)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#a0741b2d928710debee2dfd7f10c5d1e2">   22</a></span>    <a class="code hl_namespace" href="namespacedoctest_1_1detail.html">detail</a>::Timer <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#a0741b2d928710debee2dfd7f10c5d1e2">timer</a>;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#a7837a9cf1a8de1c425c5a3bde1efaaf6">   23</a></span>    <a class="code hl_namespace" href="namespacestd.html">std</a>::vector&lt;<a class="code hl_class" href="classdoctest_1_1_string.html">String</a>&gt; <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#a7837a9cf1a8de1c425c5a3bde1efaaf6">deepestSubcaseStackNames</a>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="};">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html">   25</a></span>    struct <a class="code hl_struct" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html">JUnitTestCaseData</a> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="keyword">static</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a0e56cf35de25e24bb2b0697278f6d45d">getCurrentTimestamp</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="foldopen" id="foldopen00028" data-start="{" data-end="};">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html">   28</a></span>        <span class="keyword">struct </span><a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#af92359bd8cfb15150df10bad8618817c">JUnitTestMessage</a> {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#af92359bd8cfb15150df10bad8618817c">JUnitTestMessage</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_message, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_type, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_details);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>            <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#af92359bd8cfb15150df10bad8618817c">JUnitTestMessage</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_message, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_details);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#a916000cd9a00846e41d487934e39a92b">   33</a></span>            <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#a34580515f67287e646224bd0af76929d">message</a>, <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#adc82bb05be4b595f92e620c53850b50e">type</a>, <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#a916000cd9a00846e41d487934e39a92b">details</a>;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        };</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html">   36</a></span>        <span class="keyword">struct </span><a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a4856016d730713485ce8eebfd99f2bec">JUnitTestCase</a> {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a4856016d730713485ce8eebfd99f2bec">JUnitTestCase</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_classname, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;_name);</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#af399dcb6fd813c2c9eaae4e00e0bd61d">   39</a></span>            <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#af399dcb6fd813c2c9eaae4e00e0bd61d">classname</a>, <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#aa243637d8da219f4a39543c188e09cb5">name</a>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a44e46e11d1992657511382367515b97c">   40</a></span>            <span class="keywordtype">double</span> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a44e46e11d1992657511382367515b97c">time</a>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a466a938cca79c78b069998d76ce60869">   41</a></span>            std::vector&lt;JUnitTestMessage&gt; <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#aab81f48fc1c03769da84c86d02dcf412">failures</a>, <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a466a938cca79c78b069998d76ce60869">errors</a>;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        };</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a51d5aafcff7141d2a9b7481e470f68d4">add</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;classname, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;name);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a5e6dcde350f628a8ec5fa0d05c7a13b4">appendSubcaseNamesToLastTestcase</a>(std::vector&lt;String&gt; nameStack);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#ab852bafa1bfdb698f1dc4d40ad68045c">addTime</a>(<span class="keywordtype">double</span> time);</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a4e2f020274fecc460ef7246fbe4aae71">addFailure</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;message, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;type, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;details);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#aeaa7565f71bcf2decefd392cc0b95413">addError</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;message, <span class="keyword">const</span> <a class="code hl_typedef" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> &amp;details);</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a9264a646040a34a44ebe066ac82ae45a">   54</a></span>        std::vector&lt;JUnitTestCase&gt; <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a9264a646040a34a44ebe066ac82ae45a">testcases</a>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a276e9829be3d01542893aebe90952386">   55</a></span>        <span class="keywordtype">double</span> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a276e9829be3d01542893aebe90952386">totalSeconds</a> = 0;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#ac7fcba0af29c01eae70fdb41c0d71dae">   56</a></span>        <span class="keywordtype">int</span> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#ac7fcba0af29c01eae70fdb41c0d71dae">totalErrors</a> = 0, <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#abe299993ff8017c329850a319eb13d51">totalFailures</a> = 0;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    };</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#a5a1d74d46cb53fab135ca022ad972ec8">   59</a></span>    <a class="code hl_struct" href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html">JUnitTestCaseData</a> <a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#a5a1d74d46cb53fab135ca022ad972ec8">testCaseData</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="comment">// caching pointers/references to objects of these types - safe to do</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#ac8376b3186cf7e6022810f30b014ce8f">   62</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;<a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#ac8376b3186cf7e6022810f30b014ce8f">opt</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="structdoctest_1_1_j_unit_reporter.html#a7c36b90b9e94939070175b88e402bf67">   63</a></span>    <span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> *<a class="code hl_variable" href="structdoctest_1_1_j_unit_reporter.html#a7c36b90b9e94939070175b88e402bf67">tc</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a1f3a34362c0748db34477fa7cf4c0ee7">JUnitReporter</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;co);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">unsigned</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#ad633e9aebacfc693e085af631ee42339">line</a>(<span class="keywordtype">unsigned</span> l) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="comment">// =========================================================================================</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <span class="comment">// WHAT FOLLOWS ARE OVERRIDES OF THE VIRTUAL METHODS OF THE REPORTER INTERFACE</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="comment">// =========================================================================================</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#aa93d731c842425d14945834e299e8b09">report_query</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_query_data.html">QueryData</a> &amp;) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a105345a18920f5a2d1943f36a545efa3">test_run_start</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#abaa4cb9308b3b421ae6f0a670e15bbb7">test_run_end</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_run_stats.html">TestRunStats</a> &amp;p) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#ab7be8e6f5ca0656dd325da25e98f516c">test_case_start</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;in) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a393c03a8dfb5defb52a4e63352f18eb4">test_case_reenter</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;in) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span> </div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a7aa17b4dc71819f0199c9797e8351c02">test_case_end</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_current_test_case_stats.html">CurrentTestCaseStats</a> &amp;) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#ae8ea9fec866e0b93ba1fbb35a0b0a174">test_case_exception</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_case_exception.html">TestCaseException</a> &amp;e) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a930f03dde98507b8d9f2e32f530e2100">subcase_start</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_subcase_signature.html">SubcaseSignature</a> &amp;in) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#ab6a9a388530316ef256cadbc3de24ac1">subcase_end</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#aa2807982a5ecbc80c37758ac0b3614d6">log_assert</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_assert_data.html">AssertData</a> &amp;rb) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#abb26ac9ad3ea0ef73a970d5554def5ce">log_message</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_message_data.html">MessageData</a> &amp;mb) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a239dd979cfc25657e3049133d93de0fe">test_case_skipped</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    <span class="keyword">static</span> <span class="keywordtype">void</span> <a class="code hl_function" href="structdoctest_1_1_j_unit_reporter.html#a922bf98051164f529459bdcf09850ff4">log_contexts</a>(std::ostringstream &amp;s);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>};</div>
+</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="namespacedoctest.html#a991bd153ead98468ec206488aefc21b5">  100</a></span><a class="code hl_define" href="doctest_8h.html#a97757bf089f108cf8842727213bf3299">DOCTEST_REGISTER_REPORTER</a>(<span class="stringliteral">&quot;junit&quot;</span>, 0, <a class="code hl_struct" href="structdoctest_1_1_j_unit_reporter.html">JUnitReporter</a>);</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>} <span class="comment">// namespace doctest</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="preprocessor">#endif </span><span class="comment">// DOCTEST_CONFIG_DISABLE</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><a class="code hl_define" href="doctest_8h.html#a7da10be455e05a5714e809d54d57fee7">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP</a></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="preprocessor">#endif </span><span class="comment">// DOCTEST_PARTS_PRIVATE_REPORTERS_JUNIT</span></div>
+<div class="ttc" id="aclassdoctest_1_1_string_html"><div class="ttname"><a href="classdoctest_1_1_string.html">doctest::String</a></div><div class="ttdef"><b>Определения</b> doctest.h:895</div></div>
+<div class="ttc" id="aclassdoctest_1_1detail_1_1_xml_writer_html"><div class="ttname"><a href="classdoctest_1_1detail_1_1_xml_writer.html">doctest::detail::XmlWriter</a></div><div class="ttdef"><b>Определения</b> xml.h:34</div></div>
+<div class="ttc" id="adoctest_8h_html_a7da10be455e05a5714e809d54d57fee7"><div class="ttname"><a href="doctest_8h.html#a7da10be455e05a5714e809d54d57fee7">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP</a></div><div class="ttdeci">#define DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP</div><div class="ttdef"><b>Определения</b> doctest.h:285</div></div>
+<div class="ttc" id="adoctest_8h_html_a97757bf089f108cf8842727213bf3299"><div class="ttname"><a href="doctest_8h.html#a97757bf089f108cf8842727213bf3299">DOCTEST_REGISTER_REPORTER</a></div><div class="ttdeci">#define DOCTEST_REGISTER_REPORTER(name, priority, reporter)</div><div class="ttdef"><b>Определения</b> doctest.h:3120</div></div>
+<div class="ttc" id="adoctest_8h_html_af9432e70db61ee2dbd42de1961c72773"><div class="ttname"><a href="doctest_8h.html#af9432e70db61ee2dbd42de1961c72773">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</a></div><div class="ttdeci">#define DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</div><div class="ttdef"><b>Определения</b> doctest.h:242</div></div>
+<div class="ttc" id="anamespacedoctest_1_1detail_html"><div class="ttname"><a href="namespacedoctest_1_1detail.html">doctest::detail</a></div><div class="ttdef"><b>Определения</b> doctest.h:578</div></div>
+<div class="ttc" id="anamespacedoctest_html"><div class="ttname"><a href="namespacedoctest.html">doctest</a></div><div class="ttdef"><b>Определения</b> doctest.h:577</div></div>
+<div class="ttc" id="anamespacestd_html"><div class="ttname"><a href="namespacestd.html">std</a></div><div class="ttdef"><b>Определения</b> doctest.h:669</div></div>
+<div class="ttc" id="anamespacestd_html_af182ebdbfb7c2efe51f4ef6cf59862b5"><div class="ttname"><a href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a></div><div class="ttdeci">basic_string&lt; char, char_traits&lt; char &gt;, allocator&lt; char &gt; &gt; string</div><div class="ttdef"><b>Определения</b> fwd.h:44</div></div>
+<div class="ttc" id="aprelude_8h_html"><div class="ttname"><a href="prelude_8h.html">prelude.h</a></div></div>
+<div class="ttc" id="aprelude_8h_html_a5962860c69c4e8f270e8a4305b0b10c1"><div class="ttname"><a href="prelude_8h.html#a5962860c69c4e8f270e8a4305b0b10c1">DOCTEST_DECLARE_MUTEX</a></div><div class="ttdeci">#define DOCTEST_DECLARE_MUTEX(name)</div><div class="ttdef"><b>Определения</b> prelude.h:36</div></div>
+<div class="ttc" id="astructdoctest_1_1_assert_data_html"><div class="ttname"><a href="structdoctest_1_1_assert_data.html">doctest::AssertData</a></div><div class="ttdef"><b>Определения</b> doctest.h:1639</div></div>
+<div class="ttc" id="astructdoctest_1_1_context_options_html"><div class="ttname"><a href="structdoctest_1_1_context_options.html">doctest::ContextOptions</a></div><div class="ttdef"><b>Определения</b> doctest.h:1469</div></div>
+<div class="ttc" id="astructdoctest_1_1_current_test_case_stats_html"><div class="ttname"><a href="structdoctest_1_1_current_test_case_stats.html">doctest::CurrentTestCaseStats</a></div><div class="ttdef"><b>Определения</b> doctest.h:2746</div></div>
+<div class="ttc" id="astructdoctest_1_1_i_reporter_html"><div class="ttname"><a href="structdoctest_1_1_i_reporter.html">doctest::IReporter</a></div><div class="ttdef"><b>Определения</b> doctest.h:2774</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_a44e46e11d1992657511382367515b97c"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a44e46e11d1992657511382367515b97c">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::time</a></div><div class="ttdeci">double time</div><div class="ttdef"><b>Определения</b> junit.h:40</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_a466a938cca79c78b069998d76ce60869"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a466a938cca79c78b069998d76ce60869">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::errors</a></div><div class="ttdeci">std::vector&lt; JUnitTestMessage &gt; errors</div><div class="ttdef"><b>Определения</b> junit.h:41</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_a4856016d730713485ce8eebfd99f2bec"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#a4856016d730713485ce8eebfd99f2bec">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::JUnitTestCase</a></div><div class="ttdeci">JUnitTestCase(const std::string &amp;_classname, const std::string &amp;_name)</div><div class="ttdef"><b>Определения</b> junit.cpp:44</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_aa243637d8da219f4a39543c188e09cb5"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#aa243637d8da219f4a39543c188e09cb5">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::name</a></div><div class="ttdeci">std::string name</div><div class="ttdef"><b>Определения</b> junit.h:39</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_aab81f48fc1c03769da84c86d02dcf412"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#aab81f48fc1c03769da84c86d02dcf412">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::failures</a></div><div class="ttdeci">std::vector&lt; JUnitTestMessage &gt; failures</div><div class="ttdef"><b>Определения</b> junit.h:41</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_html_af399dcb6fd813c2c9eaae4e00e0bd61d"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case.html#af399dcb6fd813c2c9eaae4e00e0bd61d">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestCase::classname</a></div><div class="ttdeci">std::string classname</div><div class="ttdef"><b>Определения</b> junit.h:39</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_html_a34580515f67287e646224bd0af76929d"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#a34580515f67287e646224bd0af76929d">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestMessage::message</a></div><div class="ttdeci">std::string message</div><div class="ttdef"><b>Определения</b> junit.h:33</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_html_a916000cd9a00846e41d487934e39a92b"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#a916000cd9a00846e41d487934e39a92b">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestMessage::details</a></div><div class="ttdeci">std::string details</div><div class="ttdef"><b>Определения</b> junit.h:33</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_html_adc82bb05be4b595f92e620c53850b50e"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#adc82bb05be4b595f92e620c53850b50e">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestMessage::type</a></div><div class="ttdeci">std::string type</div><div class="ttdef"><b>Определения</b> junit.h:33</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_html_af92359bd8cfb15150df10bad8618817c"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message.html#af92359bd8cfb15150df10bad8618817c">doctest::JUnitReporter::JUnitTestCaseData::JUnitTestMessage::JUnitTestMessage</a></div><div class="ttdeci">JUnitTestMessage(const std::string &amp;_message, const std::string &amp;_type, const std::string &amp;_details)</div><div class="ttdef"><b>Определения</b> junit.cpp:34</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html">doctest::JUnitReporter::JUnitTestCaseData</a></div><div class="ttdef"><b>Определения</b> junit.h:25</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a0e56cf35de25e24bb2b0697278f6d45d"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a0e56cf35de25e24bb2b0697278f6d45d">doctest::JUnitReporter::JUnitTestCaseData::getCurrentTimestamp</a></div><div class="ttdeci">static std::string getCurrentTimestamp()</div><div class="ttdef"><b>Определения</b> junit.cpp:11</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a276e9829be3d01542893aebe90952386"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a276e9829be3d01542893aebe90952386">doctest::JUnitReporter::JUnitTestCaseData::totalSeconds</a></div><div class="ttdeci">double totalSeconds</div><div class="ttdef"><b>Определения</b> junit.h:55</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a4e2f020274fecc460ef7246fbe4aae71"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a4e2f020274fecc460ef7246fbe4aae71">doctest::JUnitReporter::JUnitTestCaseData::addFailure</a></div><div class="ttdeci">void addFailure(const std::string &amp;message, const std::string &amp;type, const std::string &amp;details)</div><div class="ttdef"><b>Определения</b> junit.cpp:64</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a51d5aafcff7141d2a9b7481e470f68d4"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a51d5aafcff7141d2a9b7481e470f68d4">doctest::JUnitReporter::JUnitTestCaseData::add</a></div><div class="ttdeci">void add(const std::string &amp;classname, const std::string &amp;name)</div><div class="ttdef"><b>Определения</b> junit.cpp:47</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a5e6dcde350f628a8ec5fa0d05c7a13b4"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a5e6dcde350f628a8ec5fa0d05c7a13b4">doctest::JUnitReporter::JUnitTestCaseData::appendSubcaseNamesToLastTestcase</a></div><div class="ttdeci">void appendSubcaseNamesToLastTestcase(std::vector&lt; String &gt; nameStack)</div><div class="ttdef"><b>Определения</b> junit.cpp:51</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_a9264a646040a34a44ebe066ac82ae45a"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#a9264a646040a34a44ebe066ac82ae45a">doctest::JUnitReporter::JUnitTestCaseData::testcases</a></div><div class="ttdeci">std::vector&lt; JUnitTestCase &gt; testcases</div><div class="ttdef"><b>Определения</b> junit.h:54</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_ab852bafa1bfdb698f1dc4d40ad68045c"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#ab852bafa1bfdb698f1dc4d40ad68045c">doctest::JUnitReporter::JUnitTestCaseData::addTime</a></div><div class="ttdeci">void addTime(double time)</div><div class="ttdef"><b>Определения</b> junit.cpp:57</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_abe299993ff8017c329850a319eb13d51"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#abe299993ff8017c329850a319eb13d51">doctest::JUnitReporter::JUnitTestCaseData::totalFailures</a></div><div class="ttdeci">int totalFailures</div><div class="ttdef"><b>Определения</b> junit.h:56</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_ac7fcba0af29c01eae70fdb41c0d71dae"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#ac7fcba0af29c01eae70fdb41c0d71dae">doctest::JUnitReporter::JUnitTestCaseData::totalErrors</a></div><div class="ttdeci">int totalErrors</div><div class="ttdef"><b>Определения</b> junit.h:56</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_html_aeaa7565f71bcf2decefd392cc0b95413"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data.html#aeaa7565f71bcf2decefd392cc0b95413">doctest::JUnitReporter::JUnitTestCaseData::addError</a></div><div class="ttdeci">void addError(const std::string &amp;message, const std::string &amp;details)</div><div class="ttdef"><b>Определения</b> junit.cpp:71</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html">doctest::JUnitReporter</a></div><div class="ttdef"><b>Определения</b> junit.h:19</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a0741b2d928710debee2dfd7f10c5d1e2"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a0741b2d928710debee2dfd7f10c5d1e2">doctest::JUnitReporter::timer</a></div><div class="ttdeci">detail::Timer timer</div><div class="ttdef"><b>Определения</b> junit.h:22</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a105345a18920f5a2d1943f36a545efa3"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a105345a18920f5a2d1943f36a545efa3">doctest::JUnitReporter::test_run_start</a></div><div class="ttdeci">void test_run_start() override</div><div class="ttdef"><b>Определения</b> junit.cpp:87</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a1f3a34362c0748db34477fa7cf4c0ee7"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a1f3a34362c0748db34477fa7cf4c0ee7">doctest::JUnitReporter::JUnitReporter</a></div><div class="ttdeci">JUnitReporter(const ContextOptions &amp;co)</div><div class="ttdef"><b>Определения</b> junit.cpp:76</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a239dd979cfc25657e3049133d93de0fe"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a239dd979cfc25657e3049133d93de0fe">doctest::JUnitReporter::test_case_skipped</a></div><div class="ttdeci">void test_case_skipped(const TestCaseData &amp;) override</div><div class="ttdef"><b>Определения</b> junit.cpp:229</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a393c03a8dfb5defb52a4e63352f18eb4"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a393c03a8dfb5defb52a4e63352f18eb4">doctest::JUnitReporter::test_case_reenter</a></div><div class="ttdeci">void test_case_reenter(const TestCaseData &amp;in) override</div><div class="ttdef"><b>Определения</b> junit.cpp:146</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a5a1d74d46cb53fab135ca022ad972ec8"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a5a1d74d46cb53fab135ca022ad972ec8">doctest::JUnitReporter::testCaseData</a></div><div class="ttdeci">JUnitTestCaseData testCaseData</div><div class="ttdef"><b>Определения</b> junit.h:59</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a7837a9cf1a8de1c425c5a3bde1efaaf6"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a7837a9cf1a8de1c425c5a3bde1efaaf6">doctest::JUnitReporter::deepestSubcaseStackNames</a></div><div class="ttdeci">std::vector&lt; String &gt; deepestSubcaseStackNames</div><div class="ttdef"><b>Определения</b> junit.h:23</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a7aa17b4dc71819f0199c9797e8351c02"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a7aa17b4dc71819f0199c9797e8351c02">doctest::JUnitReporter::test_case_end</a></div><div class="ttdeci">void test_case_end(const CurrentTestCaseStats &amp;) override</div><div class="ttdef"><b>Определения</b> junit.cpp:157</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a7c36b90b9e94939070175b88e402bf67"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a7c36b90b9e94939070175b88e402bf67">doctest::JUnitReporter::tc</a></div><div class="ttdeci">const TestCaseData * tc</div><div class="ttdef"><b>Определения</b> junit.h:63</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a922bf98051164f529459bdcf09850ff4"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a922bf98051164f529459bdcf09850ff4">doctest::JUnitReporter::log_contexts</a></div><div class="ttdeci">static void log_contexts(std::ostringstream &amp;s)</div><div class="ttdef"><b>Определения</b> junit.cpp:231</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a930f03dde98507b8d9f2e32f530e2100"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a930f03dde98507b8d9f2e32f530e2100">doctest::JUnitReporter::subcase_start</a></div><div class="ttdeci">void subcase_start(const SubcaseSignature &amp;in) override</div><div class="ttdef"><b>Определения</b> junit.cpp:189</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_a95734b67b3efc949d1560fc4df1dbd02"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#a95734b67b3efc949d1560fc4df1dbd02">doctest::JUnitReporter::xml</a></div><div class="ttdeci">detail::XmlWriter xml</div><div class="ttdef"><b>Определения</b> junit.h:20</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_aa2807982a5ecbc80c37758ac0b3614d6"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#aa2807982a5ecbc80c37758ac0b3614d6">doctest::JUnitReporter::log_assert</a></div><div class="ttdeci">void log_assert(const AssertData &amp;rb) override</div><div class="ttdef"><b>Определения</b> junit.cpp:196</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_aa93d731c842425d14945834e299e8b09"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#aa93d731c842425d14945834e299e8b09">doctest::JUnitReporter::report_query</a></div><div class="ttdeci">void report_query(const QueryData &amp;) override</div><div class="ttdef"><b>Определения</b> junit.cpp:83</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_ab6a9a388530316ef256cadbc3de24ac1"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#ab6a9a388530316ef256cadbc3de24ac1">doctest::JUnitReporter::subcase_end</a></div><div class="ttdeci">void subcase_end() override</div><div class="ttdef"><b>Определения</b> junit.cpp:194</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_ab7be8e6f5ca0656dd325da25e98f516c"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#ab7be8e6f5ca0656dd325da25e98f516c">doctest::JUnitReporter::test_case_start</a></div><div class="ttdeci">void test_case_start(const TestCaseData &amp;in) override</div><div class="ttdef"><b>Определения</b> junit.cpp:139</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_abaa4cb9308b3b421ae6f0a670e15bbb7"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#abaa4cb9308b3b421ae6f0a670e15bbb7">doctest::JUnitReporter::test_run_end</a></div><div class="ttdeci">void test_run_end(const TestRunStats &amp;p) override</div><div class="ttdef"><b>Определения</b> junit.cpp:91</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_abb26ac9ad3ea0ef73a970d5554def5ce"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#abb26ac9ad3ea0ef73a970d5554def5ce">doctest::JUnitReporter::log_message</a></div><div class="ttdeci">void log_message(const MessageData &amp;mb) override</div><div class="ttdef"><b>Определения</b> junit.cpp:211</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_ac8376b3186cf7e6022810f30b014ce8f"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#ac8376b3186cf7e6022810f30b014ce8f">doctest::JUnitReporter::opt</a></div><div class="ttdeci">const ContextOptions &amp; opt</div><div class="ttdef"><b>Определения</b> junit.h:62</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_ad633e9aebacfc693e085af631ee42339"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#ad633e9aebacfc693e085af631ee42339">doctest::JUnitReporter::line</a></div><div class="ttdeci">unsigned line(unsigned l) const</div><div class="ttdef"><b>Определения</b> junit.cpp:79</div></div>
+<div class="ttc" id="astructdoctest_1_1_j_unit_reporter_html_ae8ea9fec866e0b93ba1fbb35a0b0a174"><div class="ttname"><a href="structdoctest_1_1_j_unit_reporter.html#ae8ea9fec866e0b93ba1fbb35a0b0a174">doctest::JUnitReporter::test_case_exception</a></div><div class="ttdeci">void test_case_exception(const TestCaseException &amp;e) override</div><div class="ttdef"><b>Определения</b> junit.cpp:184</div></div>
+<div class="ttc" id="astructdoctest_1_1_message_data_html"><div class="ttname"><a href="structdoctest_1_1_message_data.html">doctest::MessageData</a></div><div class="ttdef"><b>Определения</b> doctest.h:2477</div></div>
+<div class="ttc" id="astructdoctest_1_1_query_data_html"><div class="ttname"><a href="structdoctest_1_1_query_data.html">doctest::QueryData</a></div><div class="ttdef"><b>Определения</b> doctest.h:2768</div></div>
+<div class="ttc" id="astructdoctest_1_1_subcase_signature_html"><div class="ttname"><a href="structdoctest_1_1_subcase_signature.html">doctest::SubcaseSignature</a></div><div class="ttdef"><b>Определения</b> doctest.h:2118</div></div>
+<div class="ttc" id="astructdoctest_1_1_test_case_data_html"><div class="ttname"><a href="structdoctest_1_1_test_case_data.html">doctest::TestCaseData</a></div><div class="ttdef"><b>Определения</b> doctest.h:2217</div></div>
+<div class="ttc" id="astructdoctest_1_1_test_case_exception_html"><div class="ttname"><a href="structdoctest_1_1_test_case_exception.html">doctest::TestCaseException</a></div><div class="ttdef"><b>Определения</b> doctest.h:2754</div></div>
+<div class="ttc" id="astructdoctest_1_1_test_run_stats_html"><div class="ttname"><a href="structdoctest_1_1_test_run_stats.html">doctest::TestRunStats</a></div><div class="ttdef"><b>Определения</b> doctest.h:2759</div></div>
+<div class="ttc" id="atimer_8h_html"><div class="ttname"><a href="timer_8h.html">timer.h</a></div></div>
+<div class="ttc" id="axml_8h_html"><div class="ttname"><a href="xml_8h.html">xml.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_422f51921bbd02d434839afe9399a3ac.html">private</a></li><li class="navelem"><a href="dir_0658b37ccea540d5221e21c951761821.html">reporters</a></li><li class="navelem"><a href="junit_8h.html">junit.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

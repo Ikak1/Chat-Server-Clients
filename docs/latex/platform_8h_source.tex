@@ -1,0 +1,33 @@
+\doxysection{platform.\+h}
+\hypertarget{platform_8h_source}{}\label{platform_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/platform.h@{build/\_deps/doctest-\/src/doctest/parts/public/platform.h}}
+\doxymbox{\hyperlink{platform_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IWYU\ pragma:\ private,\ include\ "{}public/config.h"{}}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_PLATFORM}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_PLATFORM}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ defined(\_\_APPLE\_\_)}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ Apple\ detection\ taken\ from\ Catch2\ codebase}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ For\ <TargetConditionals.h>\ information:}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ \ \ https://github.com/swiftlang/swift-\/corelibs-\/foundation/blob/release/5.10/CoreFoundation/Base.subproj/SwiftRuntime/TargetConditionals.h}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <TargetConditionals.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#if\ (defined(TARGET\_OS\_MAC)\ \&\&\ TARGET\_OS\_MAC\ ==\ 1)\ ||\ (defined(TARGET\_OS\_OSX)\ \&\&\ TARGET\_OS\_OSX\ ==\ 1)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ DOCTEST\_PLATFORM\_MAC}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#elif\ defined(TARGET\_OS\_IPHONE)\ \&\&\ TARGET\_OS\_IPHONE\ ==\ 1}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ DOCTEST\_PLATFORM\_IPHONE}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#elif\ defined(WIN32)\ ||\ defined(\_WIN32)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#elif\ defined(\_\_wasi\_\_)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ DOCTEST\_PLATFORM\_WASI}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ defined(linux)\ ||\ defined(\_\_linux)\ //\ defined(\_\_linux\_\_)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ DOCTEST\_PLATFORM\_LINUX}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PLATFORM}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_PLATFORM}}
+
+\end{DoxyCode}

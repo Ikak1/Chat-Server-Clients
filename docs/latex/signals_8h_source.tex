@@ -1,0 +1,95 @@
+\doxysection{signals.\+h}
+\hypertarget{signals_8h_source}{}\label{signals_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/signals.h@{build/\_deps/doctest-\/src/doctest/parts/private/signals.h}}
+\doxymbox{\hyperlink{signals_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_SIGNALS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_SIGNALS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{private_2assert_2handler_8h}{doctest/parts/private/assert/handler.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#if\ !defined(DOCTEST\_CONFIG\_POSIX\_SIGNALS)\ \&\&\ !defined(DOCTEST\_CONFIG\_WINDOWS\_SEH)}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler}{FatalConditionHandler}}\ \{}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a0dc3cc504e3ba394880b4cc38417090c}{reset}}();}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_af8e28f5d39fa79d86e0fa03881490293}{allocateAltStackMem}}();}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a7a7f72f4a4312a9947a73037f17ec14c}{freeAltStackMem}}();}
+\DoxyCodeLine{00019\ \};}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_POSIX\_SIGNALS\ ||\ DOCTEST\_CONFIG\_WINDOWS\_SEH}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }SignalDefs\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ DWORD\ id;}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name;}
+\DoxyCodeLine{00027\ \};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{struct\ }FatalConditionHandler\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ LONG\ CALLBACK\ handleException(PEXCEPTION\_POINTERS\ ExceptionInfo);}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_af8e28f5d39fa79d86e0fa03881490293}{allocateAltStackMem}}();}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a7a7f72f4a4312a9947a73037f17ec14c}{freeAltStackMem}}();}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ FatalConditionHandler();}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a0dc3cc504e3ba394880b4cc38417090c}{reset}}();}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \string~FatalConditionHandler();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ UINT\ prev\_error\_mode\_1;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ prev\_error\_mode\_2;}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{int}\ prev\_abort\_behavior;}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{int}\ prev\_report\_mode;}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{static}\ \_HFILE\ prev\_report\_file;}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{static}\ void(\doxymbox{\hyperlink{prelude_8h_a6f9f6fd57a2d5f380767593ae98a71e2}{DOCTEST\_CDECL}}\ *prev\_sigabrt\_handler)(int);}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{static}\ std::terminate\_handler\ original\_terminate\_handler;}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ isSet;}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{static}\ ULONG\ guaranteeSize;}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{static}\ LPTOP\_LEVEL\_EXCEPTION\_FILTER\ previousTop;}
+\DoxyCodeLine{00051\ \};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{struct\ }SignalDefs\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name;}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler}{FatalConditionHandler}}\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ isSet;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }sigaction\ oldSigActions[6];}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{static}\ stack\_t\ oldSigStack;}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{size\_t}\ altStackSize;}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{char}\ *altStackMem;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handleSignal(\textcolor{keywordtype}{int}\ sig);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_af8e28f5d39fa79d86e0fa03881490293}{allocateAltStackMem}}();}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a7a7f72f4a4312a9947a73037f17ec14c}{freeAltStackMem}}();}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ FatalConditionHandler();}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \string~FatalConditionHandler();}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_fatal_condition_handler_a0dc3cc504e3ba394880b4cc38417090c}{reset}}();}
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_POSIX\_SIGNALS\ ||\ DOCTEST\_CONFIG\_WINDOWS\_SEH}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00083\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_SIGNALS}}
+
+\end{DoxyCode}

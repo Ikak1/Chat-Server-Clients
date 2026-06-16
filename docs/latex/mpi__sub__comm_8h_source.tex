@@ -1,0 +1,87 @@
+\doxysection{mpi\+\_\+sub\+\_\+comm.\+h}
+\hypertarget{mpi__sub__comm_8h_source}{}\label{mpi__sub__comm_8h_source}\index{build/\_deps/doctest-\/src/doctest/extensions/mpi\_sub\_comm.h@{build/\_deps/doctest-\/src/doctest/extensions/mpi\_sub\_comm.h}}
+\doxymbox{\hyperlink{mpi__sub__comm_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_MPI\_SUB\_COMM\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_MPI\_SUB\_COMM\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}mpi.h"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{doctest_8h}{doctest/doctest.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <cassert>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_aab57a2f917b123829504e29c045d3597}{mpi\_world\_nb\_procs}}()\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{int}\ n;}
+\DoxyCodeLine{00013\ \ \ \ \ MPI\_Comm\_size(MPI\_COMM\_WORLD,\ \&n);}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keywordflow}{return}\ n;}
+\DoxyCodeLine{00015\ \}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}};}
+\DoxyCodeLine{00020\ \ \ \ \ MPI\_Comm\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a4392c6dc0bfdeb46499a36b790abd6f3}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a996f4afe7d50905d7b837f5a6163ecb9}{mpi\_sub\_comm}}(\textcolor{keywordtype}{int}\ nb\_prcs)\ noexcept}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}(nb\_prcs),\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}}(-\/1),\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}}(MPI\_COMM\_NULL)\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ comm\_world\_rank;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&comm\_world\_rank);}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}\ >\ \doxymbox{\hyperlink{namespacedoctest_aab57a2f917b123829504e29c045d3597}{mpi\_world\_nb\_procs}}())\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (comm\_world\_rank\ ==\ 0)\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_ad655b38a678a6c69f4555b7737d4b7d3}{MESSAGE}}(}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Unable\ to\ run\ test:\ need\ "{}},}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::to\_string(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}),}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ procs"{}},}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ but\ program\ launched\ with\ only\ "{}},}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::to\_string(\doxymbox{\hyperlink{namespacedoctest_aab57a2f917b123829504e29c045d3597}{doctest::mpi\_world\_nb\_procs}}()),}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}."{}}}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}\ <=\ \doxymbox{\hyperlink{namespacedoctest_aab57a2f917b123829504e29c045d3597}{mpi\_world\_nb\_procs}}());}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ color\ =\ MPI\_UNDEFINED;}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (comm\_world\_rank\ <\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}})\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ color\ =\ 0;}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Comm\_split(MPI\_COMM\_WORLD,\ color,\ comm\_world\_rank,\ \&\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}});}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}}\ !=\ MPI\_COMM\_NULL)\ \{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}},\ \&\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}});}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ assert(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}}\ ==\ comm\_world\_rank);}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a9228c228407c53715210e3f79c9f264d}{destroy\_comm}}()\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}}\ !=\ MPI\_COMM\_NULL)\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Comm\_free(\&\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}});}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a6597480c23cc6cd17654959ef8c5adbb}{mpi\_sub\_comm}}(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&\&x)}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}(x.\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}),\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}}(x.\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}}),\ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}}(x.\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}})\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ x.comm\ =\ MPI\_COMM\_NULL;}
+\DoxyCodeLine{00064\ \ \ \ \ \}}
+\DoxyCodeLine{00065\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_aaff6cb39b1770d57c1d8c1f5ff5612b1}{operator=}}(\doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_adb98224654ce6a9da8036a3c7b49e2db}{mpi\_sub\_comm}}\ \&\&x)\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a9228c228407c53715210e3f79c9f264d}{destroy\_comm}}();}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a2e26a3457f8b0f0184efad8c57d34045}{nb\_procs}}\ =\ x.nb\_procs;}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a336b0077bb17427b3df8c04a2e8ad6e6}{rank}}\ =\ x.rank;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a49ced9b5710939127882e7d8a5d0f43b}{comm}}\ =\ x.comm;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ x.comm\ =\ MPI\_COMM\_NULL;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a5d6ec2e8b5fde8fbcfad9a2ddf8bc573}{\string~mpi\_sub\_comm}}()\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1mpi__sub__comm_a9228c228407c53715210e3f79c9f264d}{destroy\_comm}}();}
+\DoxyCodeLine{00076\ \ \ \ \ \}}
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_SUB\_COMM\_H}}
+
+\end{DoxyCode}

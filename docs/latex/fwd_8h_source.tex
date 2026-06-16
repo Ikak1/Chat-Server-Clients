@@ -1,0 +1,65 @@
+\doxysection{fwd.\+h}
+\hypertarget{fwd_8h_source}{}\label{fwd_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/std/fwd.h@{build/\_deps/doctest-\/src/doctest/parts/public/std/fwd.h}}
+\doxymbox{\hyperlink{fwd_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_STD\_FWD}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_STD\_FWD}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{doctest/parts/public/config.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00009\ \doxymbox{\hyperlink{doctest_8h_ad3e5c37dc8bd7b0f9346c99c6aab2d1d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_BEGIN}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <ostream>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <istream>}}
+\DoxyCodeLine{00013\ \doxymbox{\hyperlink{namespace_d_o_c_t_e_s_t___m_a_k_e___s_t_d___h_e_a_d_e_r_s___c_l_e_a_n___f_r_o_m___w_a_r_n_i_n_g_s___o_n___w_a_l_l___e_n_d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_END}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ Forward\ declaring\ 'X'\ in\ namespace\ std\ is\ not\ permitted\ by\ the\ C++\ Standard.}}
+\DoxyCodeLine{00017\ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4643)}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ NOLINTBEGIN(bugprone-\/std-\/namespace-\/modification,\ cert-\/dcl58-\/cpp)}}
+\DoxyCodeLine{00020\ namespace\ \doxymbox{\hyperlink{namespacestd}{std}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{decltype}(\textcolor{keyword}{nullptr})\ nullptr\_t;\ \ \ \ \ \textcolor{comment}{//\ NOLINT(modernize-\/use-\/using)}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{decltype}(\textcolor{keyword}{sizeof}(\textcolor{keywordtype}{void}\ *))\ \doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{size\_t}};\ \textcolor{comment}{//\ NOLINT(modernize-\/use-\/using)}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \textcolor{keywordtype}{char}T>}
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }char\_traits;}
+\DoxyCodeLine{00025\ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00026\ \textcolor{keyword}{struct\ }char\_traits<char>;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \textcolor{keywordtype}{char}T,\ \textcolor{keyword}{class}\ traits>}
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }basic\_ostream;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINT(fuchsia-\/virtual-\/inheritance)}}
+\DoxyCodeLine{00029\ \textcolor{keyword}{typedef}\ basic\_ostream<char,\ char\_traits<char>>\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}};\ \textcolor{comment}{//\ NOLINT(modernize-\/use-\/using)}}
+\DoxyCodeLine{00030\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ traits>}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ NOLINTNEXTLINE}}
+\DoxyCodeLine{00032\ basic\_ostream<char,\ traits>\ \&operator<<(basic\_ostream<char,\ traits>\ \&,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *);}
+\DoxyCodeLine{00033\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ \textcolor{keywordtype}{char}T,\ \textcolor{keyword}{class}\ traits>}
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }basic\_istream;}
+\DoxyCodeLine{00035\ \textcolor{keyword}{typedef}\ basic\_istream<char,\ char\_traits<char>>\ \doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{istream}};\ \textcolor{comment}{//\ NOLINT(modernize-\/use-\/using)}}
+\DoxyCodeLine{00036\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}...\ Types>}
+\DoxyCodeLine{00037\ \textcolor{keyword}{class\ }tuple;}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ >=\ DOCTEST\_COMPILER(19,\ 20,\ 0)}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ see\ this\ issue\ on\ why\ this\ is\ needed:\ https://github.com/doctest/doctest/issues/183}}
+\DoxyCodeLine{00040\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Ty>}
+\DoxyCodeLine{00041\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classstd_1_1allocator}{allocator}};}
+\DoxyCodeLine{00042\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ Elem,\ \textcolor{keyword}{class}\ Traits,\ \textcolor{keyword}{class}\ Alloc>}
+\DoxyCodeLine{00043\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classstd_1_1basic__string}{basic\_string}};}
+\DoxyCodeLine{00044\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{string}}\ =\ \doxymbox{\hyperlink{classstd_1_1basic__string}{basic\_string<char,\ char\_traits<char>}},\ \doxymbox{\hyperlink{classstd_1_1allocator}{allocator<char>}}>;}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ VS\ 2019}}
+\DoxyCodeLine{00046\ \}\ \textcolor{comment}{//\ namespace\ std}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ NOLINTEND(bugprone-\/std-\/namespace-\/modification,\ cert-\/dcl58-\/cpp)}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_USE\_STD\_HEADERS}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00054\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}};}
+\DoxyCodeLine{00055\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_STD\_FWD}}
+
+\end{DoxyCode}

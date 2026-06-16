@@ -1,0 +1,61 @@
+\doxysection{context.\+h}
+\hypertarget{context_8h_source}{}\label{context_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/context.h@{build/\_deps/doctest-\/src/doctest/parts/public/context.h}}
+\doxymbox{\hyperlink{context_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{data_8h}{doctest/parts/public/assert/data.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_a0b03060093b3894c976b6ae84e55f3f2}{is\_running\_in\_test}};}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_ac1c84032101a4aa8108db47b261b66c9}{assert\_handler}}\ =\ void\ (*)(\textcolor{keyword}{const}\ AssertData\ \&);}
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_state}{ContextState}};}
+\DoxyCodeLine{00015\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_context}{Context}}\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ detail::ContextState\ *\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ parseArgs(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\textcolor{keyword}{const}\ *argv,\ \textcolor{keywordtype}{bool}\ withDefaults\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}(\textcolor{keywordtype}{int}\ argc\ =\ 0,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\textcolor{keyword}{const}\ *argv\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context_a1d40d57d7b4bee1c8e6e2ebe7eafbb3a}{Context}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context_a1feb0418d15238aa805f0c1e16f5197e}{Context}}(\doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_context_a97f0e90e59fa2b3219446b4c93cca78e}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_context_a20e129f3877bbf913ef546e19cffbc32}{operator=}}(\doxymbox{\hyperlink{classdoctest_1_1_context_a881bc2d0fe207d672e1debe830768a98}{Context}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_context_a33b344fbc4803dca81147c4a4cc9edbd}{\string~Context}}();\ \textcolor{comment}{//\ NOLINT(performance-\/trivially-\/destructible)}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_ad55229220bf9ca74e6e0c6323bf672e1}{applyCommandLine}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\textcolor{keyword}{const}\ *argv);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a60ad57a46c19db2b142468c3acac448a}{addFilter}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filter,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *value);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_aaa878723e89310d5aa3f516bc7ab3165}{clearFilters}}();}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a7f7735caa75c60cdf8c8d86a75ce1d81}{setOption}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *option,\ \textcolor{keywordtype}{bool}\ value);}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a95e7a0230c5897f0eae36718f51d2f05}{setOption}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *option,\ \textcolor{keywordtype}{int}\ value);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a4352ffc196c4ba56045270e45baa2754}{setOption}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *option,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *value);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a219b10301380b81c84c0824a6876d9aa}{shouldExit}}();}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_ae85cecc7689f009e23cba383484773b2}{setAsDefaultForAssertsOutOfTestCases}}();}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a669dd0a596a611eeb0decdb78b661a90}{setAssertHandler}}(\doxymbox{\hyperlink{namespacedoctest_1_1detail_ac1c84032101a4aa8108db47b261b66c9}{detail::assert\_handler}}\ ah);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a503e7ebcc794a3cc67fa2e77873cafaa}{setCout}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *out);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classdoctest_1_1_context_a8059b137ef41cbe6c5d8160806a3cc63}{run}}();}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT}}
+
+\end{DoxyCode}

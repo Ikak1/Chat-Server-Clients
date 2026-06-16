@@ -1,0 +1,73 @@
+\doxysection{options.\+h}
+\hypertarget{options_8h_source}{}\label{options_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/context/options.h@{build/\_deps/doctest-\/src/doctest/parts/public/context/options.h}}
+\doxymbox{\hyperlink{options_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_OPTIONS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_OPTIONS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{TestCase}};}
+\DoxyCodeLine{00011\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \{}
+\DoxyCodeLine{00014\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *\doxymbox{\hyperlink{structdoctest_1_1_context_options_aa2928903c999fdeae122fd2b886e8f23}{cout}}\ =\ \textcolor{keyword}{nullptr};\ \textcolor{comment}{//\ stdout\ stream}}
+\DoxyCodeLine{00015\ \ \ \ \ String\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a0590006b4d10296c9a697e32ff886f74}{binary\_name}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ test\ binary\ name}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ade1619b532a3d3e6f19ee1187ff3c514}{detail::TestCase}}\ *\doxymbox{\hyperlink{structdoctest_1_1_context_options_a079c79155e1178633aea80d6e7e20067}{currentTest}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ ==\ parameters\ from\ the\ command\ line}}
+\DoxyCodeLine{00020\ \ \ \ \ String\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a51b278efd4662f92bb3f7eb6a57974ba}{out}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ output\ filename}}
+\DoxyCodeLine{00021\ \ \ \ \ String\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a397c99d733e24fc87f8da6f6eda855da}{order\_by}};\ \ \ \ \textcolor{comment}{//\ how\ tests\ should\ be\ ordered}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_ab312bdc6f3c16646f04f75742f87ce0a}{rand\_seed}};\ \textcolor{comment}{//\ the\ seed\ for\ rand\ ordering}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a9f26ee60a5259e73f9f25ce3f4883a97}{first}};\ \textcolor{comment}{//\ the\ first\ (matching)\ test\ to\ be\ executed}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a5aaf1b28f6a46d8acb40898a502b6bef}{last}};\ \ \textcolor{comment}{//\ the\ last\ (matching)\ test\ to\ be\ executed}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a8ba5bfec2229bc2da9ab917f4bdee5e7}{abort\_after}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ stop\ tests\ after\ this\ many\ failed\ assertions}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a93281aa958eed5c2a1533d404b1ebeff}{subcase\_filter\_levels}};\ \textcolor{comment}{//\ apply\ the\ subcase\ filters\ for\ the\ first\ N\ levels}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a5c7bc4cf57fadf73e626666a0a548b92}{success}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ include\ successful\ assertions\ in\ output}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a08571475229452c2eb933da314a74dff}{case\_sensitive}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ filtering\ should\ be\ case\ sensitive}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a85d785559ea88e0bd61890f77f00a82f}{exit}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ the\ program\ should\ be\ exited\ after\ the\ tests\ are\ ran/whatever}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a0fc3e0c1cf669cffd1f826c005fc4223}{duration}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ print\ the\ time\ duration\ of\ each\ test\ case}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a8c6275483e0d57f1ec012b3ddceaec3a}{minimal}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ minimal\ console\ output\ (only\ test\ failures)}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a2c1008b57ee51ad2c4917246b17b0ad6}{quiet}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ no\ console\ output}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a642d847a76880d946bdd62b35eba3f63}{no\_throw}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ skip\ exceptions-\/related\ assertion\ macros}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_adcbcab2df10d87307a4754ac9588d35f}{no\_exitcode}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ the\ framework\ should\ return\ 0\ as\ the\ exitcode}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_aad35f517c65f792ddc72a672d9014222}{no\_run}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ not\ run\ the\ tests\ at\ all\ (can\ be\ done\ with\ an\ "{}*"{}\ exclude)}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a32b72d5158f3d58c97dfb32660ff1362}{no\_intro}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ not\ print\ the\ intro\ of\ the\ framework}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_ad7371979d5134b109dd00fba771b0271}{no\_version}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ not\ print\ the\ version\ of\ the\ framework}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a4fc9b6673b818b8cb5969725f16b59c3}{no\_colors}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ output\ to\ the\ console\ should\ be\ colorized}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a8cd276e86a209f3d5486eb6c5a2a29bf}{force\_colors}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ forces\ the\ use\ of\ colors\ even\ when\ a\ tty\ cannot\ be\ detected}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_af82a6fc802b8ed33a84ea96e85b0d911}{no\_breaks}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ not\ break\ into\ the\ debugger}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a56344ffa781ee4da6cbf3f6c11da8564}{no\_skip}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ don't\ skip\ test\ cases\ which\ are\ marked\ to\ be\ skipped}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_aab894e731a6fc86cf095288ec7d0c0f2}{gnu\_file\_line}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ line\ numbers\ should\ be\ surrounded\ with\ :x:\ and\ not\ (x):}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a1e9a8bf8feba5cfe25558e5977c4bd7c}{no\_path\_in\_filenames}};\ \ \textcolor{comment}{//\ if\ the\ path\ to\ files\ should\ be\ removed\ from\ the\ output}}
+\DoxyCodeLine{00047\ \ \ \ \ String\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a22bc2e1541180da86e62b366a3c7583d}{strip\_file\_prefixes}};\ \textcolor{comment}{//\ remove\ the\ longest\ matching\ one\ of\ these\ prefixes\ from\ any\ file\ paths\ in\ the\ output}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a880207c3b4cc98fc5c8d94998841e837}{no\_line\_numbers}};\ \ \ \ \ \ \ \textcolor{comment}{//\ if\ source\ code\ line\ numbers\ should\ be\ omitted\ from\ the\ output}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_adf3de2cd7c8a2be559a40b1ed7e80960}{no\_debug\_output}};\ \ \ \ \ \ \ \textcolor{comment}{//\ no\ output\ in\ the\ debug\ console\ when\ a\ debugger\ is\ attached}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a4e22eec59e63ed4ff6ab4dfce2389c99}{no\_skipped\_summary}};\ \ \ \ \textcolor{comment}{//\ don't\ print\ "{}skipped"{}\ in\ the\ summary\ !!!\ UNDOCUMENTED\ !!!}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a7932d4aa0f360efec8cc201ec63c8366}{no\_time\_in\_output}};\ \ \ \ \ \textcolor{comment}{//\ omit\ any\ time/timestamps\ from\ output\ !!!\ UNDOCUMENTED\ !!!}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a9d542a95ee03f61c233fff51e7461400}{help}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ print\ the\ help}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a08931527a9e5e634e64a336e5493a7c1}{version}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ print\ the\ version}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a4651b5efbaf2ffc03d60fb4140d21dd3}{count}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ only\ the\ count\ of\ matching\ tests\ is\ to\ be\ retrieved}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a813e1543c358ab8a7a432b4ad2b32e56}{list\_test\_cases}};\ \ \textcolor{comment}{//\ to\ list\ all\ tests\ matching\ the\ filters}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_a579399a66b278cbf96b6183d337f486b}{list\_test\_suites}};\ \textcolor{comment}{//\ to\ list\ all\ suites\ matching\ the\ filters}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options_ad3daf077ac3182db5175f8baff49fce0}{list\_reporters}};\ \ \ \textcolor{comment}{//\ lists\ all\ registered\ reporters}}
+\DoxyCodeLine{00059\ \};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ *\doxymbox{\hyperlink{namespacedoctest_a13c02a469cfc2264d547fc0fc3a55569}{getContextOptions}}();}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_OPTIONS}}
+
+\end{DoxyCode}

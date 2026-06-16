@@ -1,0 +1,50 @@
+\doxysection{subcase.\+h}
+\hypertarget{subcase_8h_source}{}\label{subcase_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/subcase.h@{build/\_deps/doctest-\/src/doctest/parts/public/subcase.h}}
+\doxymbox{\hyperlink{subcase_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_SUBCASE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_SUBCASE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ String\ m\_name;}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_file;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_line;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature_a4d973585305ed44c0f1436cd268ec678}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature_a07364f9dddf615f51e15f09b994d4bef}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&other)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00017\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{struct_subcase}{Subcase}}\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ m\_signature;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_entered\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_a8f7d4a5ddfb8ae48663e5cfc786e6f12}{Subcase}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file,\ \textcolor{keywordtype}{int}\ line);}
+\DoxyCodeLine{00026\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_a9e0ce38b3c110677a9188ba130a946f5}{Subcase}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_aa467f606cedb24696a5013da4737bc90}{Subcase}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00028\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_a13f9fde9aed8cd072258e1325e0a2180}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00029\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_acd859882b7a702a906688bf7cab44b88}{operator=}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_af7aa9af5a884dc9f14abfd1fe4b7545c}{Subcase}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00030\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_subcase_a4812988371d226236be53c302c86abe2}{\string~Subcase}}();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{operator}\ bool()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{bool}\ checkFilters();}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_SUBCASE}}
+
+\end{DoxyCode}

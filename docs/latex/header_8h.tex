@@ -1,0 +1,81 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+examples/\+all\+\_\+features/\+header.h}
+\hypertarget{header_8h}{}\label{header_8h}\index{build/\_deps/doctest-\/src/examples/all\_features/header.h@{build/\_deps/doctest-\/src/examples/all\_features/header.h}}
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_some_fixture}{Some\+Fixture}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T$>$ }\\int \doxymbox{\hyperlink{header_8h_a10d71eeec6eb9397276e5069d39f9cc7}{throw\+\_\+if}} (bool in, const T \&ex)
+\item 
+\doxymbox{\hyperlink{header_8h_a76ee165823f7ad154a402471b0cb39c7}{TEST\+\_\+\+SUITE}} ("{}some TS"{})
+\item 
+\doxymbox{\hyperlink{header_8h_aa7fee546a8358c83f163503eba78eb2b}{REGISTER\+\_\+\+EXCEPTION\+\_\+\+TRANSLATOR}} (int \&in)
+\item 
+\doxymbox{\hyperlink{header_8h_a0f7db847f0c4ac351b567be73875957d}{TYPE\+\_\+\+TO\+\_\+\+STRING}} (\doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::\+\+String}})
+\item 
+\doxymbox{\hyperlink{header_8h_a5faf438058d245dd9079365f0d31a2a7}{TEST\+\_\+\+CASE\+\_\+\+TEMPLATE}} ("{}template 1"{}, T, char)
+\item 
+\doxymbox{\hyperlink{header_8h_a8c73bd3122057d12777b50a94deffe9a}{TEST\+\_\+\+CASE\+\_\+\+TEMPLATE\+\_\+\+DEFINE}} ("{}template 2"{}, T, header\+\_\+test)
+\item 
+\doxymbox{\hyperlink{header_8h_a1adc4fb0b185213cd97d6bd4c10c0638}{TEST\+\_\+\+CASE\+\_\+\+TEMPLATE\+\_\+\+INVOKE}} (header\+\_\+test, \doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::\+\+String}})
+\item 
+\doxymbox{\hyperlink{header_8h_a8b42cb388dc8aa47ec2c25aa517e52b4}{TEST\+\_\+\+CASE\+\_\+\+FIXTURE}} (\doxymbox{\hyperlink{struct_some_fixture}{Some\+Fixture}}, "{}fixtured test"{})
+\end{DoxyCompactItemize}
+
+
+\label{header_8h_doc-func-members}
+\Hypertarget{header_8h_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{header_8h_aa7fee546a8358c83f163503eba78eb2b}\index{header.h@{header.h}!REGISTER\_EXCEPTION\_TRANSLATOR@{REGISTER\_EXCEPTION\_TRANSLATOR}}
+\index{REGISTER\_EXCEPTION\_TRANSLATOR@{REGISTER\_EXCEPTION\_TRANSLATOR}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{REGISTER\_EXCEPTION\_TRANSLATOR()}{REGISTER\_EXCEPTION\_TRANSLATOR()}}
+{\footnotesize\ttfamily \label{header_8h_aa7fee546a8358c83f163503eba78eb2b} 
+REGISTER\+\_\+\+EXCEPTION\+\_\+\+TRANSLATOR (\begin{DoxyParamCaption}\item[{int \&}]{in}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a8b42cb388dc8aa47ec2c25aa517e52b4}\index{header.h@{header.h}!TEST\_CASE\_FIXTURE@{TEST\_CASE\_FIXTURE}}
+\index{TEST\_CASE\_FIXTURE@{TEST\_CASE\_FIXTURE}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_FIXTURE()}{TEST\_CASE\_FIXTURE()}}
+{\footnotesize\ttfamily \label{header_8h_a8b42cb388dc8aa47ec2c25aa517e52b4} 
+TEST\+\_\+\+CASE\+\_\+\+FIXTURE (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struct_some_fixture}{Some\+Fixture}}}]{}{, }\item[{"{}fixtured test"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a5faf438058d245dd9079365f0d31a2a7}\index{header.h@{header.h}!TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}}
+\index{TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_TEMPLATE()}{TEST\_CASE\_TEMPLATE()}}
+{\footnotesize\ttfamily \label{header_8h_a5faf438058d245dd9079365f0d31a2a7} 
+TEST\+\_\+\+CASE\+\_\+\+TEMPLATE (\begin{DoxyParamCaption}\item[{"{}template 1"{}}]{}{, }\item[{T}]{}{, }\item[{char}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a8c73bd3122057d12777b50a94deffe9a}\index{header.h@{header.h}!TEST\_CASE\_TEMPLATE\_DEFINE@{TEST\_CASE\_TEMPLATE\_DEFINE}}
+\index{TEST\_CASE\_TEMPLATE\_DEFINE@{TEST\_CASE\_TEMPLATE\_DEFINE}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_TEMPLATE\_DEFINE()}{TEST\_CASE\_TEMPLATE\_DEFINE()}}
+{\footnotesize\ttfamily \label{header_8h_a8c73bd3122057d12777b50a94deffe9a} 
+TEST\+\_\+\+CASE\+\_\+\+TEMPLATE\+\_\+\+DEFINE (\begin{DoxyParamCaption}\item[{"{}template 2"{}}]{}{, }\item[{T}]{}{, }\item[{header\+\_\+test}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a1adc4fb0b185213cd97d6bd4c10c0638}\index{header.h@{header.h}!TEST\_CASE\_TEMPLATE\_INVOKE@{TEST\_CASE\_TEMPLATE\_INVOKE}}
+\index{TEST\_CASE\_TEMPLATE\_INVOKE@{TEST\_CASE\_TEMPLATE\_INVOKE}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_TEMPLATE\_INVOKE()}{TEST\_CASE\_TEMPLATE\_INVOKE()}}
+{\footnotesize\ttfamily \label{header_8h_a1adc4fb0b185213cd97d6bd4c10c0638} 
+TEST\+\_\+\+CASE\+\_\+\+TEMPLATE\+\_\+\+INVOKE (\begin{DoxyParamCaption}\item[{header\+\_\+test}]{}{, }\item[{\doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::\+\+String}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a76ee165823f7ad154a402471b0cb39c7}\index{header.h@{header.h}!TEST\_SUITE@{TEST\_SUITE}}
+\index{TEST\_SUITE@{TEST\_SUITE}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TEST\_SUITE()}{TEST\_SUITE()}}
+{\footnotesize\ttfamily \label{header_8h_a76ee165823f7ad154a402471b0cb39c7} 
+TEST\+\_\+\+SUITE (\begin{DoxyParamCaption}\item[{"{}some TS"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a10d71eeec6eb9397276e5069d39f9cc7}\index{header.h@{header.h}!throw\_if@{throw\_if}}
+\index{throw\_if@{throw\_if}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{throw\_if()}{throw\_if()}}
+{\footnotesize\ttfamily \label{header_8h_a10d71eeec6eb9397276e5069d39f9cc7} 
+template$<$typename T$>$ \\
+int throw\+\_\+if (\begin{DoxyParamCaption}\item[{bool}]{in}{, }\item[{const T \&}]{ex}{}\end{DoxyParamCaption})}
+
+\Hypertarget{header_8h_a0f7db847f0c4ac351b567be73875957d}\index{header.h@{header.h}!TYPE\_TO\_STRING@{TYPE\_TO\_STRING}}
+\index{TYPE\_TO\_STRING@{TYPE\_TO\_STRING}!header.h@{header.h}}
+\doxysubsubsection{\texorpdfstring{TYPE\_TO\_STRING()}{TYPE\_TO\_STRING()}}
+{\footnotesize\ttfamily \label{header_8h_a0f7db847f0c4ac351b567be73875957d} 
+TYPE\+\_\+\+TO\+\_\+\+STRING (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::\+\+String}}}]{}{}\end{DoxyParamCaption})}
+

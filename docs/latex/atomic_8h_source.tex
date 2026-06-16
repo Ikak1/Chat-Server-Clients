@@ -1,0 +1,126 @@
+\doxysection{atomic.\+h}
+\hypertarget{atomic_8h_source}{}\label{atomic_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/atomic.h@{build/\_deps/doctest-\/src/doctest/parts/private/atomic.h}}
+\doxymbox{\hyperlink{atomic_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_ATOMIC}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_ATOMIC}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_MULTITHREADING}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic}}\ =\ T;}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_MULTITHREADING}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00018\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic}}\ =\ std::atomic<T>;}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_MULTITHREADING}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_CONFIG\_NO\_MULTI\_LANE\_ATOMICS)\ ||\ defined(DOCTEST\_CONFIG\_NO\_MULTITHREADING)}}
+\DoxyCodeLine{00022\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00023\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic}{MultiLaneAtomic}}\ =\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic<T>}};}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_MULTI\_LANE\_ATOMICS}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ Provides\ a\ multilane\ implementation\ of\ an\ atomic\ variable\ that\ supports\ add,\ sub,\ load,}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ store.\ Instead\ of\ using\ a\ single\ atomic\ variable,\ this\ splits\ up\ into\ multiple\ ones,}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ each\ sitting\ on\ a\ separate\ cache\ line.\ The\ goal\ is\ to\ provide\ a\ speedup\ when\ most}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ operations\ are\ modifying.\ It\ achieves\ this\ with\ two\ properties:}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ *\ Multiple\ atomics\ are\ used,\ so\ chance\ of\ congestion\ from\ the\ same\ atomic\ is\ reduced.}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ *\ Each\ atomic\ sits\ on\ a\ separate\ cache\ line,\ so\ false\ sharing\ is\ reduced.}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ The\ disadvantage\ is\ that\ there\ is\ a\ small\ overhead\ due\ to\ the\ use\ of\ TLS,\ and\ load/store}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ is\ slower\ because\ all\ atomics\ have\ to\ be\ accessed.}}
+\DoxyCodeLine{00035\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00036\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic}{MultiLaneAtomic}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{struct\ }CacheLineAlignedAtomic\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic<T>}}\ atomic\{\};}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ padding[\doxymbox{\hyperlink{prelude_8h_ace932f88ae6fa26ad3862e9abb187867}{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}}\ -\/\ \textcolor{keyword}{sizeof}(\doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic<T>}})];}
+\DoxyCodeLine{00040\ \ \ \ \ \};}
+\DoxyCodeLine{00041\ \ \ \ \ CacheLineAlignedAtomic\ m\_atomics[\doxymbox{\hyperlink{prelude_8h_a9287b3dcfc1184fca554e6e1674fee4c}{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}}];}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{static\_assert}(}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{sizeof}(CacheLineAlignedAtomic)\ ==\ \doxymbox{\hyperlink{prelude_8h_ace932f88ae6fa26ad3862e9abb187867}{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}},}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}guarantee\ one\ atomic\ takes\ exactly\ one\ cache\ line"{}}}
+\DoxyCodeLine{00046\ \ \ \ \ );}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00049\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_ad7f36871e6533820756eccfad723d86e}{operator++}}()\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a1987a7ad91ff5814fb3056fb65c2651a}{fetch\_add}}(1)\ +\ 1;}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a07399aa6b118547e2f8950922a217f72}{operator++}}(\textcolor{keywordtype}{int})\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{\ \textcolor{comment}{//\ NOLINT(cert-\/dcl21-\/cpp)}}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a1987a7ad91ff5814fb3056fb65c2651a}{fetch\_add}}(1);}
+\DoxyCodeLine{00055\ \ \ \ \ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a1987a7ad91ff5814fb3056fb65c2651a}{fetch\_add}}(T\ arg,\ std::memory\_order\ order\ =\ std::memory\_order\_seq\_cst)\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ myAtomic().fetch\_add(arg,\ order);}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a920f791854899b7b1e1dcaea5389a1d8}{fetch\_sub}}(T\ arg,\ std::memory\_order\ order\ =\ std::memory\_order\_seq\_cst)\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ myAtomic().fetch\_sub(arg,\ order);}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{operator}\ T()\ const\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a19bd1b6e01dbc9aa65258076aa4e3677}{load}}();}
+\DoxyCodeLine{00067\ \ \ \ \ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a19bd1b6e01dbc9aa65258076aa4e3677}{load}}(std::memory\_order\ order\ =\ std::memory\_order\_seq\_cst)\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ result\ =\ T();}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&c:\ m\_atomics)\ \{}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ result\ +=\ c.atomic.load(order);}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ result;}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/c-\/copy-\/assignment-\/signature,\ misc-\/unconventional-\/assign-\/operator)}}
+\DoxyCodeLine{00078\ \ \ \ \ T\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a583be7e459fcbb5b34d5e0e38268a4c5}{operator=}}(T\ desired)\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a9923ea004be0404e802c4903b0057e1d}{store}}(desired);}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ desired;}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_multi_lane_atomic_a9923ea004be0404e802c4903b0057e1d}{store}}(T\ desired,\ std::memory\_order\ order\ =\ std::memory\_order\_seq\_cst)\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ first\ value\ becomes\ desired"{},\ all\ others\ become\ 0.}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&c:\ m\_atomics)\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ c.atomic.store(desired,\ order);}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ desired\ =\ \{\};}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ Each\ thread\ has\ a\ different\ atomic\ that\ it\ operates\ on.\ If\ more\ than\ NumLanes\ threads}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ use\ this,\ some\ will\ use\ the\ same\ atomic.\ So\ performance\ will\ degrade\ a\ bit,\ but\ still}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{comment}{//\ everything\ will\ work.}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{//\ The\ logic\ here\ is\ a\ bit\ tricky.\ The\ call\ should\ be\ as\ fast\ as\ possible,\ so\ that\ there}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{comment}{//\ is\ minimal\ to\ no\ overhead\ in\ determining\ the\ correct\ atomic\ for\ the\ current\ thread.}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ 1.\ A\ global\ static\ counter\ laneCounter\ counts\ continuously\ up.}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ 2.\ Each\ successive\ thread\ will\ use\ modulo\ operation\ of\ that\ counter\ so\ it\ gets\ an\ atomic}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ \ \ \ assigned\ in\ a\ round-\/robin\ fashion.}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ 3.\ This\ tlsLaneIdx\ is\ stored\ in\ the\ thread\ local\ data,\ so\ it\ is\ directly\ available\ with}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ \ \ \ little\ overhead.}}
+\DoxyCodeLine{00104\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic<T>}}\ \&myAtomic()\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}}\ \{}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8a45b1575e5dec18c678277153bb491c}{Atomic<size\_t>}}\ laneCounter;}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{prelude_8h_a8f3293f622cc7fbd71ddfeb73fb37340}{DOCTEST\_THREAD\_LOCAL}}\ \textcolor{keywordtype}{size\_t}\ tlsLaneIdx\ =\ laneCounter++\ \%\ \doxymbox{\hyperlink{prelude_8h_a9287b3dcfc1184fca554e6e1674fee4c}{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}};}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ m\_atomics[tlsLaneIdx].atomic;}
+\DoxyCodeLine{00109\ \ \ \ \ \}}
+\DoxyCodeLine{00110\ \};}
+\DoxyCodeLine{00111\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_MULTI\_LANE\_ATOMICS}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00114\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_ATOMIC}}
+
+\end{DoxyCode}

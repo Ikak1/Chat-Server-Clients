@@ -1,0 +1,31 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+examples/\+range\+\_\+based\+\_\+execution.py}
+\hypertarget{range__based__execution_8py}{}\label{range__based__execution_8py}\index{build/\_deps/doctest-\/src/examples/range\_based\_execution.py@{build/\_deps/doctest-\/src/examples/range\_based\_execution.py}}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacerange__based__execution}{range\+\_\+based\+\_\+execution}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_ae8ff11a921a138c0ab93de05d370bd57}{range\+\_\+based\+\_\+execution.\+worker}} (first, last)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{namespacerange__based__execution_ae599707c3d1dd0d50210b6f959722931}{range\+\_\+based\+\_\+execution.\+num\+\_\+tests}} = 0
+\item 
+list \doxymbox{\hyperlink{namespacerange__based__execution_a1ea863a2c801b31809ee56655163b896}{range\+\_\+based\+\_\+execution.\+program\+\_\+with\+\_\+args}} = \+[sys.\+argv\+[1]\+, "{}-\/-\/dt-\/count=1"{}]\+
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_ac2847575523f7515474d6e72857725f0}{range\+\_\+based\+\_\+execution.\+result}} = subprocess.\+Popen(\doxymbox{\hyperlink{namespacerange__based__execution_a1ea863a2c801b31809ee56655163b896}{program\+\_\+with\+\_\+args}}, stdout = subprocess.\+PIPE).communicate()\+[0]\+
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_ad94693e162522fb5c80f10f601462457}{range\+\_\+based\+\_\+execution.\+cores}} = multiprocessing.\+cpu\+\_\+count()
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_a3842bfa8a8a04c96e07965ea3ddf0791}{range\+\_\+based\+\_\+execution.\+l}} = range(\doxymbox{\hyperlink{namespacerange__based__execution_ae599707c3d1dd0d50210b6f959722931}{num\+\_\+tests}} + 1)
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_af3ac9e90a688be66c9eab64cbfc3c1da}{range\+\_\+based\+\_\+execution.\+n}} = int(math.\+ceil(float(len( \doxymbox{\hyperlink{namespacerange__based__execution_a3842bfa8a8a04c96e07965ea3ddf0791}{l}} )) /\+ \doxymbox{\hyperlink{namespacerange__based__execution_ad94693e162522fb5c80f10f601462457}{cores}}))
+\item 
+list \doxymbox{\hyperlink{namespacerange__based__execution_a42d7b70280336dbbf7cfa8e17ca63dd3}{range\+\_\+based\+\_\+execution.\+data}} = \+[\doxymbox{\hyperlink{namespacerange__based__execution_a3842bfa8a8a04c96e07965ea3ddf0791}{l}}\+[i :\+ i + \doxymbox{\hyperlink{namespacerange__based__execution_af3ac9e90a688be66c9eab64cbfc3c1da}{n}}]\+ for i in range(1, len( \doxymbox{\hyperlink{namespacerange__based__execution_a3842bfa8a8a04c96e07965ea3ddf0791}{l}} ), \doxymbox{\hyperlink{namespacerange__based__execution_af3ac9e90a688be66c9eab64cbfc3c1da}{n}})]\+
+\item 
+\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{range\+\_\+based\+\_\+execution.\+p}} = multiprocessing.\+Pool(\doxymbox{\hyperlink{namespacerange__based__execution_ad94693e162522fb5c80f10f601462457}{cores}})
+\end{DoxyCompactItemize}

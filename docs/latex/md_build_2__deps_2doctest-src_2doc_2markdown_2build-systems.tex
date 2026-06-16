@@ -1,0 +1,174 @@
+\chapter{Build systems }
+\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems}{}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems}\index{Build systems@{Build systems}}
+\label{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md79}%
+\Hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md79}%
+
+
+The latest released version of doctest can be obtained from here:\+ \href{https://raw.githubusercontent.com/doctest/doctest/master/doctest/doctest.h}{\texttt{https:\+/\+/\+raw.\+githubusercontent.\+com/\+doctest/\+doctest/\+master/\+doctest/\+doctest.\+h}}
+
+You can substitute {\ttfamily master} with {\ttfamily dev} or a tag like {\ttfamily v1.\+4.\+8} for a specific version in the URL above.\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md80}{}\doxysubsection{\texorpdfstring{CMake}{CMake}}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md80}
+
+\begin{DoxyItemize}
+\item {\bfseries{doctest}} is easiest to use as a single file inside your own repository. Then the following minimal example will work:\+
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cmake\_minimum\_required(VERSION\ 3.14)}
+\DoxyCodeLine{project(cmake\_test\ VERSION\ 0.0.1\ LANGUAGES\ CXX)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Prepare\ doctest\ for\ other\ targets\ to\ use}
+\DoxyCodeLine{find\_package(doctest\ REQUIRED)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Make\ test\ executable}
+\DoxyCodeLine{add\_executable(tests\ main.cpp)}
+\DoxyCodeLine{target\_compile\_features(tests\ PRIVATE\ cxx\_std\_17)\ \#\ or\ later\ version}
+\DoxyCodeLine{target\_link\_libraries(tests\ PRIVATE\ doctest::doctest)}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item You can also use the following CMake snippet to automatically fetch the header from the Git\+Hub repository and use it in your project (set {\ttfamily \doxylink{doctest_8h_a6402112d77ca243a4052cac07a383d78}{DOCTEST\+\_\+\+VERSION}} to the desired tag, branch or even commit SHA):\+
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{set(DOCTEST\_VERSION\ v2.4.11)}
+\DoxyCodeLine{FetchContent\_Declare(doctest}
+\DoxyCodeLine{\ \ \ \ URL\ \ https://raw.githubusercontent.com/doctest/doctest/\$\{DOCTEST\_VERSION\}/doctest/doctest.h}
+\DoxyCodeLine{\ \ \ \ DOWNLOAD\_NO\_EXTRACT\ TRUE}
+\DoxyCodeLine{)}
+\DoxyCodeLine{FetchContent\_MakeAvailable(doctest)}
+\DoxyCodeLine{}
+\DoxyCodeLine{set(DOCTEST\_INCLUDE\_DIR\ \$\{doctest\_SOURCE\_DIR\})}
+\DoxyCodeLine{}
+\DoxyCodeLine{...}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ add\ it\ globally}
+\DoxyCodeLine{include\_directories(\$\{DOCTEST\_INCLUDE\_DIR\})}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ or\ per\ target}
+\DoxyCodeLine{target\_include\_directories(my\_target\ PUBLIC\ \$\{DOCTEST\_INCLUDE\_DIR\})}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item If you want CTest integration, you can fetch and use {\bfseries{doctest}} as a CMake sub-\/project:\+
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{include(FetchContent)}
+\DoxyCodeLine{FetchContent\_Declare(}
+\DoxyCodeLine{\ \ doctest}
+\DoxyCodeLine{\ \ GIT\_REPOSITORY\ https://github.com/doctest/doctest}
+\DoxyCodeLine{\ \ GIT\_TAG\ v2.4.11\ \#\ tag,\ branch\ or\ even\ commit\ SHA}
+\DoxyCodeLine{)}
+\DoxyCodeLine{FetchContent\_MakeAvailable(doctest)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Include\ doctest\_discover\_tests(<target>)\ function}
+\DoxyCodeLine{include("{}\$\{doctest\_SOURCE\_DIR\}/scripts/cmake/doctest.cmake"{})}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Use\ doctest\ in\ a\ target}
+\DoxyCodeLine{target\_link\_libraries(my\_target\ PUBLIC\ doctest::doctest)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Or\ use\ it\ globally}
+\DoxyCodeLine{link\_libraries(doctest::doctest)}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item An older CMake integration approach is using {\ttfamily External\+Project\+\_\+\+Add}. It is not recommended for new code, but known to work and is kept here for legacy reasons:\+
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{include(ExternalProject)}
+\DoxyCodeLine{find\_package(Git\ REQUIRED)}
+\DoxyCodeLine{}
+\DoxyCodeLine{ExternalProject\_Add(}
+\DoxyCodeLine{\ \ \ \ doctest}
+\DoxyCodeLine{\ \ \ \ PREFIX\ \$\{CMAKE\_BINARY\_DIR\}/doctest}
+\DoxyCodeLine{\ \ \ \ GIT\_REPOSITORY\ https://github.com/doctest/doctest.git}
+\DoxyCodeLine{\ \ \ \ TIMEOUT\ 10}
+\DoxyCodeLine{\ \ \ \ UPDATE\_COMMAND\ \$\{GIT\_EXECUTABLE\}\ pull}
+\DoxyCodeLine{\ \ \ \ CONFIGURE\_COMMAND\ "{}"{}}
+\DoxyCodeLine{\ \ \ \ BUILD\_COMMAND\ "{}"{}}
+\DoxyCodeLine{\ \ \ \ INSTALL\_COMMAND\ "{}"{}}
+\DoxyCodeLine{\ \ \ \ LOG\_DOWNLOAD\ ON}
+\DoxyCodeLine{)}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ Expose\ required\ variable\ (DOCTEST\_INCLUDE\_DIR)\ to\ parent\ scope}
+\DoxyCodeLine{ExternalProject\_Get\_Property(doctest\ source\_dir)}
+\DoxyCodeLine{set(DOCTEST\_INCLUDE\_DIR\ \$\{source\_dir\}/doctest\ CACHE\ INTERNAL\ "{}Path\ to\ include\ folder\ for\ doctest"{})}
+
+\end{DoxyCode}
+
+
+And later you\textquotesingle{}ll be able to use the doctest include directory like this:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\#\ add\ it\ globally}
+\DoxyCodeLine{include\_directories(\$\{DOCTEST\_INCLUDE\_DIR\})}
+\DoxyCodeLine{}
+\DoxyCodeLine{\#\ or\ per\ target}
+\DoxyCodeLine{target\_include\_directories(my\_target\ PUBLIC\ \$\{DOCTEST\_INCLUDE\_DIR\})}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item If you have the entire doctest repository available (as a submodule or just as files) you could also include it in your CMake build by using {\ttfamily add\+\_\+subdirectory(path/\+to/\+doctest)} and then you could use it like this:\+
+\end{DoxyItemize}
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{add\_executable(my\_tests\ src\_1.cpp\ src\_2.cpp\ ...)}
+\DoxyCodeLine{target\_link\_libraries(my\_tests\ doctest)}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyItemize}
+\item The {\ttfamily CMake\+Lists.\+txt} file of the doctest repository has {\ttfamily install()} commands so you could also use {\bfseries{doctest}} as a package.
+\item To discover tests from an executable and register them in CTest you could use \href{../../scripts/cmake/doctest.cmake}{\texttt{{\ttfamily doctest\+\_\+discover\+\_\+tests(\texorpdfstring{$<$}{<}target\texorpdfstring{$>$}{>})} from scripts/\+cmake/\+doctest.\+cmake}} -\/ read the comments in the file on how to use it. It works just like \href{https://github.com/catchorg/Catch2/blob/master/docs/cmake-integration.md\#automatic-test-registration}{\texttt{the same functionality in Catch}}.
+\end{DoxyItemize}\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md81}{}\doxysubsection{\texorpdfstring{Package managers}{Package managers}}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems_autotoc_md81}
+{\bfseries{doctest}} is available through the following package managers:\+
+
+
+\begin{DoxyItemize}
+\item vcpkg
+\begin{DoxyItemize}
+\item You can download and install doctest using the \href{https://github.com/Microsoft/vcpkg}{\texttt{vcpkg}} dependency manager:\+ {\ttfamily sh git clone \href{https://github.com/Microsoft/vcpkg.git}{\texttt{https:\+/\+/\+github.\+com/\+\+Microsoft/\+vcpkg.\+git}} cd vcpkg ./\+bootstrap-\/vcpkg.sh \#.\textbackslash{}bootstrap-\/vcpkg.\+bat(for windows) ./\+vcpkg integrate install ./\+vcpkg install \doxylink{namespacedoctest}{doctest} } The doctest port in vcpkg is kept up to date by Microsoft team members and community contributors. If the version is out of date, please create an issue or pull request on the \href{https://github.com/Microsoft/vcpkg}{\texttt{vcpkg repository}}.
+\end{DoxyItemize}
+\item hunter
+\item conan
+\begin{DoxyItemize}
+\item \href{https://conan.io/center/doctest}{\texttt{https:\+/\+/\+conan.\+io/\+center/\+doctest}}
+\item \href{https://github.com/conan-io/conan-center-index/tree/master/recipes/doctest}{\texttt{https:\+/\+/\+github.\+com/\+conan-\/io/\+conan-\/center-\/index/\+tree/\+master/\+recipes/\+doctest}}
+\end{DoxyItemize}
+\item Homebrew ({\ttfamily brew install \doxylink{namespacedoctest}{doctest}})
+\item \href{https://build2.org/}{\texttt{build2}} and \href{https://cppget.org/}{\texttt{cppget.\+org}}
+\begin{DoxyItemize}
+\item You can automatically download and use a specific version of {\bfseries{doctest}} from the stable section of the \href{https://cppget.org/}{\texttt{cppget.\+org}} package repositiory (\href{https://cppget.org/doctest}{\texttt{cppget.\+org/\+doctest}}) in each of your \href{https://build2.org}{\texttt{build2}} projects.
+\item For that, make sure to add the stable section of the {\ttfamily cppget.\+org} repository to your project\textquotesingle{}s {\ttfamily repositories.\+manifest} file to be able to fetch the package list. {\ttfamily  :\+ role:\+ prerequisite location:\+ \href{https://pkg.cppget.org/1/stable}{\texttt{https:\+/\+/\+pkg.\+cppget.\+org/\+1/\+stable}} \#trust:\+ ... }
+\item Add the dependency on {\bfseries{doctest}} with your optional specific version constraint to your project\textquotesingle{}s {\ttfamily manifest} file to make the package available for import. {\ttfamily  depends:\+ \doxylink{namespacedoctest}{doctest} \texorpdfstring{$^\wedge$}{\string^} 2.\+4.\+10 }
+\item Import {\bfseries{doctest}} and add it to the dependencies of your application in your {\ttfamily buildfile}. Please note, it is still a single header-\/only library and nothing will be linked. Only the path of the header file will be made available to the executable. {\ttfamily  import \doxylink{namespacedoctest}{doctest} = \doxylink{namespacedoctest}{doctest}lib\{\doxylink{namespacedoctest}{doctest}\} exe\{my-\/exe\}:\+ \{hxx cxx\}\{\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}\} \$\doxylink{namespacedoctest}{doctest} }
+\item For further information, please refer to \href{https://build2.org/doc.xhtml}{\texttt{build2 \texorpdfstring{$\vert$}{|} Documentation}}, \href{https://cppget.org/doctest}{\texttt{cppget.\+org/\+doctest}}, or \href{https://github.com/build2-packaging/doctest}{\texttt{Git\+Hub:\+ build2-\/packaging/\+doctest}} for bug reports.
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+
+
+\href{readme.md\#reference}{\texttt{Home}}
+

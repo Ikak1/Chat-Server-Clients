@@ -1,0 +1,761 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Структура doctest::detail::TestCase</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structdoctest_1_1detail_1_1_test_case.html','','structdoctest_1_1detail_1_1_test_case-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура doctest::detail::TestCase</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="doctest_8h_source.html">doctest.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:doctest::detail::TestCase:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structdoctest_1_1detail_1_1_test_case.png" usemap="#doctest_3A_3Adetail_3A_3ATestCase_map" alt=""/>
+  <map id="doctest_3A_3Adetail_3A_3ATestCase_map" name="doctest_3A_3Adetail_3A_3ATestCase_map">
+<area href="structdoctest_1_1_test_case_data.html" alt="doctest::TestCaseData" shape="rect" coords="0,0,146,24"/>
+<area href="structdoctest_1_1_test_case_data.html" alt="doctest::TestCaseData" shape="rect" coords="156,0,302,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a993cb71d91d05aefdffa700b028f7945" id="r_a993cb71d91d05aefdffa700b028f7945"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> (<a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a> test, const char *file, unsigned line, const <a class="el" href="structdoctest_1_1detail_1_1_test_suite.html">TestSuite</a> &amp;test_suite, const <a class="el" href="class_string.html">String</a> &amp;type=<a class="el" href="class_string.html">String</a>(), int template_id=-1) noexcept</td></tr>
+<tr class="memitem:afe476c698b98c96633d5015d8e3dbc33" id="r_afe476c698b98c96633d5015d8e3dbc33"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afe476c698b98c96633d5015d8e3dbc33">TestCase</a> (const TestCase &amp;other) noexcept</td></tr>
+<tr class="memitem:a64af5df2fca574ebd242ab756dc7064d" id="r_a64af5df2fca574ebd242ab756dc7064d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a64af5df2fca574ebd242ab756dc7064d">TestCase</a> (TestCase &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a26d0b0f18b32f449710d143533204bc7" id="r_a26d0b0f18b32f449710d143533204bc7"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a26d0b0f18b32f449710d143533204bc7">operator=</a> (const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;other) noexcept</td></tr>
+<tr class="memitem:a268a89828b38115d04673a998f8f2fa3" id="r_a268a89828b38115d04673a998f8f2fa3"><td class="memItemLeft"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a268a89828b38115d04673a998f8f2fa3">operator=</a> (<a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a0c65c855bc37727e40d57c8df1ea8e18" id="r_a0c65c855bc37727e40d57c8df1ea8e18"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0c65c855bc37727e40d57c8df1ea8e18">operator*</a> (const char *in) noexcept</td></tr>
+<tr class="memitem:a2e99e12a5b64aec2d402d197e83964b6" id="r_a2e99e12a5b64aec2d402d197e83964b6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a2e99e12a5b64aec2d402d197e83964b6 template"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2e99e12a5b64aec2d402d197e83964b6">operator*</a> (const T &amp;in) noexcept</td></tr>
+<tr class="memitem:afa79120e02f8b93a3e30ef58393dd0e9" id="r_afa79120e02f8b93a3e30ef58393dd0e9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afa79120e02f8b93a3e30ef58393dd0e9">operator&lt;</a> (const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;other) const noexcept</td></tr>
+<tr class="memitem:a1fed36b077f87cd75276875fe1db00b9" id="r_a1fed36b077f87cd75276875fe1db00b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1fed36b077f87cd75276875fe1db00b9">~TestCase</a> ()=default</td></tr>
+<tr class="memitem:a993cb71d91d05aefdffa700b028f7945" id="r_a993cb71d91d05aefdffa700b028f7945"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> (<a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a> test, const char *file, unsigned line, const <a class="el" href="structdoctest_1_1detail_1_1_test_suite.html">TestSuite</a> &amp;test_suite, const <a class="el" href="class_string.html">String</a> &amp;type=<a class="el" href="class_string.html">String</a>(), int template_id=-1) noexcept</td></tr>
+<tr class="memitem:afe476c698b98c96633d5015d8e3dbc33" id="r_afe476c698b98c96633d5015d8e3dbc33"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afe476c698b98c96633d5015d8e3dbc33">TestCase</a> (const TestCase &amp;other) noexcept</td></tr>
+<tr class="memitem:a64af5df2fca574ebd242ab756dc7064d" id="r_a64af5df2fca574ebd242ab756dc7064d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a64af5df2fca574ebd242ab756dc7064d">TestCase</a> (TestCase &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a26d0b0f18b32f449710d143533204bc7" id="r_a26d0b0f18b32f449710d143533204bc7"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a26d0b0f18b32f449710d143533204bc7">operator=</a> (const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;other) noexcept</td></tr>
+<tr class="memitem:a268a89828b38115d04673a998f8f2fa3" id="r_a268a89828b38115d04673a998f8f2fa3"><td class="memItemLeft"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a268a89828b38115d04673a998f8f2fa3">operator=</a> (<a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&amp;)=delete</td></tr>
+<tr class="memitem:a3ba0da119a2ae5065059e35b9397bebb" id="r_a3ba0da119a2ae5065059e35b9397bebb"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3ba0da119a2ae5065059e35b9397bebb">operator*</a> (const char *in) noexcept</td></tr>
+<tr class="memitem:a2e99e12a5b64aec2d402d197e83964b6" id="r_a2e99e12a5b64aec2d402d197e83964b6"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a2e99e12a5b64aec2d402d197e83964b6 template"><td class="memItemLeft"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2e99e12a5b64aec2d402d197e83964b6">operator*</a> (const T &amp;in) noexcept</td></tr>
+<tr class="memitem:afa79120e02f8b93a3e30ef58393dd0e9" id="r_afa79120e02f8b93a3e30ef58393dd0e9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afa79120e02f8b93a3e30ef58393dd0e9">operator&lt;</a> (const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;other) const noexcept</td></tr>
+<tr class="memitem:a1fed36b077f87cd75276875fe1db00b9" id="r_a1fed36b077f87cd75276875fe1db00b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1fed36b077f87cd75276875fe1db00b9">~TestCase</a> ()=default</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:aba46691733c89216ce6b0ac0b7dc6b42" id="r_aba46691733c89216ce6b0ac0b7dc6b42"><td class="memItemLeft"><a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a>&#160;</td><td class="memItemRight"><a class="el" href="#aba46691733c89216ce6b0ac0b7dc6b42">m_test</a></td></tr>
+<tr class="memitem:a8ffb163e420de6387a52def254a52438" id="r_a8ffb163e420de6387a52def254a52438"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8ffb163e420de6387a52def254a52438">m_type</a></td></tr>
+<tr class="memitem:af5183eb061a33329ede72791ad3457f9" id="r_af5183eb061a33329ede72791ad3457f9"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#af5183eb061a33329ede72791ad3457f9">m_template_id</a></td></tr>
+<tr class="memitem:a30f21f77461de7bd68dc44362171b62a" id="r_a30f21f77461de7bd68dc44362171b62a"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="#a30f21f77461de7bd68dc44362171b62a">m_full_name</a></td></tr>
+<tr class="inherit_header pub_attribs_structdoctest_1_1_test_case_data"><td colspan="2">Открытые атрибуты унаследованные от <a class="el" href="structdoctest_1_1_test_case_data.html">doctest::TestCaseData</a></td></tr>
+<tr class="memitem:ac3e8095418a13cd7bbc921cce5b3c5c6 pub_attribs_structdoctest_1_1_test_case_data" id="r_ac3e8095418a13cd7bbc921cce5b3c5c6"><td class="memItemLeft"><a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#ac3e8095418a13cd7bbc921cce5b3c5c6">m_file</a></td></tr>
+<tr class="memitem:aaabb9765e7aa39416c058a9cbccef57f pub_attribs_structdoctest_1_1_test_case_data" id="r_aaabb9765e7aa39416c058a9cbccef57f"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#aaabb9765e7aa39416c058a9cbccef57f">m_line</a></td></tr>
+<tr class="memitem:a8cdc3b78f856220fc4e7341e5f5a9c5c pub_attribs_structdoctest_1_1_test_case_data" id="r_a8cdc3b78f856220fc4e7341e5f5a9c5c"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a8cdc3b78f856220fc4e7341e5f5a9c5c">m_name</a></td></tr>
+<tr class="memitem:a60c47fcb2d47f5b87a994c2fd6909f78 pub_attribs_structdoctest_1_1_test_case_data" id="r_a60c47fcb2d47f5b87a994c2fd6909f78"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a60c47fcb2d47f5b87a994c2fd6909f78">m_test_suite</a></td></tr>
+<tr class="memitem:a01345bbb3c7b3cbf2457257085c34baf pub_attribs_structdoctest_1_1_test_case_data" id="r_a01345bbb3c7b3cbf2457257085c34baf"><td class="memItemLeft">const char *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a01345bbb3c7b3cbf2457257085c34baf">m_description</a></td></tr>
+<tr class="memitem:a0c2353bd3fd8c2fa84d34ab4e973e038 pub_attribs_structdoctest_1_1_test_case_data" id="r_a0c2353bd3fd8c2fa84d34ab4e973e038"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a0c2353bd3fd8c2fa84d34ab4e973e038">m_skip</a></td></tr>
+<tr class="memitem:aa4876d06d5172070efeeb7d15bd786cf pub_attribs_structdoctest_1_1_test_case_data" id="r_aa4876d06d5172070efeeb7d15bd786cf"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#aa4876d06d5172070efeeb7d15bd786cf">m_no_breaks</a></td></tr>
+<tr class="memitem:a23480651d6a09b34d76ede3fd11dd587 pub_attribs_structdoctest_1_1_test_case_data" id="r_a23480651d6a09b34d76ede3fd11dd587"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a23480651d6a09b34d76ede3fd11dd587">m_no_output</a></td></tr>
+<tr class="memitem:a887b70bf52f74724f0d7fe99d43a8783 pub_attribs_structdoctest_1_1_test_case_data" id="r_a887b70bf52f74724f0d7fe99d43a8783"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a887b70bf52f74724f0d7fe99d43a8783">m_may_fail</a></td></tr>
+<tr class="memitem:a037f6dfb931aff9c9b17f31203a3987e pub_attribs_structdoctest_1_1_test_case_data" id="r_a037f6dfb931aff9c9b17f31203a3987e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a037f6dfb931aff9c9b17f31203a3987e">m_should_fail</a></td></tr>
+<tr class="memitem:a6c5995f53ad39769bf06600e562ea9eb pub_attribs_structdoctest_1_1_test_case_data" id="r_a6c5995f53ad39769bf06600e562ea9eb"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a6c5995f53ad39769bf06600e562ea9eb">m_expected_failures</a></td></tr>
+<tr class="memitem:a8cab4a7998b486bafa81498f93dd4d91 pub_attribs_structdoctest_1_1_test_case_data" id="r_a8cab4a7998b486bafa81498f93dd4d91"><td class="memItemLeft">double&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_data.html#a8cab4a7998b486bafa81498f93dd4d91">m_timeout</a></td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a993cb71d91d05aefdffa700b028f7945" name="a993cb71d91d05aefdffa700b028f7945"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a993cb71d91d05aefdffa700b028f7945">&#9670;&#160;</a></span>TestCase() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a></td>          <td class="paramname"><span class="paramname"><em>test</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1detail_1_1_test_suite.html">TestSuite</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>test_suite</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="class_string.html">String</a>()</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>template_id</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe476c698b98c96633d5015d8e3dbc33" name="afe476c698b98c96633d5015d8e3dbc33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe476c698b98c96633d5015d8e3dbc33">&#9670;&#160;</a></span>TestCase() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype">const TestCase &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64af5df2fca574ebd242ab756dc7064d" name="a64af5df2fca574ebd242ab756dc7064d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64af5df2fca574ebd242ab756dc7064d">&#9670;&#160;</a></span>TestCase() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype">TestCase &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fed36b077f87cd75276875fe1db00b9" name="a1fed36b077f87cd75276875fe1db00b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fed36b077f87cd75276875fe1db00b9">&#9670;&#160;</a></span>~TestCase() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::~TestCase </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a993cb71d91d05aefdffa700b028f7945" name="a993cb71d91d05aefdffa700b028f7945"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a993cb71d91d05aefdffa700b028f7945">&#9670;&#160;</a></span>TestCase() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a></td>          <td class="paramname"><span class="paramname"><em>test</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>file</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1detail_1_1_test_suite.html">TestSuite</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>test_suite</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="class_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="class_string.html">String</a>()</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>template_id</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afe476c698b98c96633d5015d8e3dbc33" name="afe476c698b98c96633d5015d8e3dbc33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe476c698b98c96633d5015d8e3dbc33">&#9670;&#160;</a></span>TestCase() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype">const TestCase &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a64af5df2fca574ebd242ab756dc7064d" name="a64af5df2fca574ebd242ab756dc7064d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64af5df2fca574ebd242ab756dc7064d">&#9670;&#160;</a></span>TestCase() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::TestCase </td>
+          <td>(</td>
+          <td class="paramtype">TestCase &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1fed36b077f87cd75276875fe1db00b9" name="a1fed36b077f87cd75276875fe1db00b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fed36b077f87cd75276875fe1db00b9">&#9670;&#160;</a></span>~TestCase() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::TestCase::~TestCase </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a0c65c855bc37727e40d57c8df1ea8e18" name="a0c65c855bc37727e40d57c8df1ea8e18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c65c855bc37727e40d57c8df1ea8e18">&#9670;&#160;</a></span>operator*() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator* </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ba0da119a2ae5065059e35b9397bebb" name="a3ba0da119a2ae5065059e35b9397bebb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ba0da119a2ae5065059e35b9397bebb">&#9670;&#160;</a></span>operator*() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator* </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e99e12a5b64aec2d402d197e83964b6" name="a2e99e12a5b64aec2d402d197e83964b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e99e12a5b64aec2d402d197e83964b6">&#9670;&#160;</a></span>operator*() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator* </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e99e12a5b64aec2d402d197e83964b6" name="a2e99e12a5b64aec2d402d197e83964b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e99e12a5b64aec2d402d197e83964b6">&#9670;&#160;</a></span>operator*() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator* </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa79120e02f8b93a3e30ef58393dd0e9" name="afa79120e02f8b93a3e30ef58393dd0e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa79120e02f8b93a3e30ef58393dd0e9">&#9670;&#160;</a></span>operator&lt;() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool doctest::detail::TestCase::operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afa79120e02f8b93a3e30ef58393dd0e9" name="afa79120e02f8b93a3e30ef58393dd0e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa79120e02f8b93a3e30ef58393dd0e9">&#9670;&#160;</a></span>operator&lt;() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool doctest::detail::TestCase::operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26d0b0f18b32f449710d143533204bc7" name="a26d0b0f18b32f449710d143533204bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26d0b0f18b32f449710d143533204bc7">&#9670;&#160;</a></span>operator=() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26d0b0f18b32f449710d143533204bc7" name="a26d0b0f18b32f449710d143533204bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26d0b0f18b32f449710d143533204bc7">&#9670;&#160;</a></span>operator=() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a268a89828b38115d04673a998f8f2fa3" name="a268a89828b38115d04673a998f8f2fa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a268a89828b38115d04673a998f8f2fa3">&#9670;&#160;</a></span>operator=() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a268a89828b38115d04673a998f8f2fa3" name="a268a89828b38115d04673a998f8f2fa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a268a89828b38115d04673a998f8f2fa3">&#9670;&#160;</a></span>operator=() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> <a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp; doctest::detail::TestCase::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a993cb71d91d05aefdffa700b028f7945">TestCase</a> &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a30f21f77461de7bd68dc44362171b62a" name="a30f21f77461de7bd68dc44362171b62a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30f21f77461de7bd68dc44362171b62a">&#9670;&#160;</a></span>m_full_name</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_string.html">String</a> doctest::detail::TestCase::m_full_name</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af5183eb061a33329ede72791ad3457f9" name="af5183eb061a33329ede72791ad3457f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5183eb061a33329ede72791ad3457f9">&#9670;&#160;</a></span>m_template_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int doctest::detail::TestCase::m_template_id</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aba46691733c89216ce6b0ac0b7dc6b42" name="aba46691733c89216ce6b0ac0b7dc6b42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba46691733c89216ce6b0ac0b7dc6b42">&#9670;&#160;</a></span>m_test</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacedoctest_1_1detail.html#a646720904c9b305f5254dc17197f6410">funcType</a> doctest::detail::TestCase::m_test</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8ffb163e420de6387a52def254a52438" name="a8ffb163e420de6387a52def254a52438"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ffb163e420de6387a52def254a52438">&#9670;&#160;</a></span>m_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_string.html">String</a> doctest::detail::TestCase::m_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов структур находятся в файлах:<ul>
+<li>build/_deps/doctest-src/doctest/<a class="el" href="doctest_8h_source.html">doctest.h</a></li>
+<li>build/_deps/doctest-src/doctest/parts/public/<a class="el" href="public_2test__case_8h_source.html">test_case.h</a></li>
+<li>build/_deps/doctest-src/doctest/parts/private/<a class="el" href="test__case_8cpp.html">test_case.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacedoctest.html">doctest</a></li><li class="navelem"><a href="namespacedoctest_1_1detail.html">detail</a></li><li class="navelem"><a href="structdoctest_1_1detail_1_1_test_case.html">TestCase</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

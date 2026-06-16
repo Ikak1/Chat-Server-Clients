@@ -1,0 +1,454 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Класс doctest::detail::XmlWriter</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classdoctest_1_1detail_1_1_xml_writer.html','','classdoctest_1_1detail_1_1_xml_writer-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс doctest::detail::XmlWriter</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="xml_8h_source.html">xml.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:ScopedElement" id="r_ScopedElement"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element.html">ScopedElement</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ab79d47ccd729e160e8955fe4c13041db" id="r_ab79d47ccd729e160e8955fe4c13041db"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> (<a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;os=std::cout)</td></tr>
+<tr class="memitem:a117f87fc0809df9f1426cd5ef0a729a6" id="r_a117f87fc0809df9f1426cd5ef0a729a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a117f87fc0809df9f1426cd5ef0a729a6">~XmlWriter</a> ()</td></tr>
+<tr class="memitem:a060307fff41515aabb0e75248e0930cb" id="r_a060307fff41515aabb0e75248e0930cb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a060307fff41515aabb0e75248e0930cb">XmlWriter</a> (XmlWriter const &amp;)=delete</td></tr>
+<tr class="memitem:abcfd0beeb10987256319841f96e7097f" id="r_abcfd0beeb10987256319841f96e7097f"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abcfd0beeb10987256319841f96e7097f">operator=</a> (<a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> const &amp;)=delete</td></tr>
+<tr class="memitem:a5f675f2cac41fef83b0778b9a860a627" id="r_a5f675f2cac41fef83b0778b9a860a627"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a5f675f2cac41fef83b0778b9a860a627">startElement</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name)</td></tr>
+<tr class="memitem:a420394c9caf4a230f75f6ae7a9f5cadc" id="r_a420394c9caf4a230f75f6ae7a9f5cadc"><td class="memItemLeft"><a class="el" href="classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element.html">ScopedElement</a>&#160;</td><td class="memItemRight"><a class="el" href="#a420394c9caf4a230f75f6ae7a9f5cadc">scopedElement</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name)</td></tr>
+<tr class="memitem:ad7aa1dfcc54bb3f783d5d549034cdc37" id="r_ad7aa1dfcc54bb3f783d5d549034cdc37"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad7aa1dfcc54bb3f783d5d549034cdc37">endElement</a> ()</td></tr>
+<tr class="memitem:acb499c9b8237753cbe8ca96a571b3ec1" id="r_acb499c9b8237753cbe8ca96a571b3ec1"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acb499c9b8237753cbe8ca96a571b3ec1">writeAttribute</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name, <a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;attribute)</td></tr>
+<tr class="memitem:a2bf82fb2263998c0461d7ce19c3a15ec" id="r_a2bf82fb2263998c0461d7ce19c3a15ec"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a2bf82fb2263998c0461d7ce19c3a15ec">writeAttribute</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name, const char *attribute)</td></tr>
+<tr class="memitem:aa8dd0bbeab1debc25acb6b4beddfdf66" id="r_aa8dd0bbeab1debc25acb6b4beddfdf66"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa8dd0bbeab1debc25acb6b4beddfdf66">writeAttribute</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name, bool attribute)</td></tr>
+<tr class="memitem:a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2" id="r_a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2 template"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2">writeAttribute</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;name, T const &amp;attribute)</td></tr>
+<tr class="memitem:aa7c83da5e65d9c5816bb5c713eb66fd9" id="r_aa7c83da5e65d9c5816bb5c713eb66fd9"><td class="memItemLeft"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa7c83da5e65d9c5816bb5c713eb66fd9">writeText</a> (<a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;text, bool indent=true)</td></tr>
+<tr class="memitem:a32351a79b8a86018872eabffb988db95" id="r_a32351a79b8a86018872eabffb988db95"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a32351a79b8a86018872eabffb988db95">ensureTagClosed</a> ()</td></tr>
+<tr class="memitem:a92e6db0a0b69dd888727cde9cae46bfe" id="r_a92e6db0a0b69dd888727cde9cae46bfe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92e6db0a0b69dd888727cde9cae46bfe">writeDeclaration</a> ()</td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ab79d47ccd729e160e8955fe4c13041db" name="ab79d47ccd729e160e8955fe4c13041db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab79d47ccd729e160e8955fe4c13041db">&#9670;&#160;</a></span>XmlWriter() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::XmlWriter::XmlWriter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a117f87fc0809df9f1426cd5ef0a729a6" name="a117f87fc0809df9f1426cd5ef0a729a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a117f87fc0809df9f1426cd5ef0a729a6">&#9670;&#160;</a></span>~XmlWriter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::XmlWriter::~XmlWriter </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a060307fff41515aabb0e75248e0930cb" name="a060307fff41515aabb0e75248e0930cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a060307fff41515aabb0e75248e0930cb">&#9670;&#160;</a></span>XmlWriter() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::detail::XmlWriter::XmlWriter </td>
+          <td>(</td>
+          <td class="paramtype">XmlWriter const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="ad7aa1dfcc54bb3f783d5d549034cdc37" name="ad7aa1dfcc54bb3f783d5d549034cdc37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad7aa1dfcc54bb3f783d5d549034cdc37">&#9670;&#160;</a></span>endElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::endElement </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a32351a79b8a86018872eabffb988db95" name="a32351a79b8a86018872eabffb988db95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32351a79b8a86018872eabffb988db95">&#9670;&#160;</a></span>ensureTagClosed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::detail::XmlWriter::ensureTagClosed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abcfd0beeb10987256319841f96e7097f" name="abcfd0beeb10987256319841f96e7097f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcfd0beeb10987256319841f96e7097f">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a420394c9caf4a230f75f6ae7a9f5cadc" name="a420394c9caf4a230f75f6ae7a9f5cadc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a420394c9caf4a230f75f6ae7a9f5cadc">&#9670;&#160;</a></span>scopedElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element.html">XmlWriter::ScopedElement</a> doctest::detail::XmlWriter::scopedElement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5f675f2cac41fef83b0778b9a860a627" name="a5f675f2cac41fef83b0778b9a860a627"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f675f2cac41fef83b0778b9a860a627">&#9670;&#160;</a></span>startElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::startElement </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa8dd0bbeab1debc25acb6b4beddfdf66" name="aa8dd0bbeab1debc25acb6b4beddfdf66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8dd0bbeab1debc25acb6b4beddfdf66">&#9670;&#160;</a></span>writeAttribute() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::writeAttribute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>attribute</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2bf82fb2263998c0461d7ce19c3a15ec" name="a2bf82fb2263998c0461d7ce19c3a15ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bf82fb2263998c0461d7ce19c3a15ec">&#9670;&#160;</a></span>writeAttribute() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::writeAttribute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>attribute</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acb499c9b8237753cbe8ca96a571b3ec1" name="acb499c9b8237753cbe8ca96a571b3ec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb499c9b8237753cbe8ca96a571b3ec1">&#9670;&#160;</a></span>writeAttribute() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::writeAttribute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>attribute</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2" name="a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2">&#9670;&#160;</a></span>writeAttribute() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::writeAttribute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>attribute</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a92e6db0a0b69dd888727cde9cae46bfe" name="a92e6db0a0b69dd888727cde9cae46bfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92e6db0a0b69dd888727cde9cae46bfe">&#9670;&#160;</a></span>writeDeclaration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::detail::XmlWriter::writeDeclaration </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa7c83da5e65d9c5816bb5c713eb66fd9" name="aa7c83da5e65d9c5816bb5c713eb66fd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7c83da5e65d9c5816bb5c713eb66fd9">&#9670;&#160;</a></span>writeText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ab79d47ccd729e160e8955fe4c13041db">XmlWriter</a> &amp; doctest::detail::XmlWriter::writeText </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>indent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>build/_deps/doctest-src/doctest/parts/private/<a class="el" href="xml_8h_source.html">xml.h</a></li>
+<li>build/_deps/doctest-src/doctest/parts/private/<a class="el" href="xml_8cpp.html">xml.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacedoctest.html">doctest</a></li><li class="navelem"><a href="namespacedoctest_1_1detail.html">detail</a></li><li class="navelem"><a href="classdoctest_1_1detail_1_1_xml_writer.html">XmlWriter</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

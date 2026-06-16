@@ -1,0 +1,86 @@
+\doxysection{test\+\_\+case.\+h}
+\hypertarget{public_2test__case_8h_source}{}\label{public_2test__case_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/test\_case.h@{build/\_deps/doctest-\/src/doctest/parts/public/test\_case.h}}
+\doxymbox{\hyperlink{public_2test__case_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_TEST\_CASE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_TEST\_CASE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{test__suite_8h}{doctest/parts/public/test\_suite.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ String\ m\_file;\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ file\ in\ which\ the\ test\ was\ registered\ (using\ String\ -\/\ see\ \#350)}}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ m\_line;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ line\ where\ the\ test\ was\ registered}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_name;\ \ \ \ \ \ \ \textcolor{comment}{//\ name\ of\ the\ test\ case}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_test\_suite;\ \textcolor{comment}{//\ the\ test\ suite\ in\ which\ the\ test\ was\ added}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *m\_description;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_skip;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_no\_breaks;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_no\_output;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_may\_fail;}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_should\_fail;}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_expected\_failures;}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{double}\ m\_timeout;}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_a646720904c9b305f5254dc17197f6410}{funcType}}\ =\ void\ (*)();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{TestCase}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{namespacedoctest_af58b86ee775413b2a4e6123092bf56f7}{TestCaseData}}\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a646720904c9b305f5254dc17197f6410}{funcType}}\ m\_test;\ \textcolor{comment}{//\ a\ function\ pointer\ to\ the\ test\ case}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ String\ m\_type;\ \ \ \ \ \ \textcolor{comment}{//\ for\ templated\ test\ cases\ -\/\ gets\ appended\ to\ the\ real\ name}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{int}\ m\_template\_id;\ \ \textcolor{comment}{//\ an\ ID\ used\ to\ distinguish\ between\ the\ different\ versions\ of\ a\ templated}}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ test\ case}}
+\DoxyCodeLine{00037\ \ \ \ \ String\ m\_full\_name;\ \textcolor{comment}{//\ contains\ the\ name\ (only\ for\ templated\ test\ cases!)\ +\ the\ template\ type}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}(}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a646720904c9b305f5254dc17197f6410}{funcType}}\ \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}},}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file,}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ line,}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_suite}{TestSuite}}\ \&test\_suite,}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&type\ =\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}(),}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ template\_id\ =\ -\/1}
+\DoxyCodeLine{00046\ \ \ \ \ )\ noexcept;}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}(const\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&other)\ noexcept;}
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&\&)\ =\ delete;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(26434)\ \textcolor{comment}{//\ hides\ a\ non-\/virtual\ function}}
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&operator=(const\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&other)\ noexcept;}
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&operator=(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&\&)\ =\ delete;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&operator*(const\ \textcolor{keywordtype}{char}\ *in)\ noexcept;}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ template\ <typename\ T>}
+\DoxyCodeLine{00060\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&operator*(const\ T\ \&in)\ noexcept\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ in.fill(*\textcolor{keyword}{this});}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_afa79120e02f8b93a3e30ef58393dd0e9}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a993cb71d91d05aefdffa700b028f7945}{TestCase}}\ \&other)\ \textcolor{keyword}{const}\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case_a1fed36b077f87cd75276875fe1db00b9}{\string~TestCase}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ forward\ declarations\ of\ functions\ used\ by\ the\ macros}}
+\DoxyCodeLine{00071\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a1d63036e509287f118db67c57ee5f1fb}{regTest}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{TestCase}}\ \&tc)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_TEST\_CASE}}
+
+\end{DoxyCode}

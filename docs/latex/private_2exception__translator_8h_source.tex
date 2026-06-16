@@ -1,0 +1,29 @@
+\doxysection{exception\+\_\+translator.\+h}
+\hypertarget{private_2exception__translator_8h_source}{}\label{private_2exception__translator_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/exception\_translator.h@{build/\_deps/doctest-\/src/doctest/parts/private/exception\_translator.h}}
+\doxymbox{\hyperlink{private_2exception__translator_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTION\_TRANSLATOR}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTION\_TRANSLATOR}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ std::vector<const\ IExceptionTranslator\ *>\ \&\doxymbox{\hyperlink{namespacedoctest_1_1detail_a0156562d291e4584dde2db58e7f46b54}{getExceptionTranslators}}()\ noexcept;}
+\DoxyCodeLine{00014\ String\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a244d0d3625250278f15a2cff2867c89f}{translateActiveException}}()\ noexcept;}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00017\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_EXCEPTION\_TRANSLATOR}}
+
+\end{DoxyCode}

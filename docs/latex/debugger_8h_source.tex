@@ -1,0 +1,63 @@
+\doxysection{debugger.\+h}
+\hypertarget{debugger_8h_source}{}\label{debugger_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/debugger.h@{build/\_deps/doctest-\/src/doctest/parts/public/debugger.h}}
+\doxymbox{\hyperlink{debugger_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_DEBUGGER}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_DEBUGGER}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{doctest/parts/public/config.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_BREAK\_INTO\_DEBUGGER}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ should\ probably\ take\ a\ look\ at\ https://github.com/scottt/debugbreak}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ \&\&\ DOCTEST\_HAS\_BUILTIN(\_\_builtin\_debugtrap)}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ \_\_builtin\_debugtrap()}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#elif\ defined(DOCTEST\_PLATFORM\_LINUX)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#if\ defined(\_\_GNUC\_\_)\ \&\&\ (defined(\_\_i386)\ ||\ defined(\_\_x86\_64))}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ Break\ at\ the\ location\ of\ the\ failing\ check\ if\ possible}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ \_\_asm\_\_("{}int\ \$3\(\backslash\)n"{}\ ::)\ }\textcolor{comment}{//\ NOLINT(hicpp-\/no-\/assembler)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00017\ \doxymbox{\hyperlink{doctest_8h_ad3e5c37dc8bd7b0f9346c99c6aab2d1d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_BEGIN}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <signal.h>}}
+\DoxyCodeLine{00019\ \doxymbox{\hyperlink{namespace_d_o_c_t_e_s_t___m_a_k_e___s_t_d___h_e_a_d_e_r_s___c_l_e_a_n___f_r_o_m___w_a_r_n_i_n_g_s___o_n___w_a_l_l___e_n_d}{DOCTEST\_MAKE\_STD\_HEADERS\_CLEAN\_FROM\_WARNINGS\_ON\_WALL\_END}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ raise(SIGTRAP)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#elif\ defined(DOCTEST\_PLATFORM\_MAC)}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#if\ defined(\_\_x86\_64)\ ||\ defined(\_\_x86\_64\_\_)\ ||\ defined(\_\_amd64\_\_)\ ||\ defined(\_\_i386)}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ \_\_asm\_\_("{}int\ \$3\(\backslash\)n"{}\ ::)\ }\textcolor{comment}{//\ NOLINT(hicpp-\/no-\/assembler)}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#elif\ defined(\_\_ppc\_\_)\ ||\ defined(\_\_ppc64\_\_)}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ https://www.cocoawithlove.com/2008/03/break-\/into-\/debugger.html}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ }\textcolor{comment}{/*\ NOLINTNEXTLINE(hicpp-\/no-\/assembler)\ */}\textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\ \ \ \ \_\_asm\_\_("{}li\ r0,\ 20\(\backslash\)nsc\(\backslash\)nnop\(\backslash\)nli\ r0,\ 37\(\backslash\)nli\ r4,\ 2\(\backslash\)nsc\(\backslash\)nnop\(\backslash\)n"{}\ :::\ "{}memory"{},\ "{}r0"{},\ "{}r3"{},\ "{}r4"{})}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ \_\_asm\_\_("{}brk\ \#0"{});\ }\textcolor{comment}{//\ NOLINT(hicpp-\/no-\/assembler)}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#elif\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ \_\_debugbreak()}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#elif\ defined(\_\_MINGW32\_\_)}}
+\DoxyCodeLine{00038\ \doxymbox{\hyperlink{doctest_8h_a93a351e10b8ce997502f34e89a755b6e}{DOCTEST\_GCC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(\textcolor{stringliteral}{"{}-\/Wredundant-\/decls"{}})}
+\DoxyCodeLine{00039\ extern\ \textcolor{stringliteral}{"{}C"{}}\ \_\_declspec(dllimport)\ \textcolor{keywordtype}{void}\ \_\_stdcall\ DebugBreak();}
+\DoxyCodeLine{00040\ \doxymbox{\hyperlink{namespace_d_o_c_t_e_s_t___g_c_c___s_u_p_p_r_e_s_s___w_a_r_n_i_n_g___p_o_p}{DOCTEST\_GCC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ ::DebugBreak()}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ linux}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DOCTEST\_BREAK\_INTO\_DEBUGGER()\ (static\_cast<void>(0))}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ linux}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_BREAK\_INTO\_DEBUGGER}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00050\ \textcolor{keyword}{namespace\ }detail\ \{}
+\DoxyCodeLine{00051\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a013828c4e677241cc26aeea33f762710}{isDebuggerActive}}();}
+\DoxyCodeLine{00052\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00053\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_DEBUGGER}}
+
+\end{DoxyCode}

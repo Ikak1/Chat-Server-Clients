@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: String conversions</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_build_2__deps_2doctest-src_2doc_2markdown_2stringification.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">String conversions </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md170"></a></p>
+<p><b>doctest</b> needs to be able to convert types you use in assertions and logging expressions into strings (for logging and reporting purposes). Most built-in types are supported out of the box but there are three ways that you can tell <b>doctest</b> how to convert your own types (or other, third-party types) into strings.</p>
+<p>For stringifying enums checkout <a href="https://github.com/doctest/doctest/issues/121">this issue</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md171"></a>
+<span class="tt">operator&lt;&lt;</span> overload for <span class="tt">std::ostream</span></h1>
+<p>This is the standard way of providing string conversions in C++ - and the chances are you may already provide this for your own purposes. If you're not familiar with this idiom it involves writing a free function of the form:</p>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;operator&lt;&lt;(<a class="code hl_typedef" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;os, <span class="keyword">const</span> T &amp;value) {</div>
+<div class="line">    os &lt;&lt; convertMyTypeToString(value);</div>
+<div class="line">    <span class="keywordflow">return</span> os;</div>
+<div class="line">}</div>
+<div class="ttc" id="anamespacestd_html_af1127a426e9584e1fc5e158ded14b7da"><div class="ttname"><a href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a></div><div class="ttdeci">basic_ostream&lt; char, char_traits&lt; char &gt; &gt; ostream</div><div class="ttdef"><b>Определения</b> doctest.h:678</div></div>
+</div><!-- fragment --><p>(where <span class="tt">T</span> is your type and <span class="tt">convertMyTypeToString</span> is where you'll write whatever code is necessary to make your type printable - it doesn't have to be in another function).</p>
+<p>You should put this function in the same namespace as your type.</p>
+<p>Alternatively you may prefer to write it as a member function:</p>
+<div class="fragment"><div class="line"><a class="code hl_typedef" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;T::operator&lt;&lt;(<a class="code hl_typedef" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;os)<span class="keyword"> const </span>{</div>
+<div class="line">    os &lt;&lt; convertMyTypeToString(*<span class="keyword">this</span>);</div>
+<div class="line">    <span class="keywordflow">return</span> os;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md172"></a>
+<span class="tt">doctest::toString</span> overload</h1>
+<p>If you don't want to provide an <span class="tt">operator&lt;&lt;</span> overload, or you want to convert your type differently for testing purposes, you can provide an overload for <span class="tt">toString()</span> for your type which returns <span class="tt"><a class="el" href="classdoctest_1_1_string.html">doctest::String</a></span>.</p>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span>user {</div>
+<div class="line"><span class="keyword">struct </span>udt {};</div>
+<div class="line"> </div>
+<div class="line"><a class="code hl_class" href="classdoctest_1_1_string.html">doctest::String</a> toString(<span class="keyword">const</span> udt &amp;value) {</div>
+<div class="line">    <span class="keywordflow">return</span> convertMyTypeToString(value);</div>
+<div class="line">}</div>
+<div class="line">} <span class="comment">// namespace user</span></div>
+<div class="ttc" id="aclassdoctest_1_1_string_html"><div class="ttname"><a href="classdoctest_1_1_string.html">doctest::String</a></div><div class="ttdef"><b>Определения</b> doctest.h:895</div></div>
+</div><!-- fragment --><p>Note that the function must be in the same namespace as your type. If the type is not in any namespace - then the overload should be in the global namespace as well. <span class="tt">convertMyTypeToString</span> is where you'll write whatever code is necessary to make your type printable.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md173"></a>
+<span class="tt">doctest::StringMaker&lt;T&gt;</span> specialisation</h1>
+<p>There are some cases where overloading <span class="tt">toString</span> does not work as expected. Specialising <span class="tt">StringMaker&lt;T&gt;</span> gives you more precise and reliable control - but at the cost of slightly more code and complexity:</p>
+<div class="fragment"><div class="line"><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacedoctest.html">doctest</a> {</div>
+<div class="line"><span class="keyword">template</span> &lt;&gt;</div>
+<div class="line"><span class="keyword">struct </span>StringMaker&lt;T&gt; {</div>
+<div class="line">    <span class="keyword">static</span> <a class="code hl_class" href="class_string.html">String</a> <a class="code hl_function" href="structdoctest_1_1detail_1_1_string_maker_base.html#a67d29f2a5de9a522d8e8607c1a39db9b">convert</a>(<span class="keyword">const</span> T &amp;value) {</div>
+<div class="line">        <span class="keywordflow">return</span> convertMyTypeToString(value);</div>
+<div class="line">    }</div>
+<div class="line">};</div>
+<div class="line">} <span class="comment">// namespace doctest</span></div>
+<div class="ttc" id="aclass_string_html"><div class="ttname"><a href="class_string.html">String</a></div><div class="ttdef"><b>Определения</b> doctest.h:895</div></div>
+<div class="ttc" id="anamespacedoctest_html"><div class="ttname"><a href="namespacedoctest.html">doctest</a></div><div class="ttdef"><b>Определения</b> doctest.h:577</div></div>
+<div class="ttc" id="astructdoctest_1_1detail_1_1_string_maker_base_html_a67d29f2a5de9a522d8e8607c1a39db9b"><div class="ttname"><a href="structdoctest_1_1detail_1_1_string_maker_base.html#a67d29f2a5de9a522d8e8607c1a39db9b">doctest::detail::StringMakerBase&lt; detail::has_insertion_operator&lt; T &gt;::value||detail::types::is_pointer&lt; T &gt;::value||detail::types::is_array&lt; T &gt;::value||detail::is_pair&lt; T &gt;::value||detail::is_container&lt; T &gt;::value &gt;::convert</a></div><div class="ttdeci">static String convert(const DOCTEST_REF_WRAP(T))</div><div class="ttdef"><b>Определения</b> doctest.h:1073</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md174"></a>
+Translating exceptions</h1>
+<p>By default all exceptions deriving from <span class="tt">std::exception</span> will be translated to strings by calling the <span class="tt">what()</span> method (also C strings). For exception types that do not derive from <span class="tt">std::exception</span> - or if <span class="tt">what()</span> does not return a suitable string - use <span class="tt"><a class="el" href="doctest_8h.html#a4f7616cc57079fbcd459e73d64ce52e3">REGISTER_EXCEPTION_TRANSLATOR</a></span>. This defines a function that takes your exception type and returns a <span class="tt"><a class="el" href="classdoctest_1_1_string.html">doctest::String</a></span>. It can appear anywhere in the code - it doesn't have to be in the same translation unit. For example:</p>
+<div class="fragment"><div class="line"><a class="code hl_define" href="doctest_8h.html#a4f7616cc57079fbcd459e73d64ce52e3">REGISTER_EXCEPTION_TRANSLATOR</a>(<a class="code hl_struct" href="struct_my_type.html">MyType</a> &amp;ex) {</div>
+<div class="line">    <span class="keywordflow">return</span> <a class="code hl_class" href="classdoctest_1_1_string.html">doctest::String</a>(ex.message());</div>
+<div class="line">}</div>
+<div class="ttc" id="adoctest_8h_html_a4f7616cc57079fbcd459e73d64ce52e3"><div class="ttname"><a href="doctest_8h.html#a4f7616cc57079fbcd459e73d64ce52e3">REGISTER_EXCEPTION_TRANSLATOR</a></div><div class="ttdeci">#define REGISTER_EXCEPTION_TRANSLATOR(signature)</div><div class="ttdef"><b>Определения</b> doctest.h:3761</div></div>
+<div class="ttc" id="astruct_my_type_html"><div class="ttname"><a href="struct_my_type.html">MyType</a></div><div class="ttdef"><b>Определения</b> stringification.cpp:139</div></div>
+</div><!-- fragment --><p>Note that the exception may be accepted without a reference but it is considered bad practice in C++.</p>
+<p>An alternative way to register an exception translator is to do the following in some function - before executing any tests:</p>
+<div class="fragment"><div class="line"><span class="comment">// adding a lambda - the signature required is `doctest::String(exception_type)`</span></div>
+<div class="line"><a class="code hl_function" href="namespacedoctest.html#a2d91aee871a31fc4679cf000eb0aa2fd">doctest::registerExceptionTranslator&lt;int&gt;</a>([](<span class="keywordtype">int</span> in) { <span class="keywordflow">return</span> <a class="code hl_variable" href="namespacedoctest.html#a6bb27d33f7b25b3ff5fc6872f47f329b">doctest::toString</a>(in); });</div>
+<div class="ttc" id="anamespacedoctest_html_a2d91aee871a31fc4679cf000eb0aa2fd"><div class="ttname"><a href="namespacedoctest.html#a2d91aee871a31fc4679cf000eb0aa2fd">doctest::registerExceptionTranslator</a></div><div class="ttdeci">int registerExceptionTranslator(String(*translateFunction)(T)) noexcept</div><div class="ttdef"><b>Определения</b> doctest.h:2371</div></div>
+<div class="ttc" id="anamespacedoctest_html_a6bb27d33f7b25b3ff5fc6872f47f329b"><div class="ttname"><a href="namespacedoctest.html#a6bb27d33f7b25b3ff5fc6872f47f329b">doctest::toString</a></div><div class="ttdeci">String toString(std::nullptr_t)</div><div class="ttdef"><b>Определения</b> string.cpp:345</div></div>
+</div><!-- fragment --><p>The order of registering exception translators can be controlled - simply call the explicit function in the required order or list the exception translators with the macro in a top-to-bottom fashion in a single translation unit - everything that auto-registers in doctest works in a top-to-bottom way for a single translation unit (source file).</p>
+<p>You could also <a href="https://github.com/catchorg/Catch2/issues/539#issuecomment-454549904">override the translation mechanism</a> for exceptions deriving from <span class="tt">std::exception</span>.</p>
+<hr  />
+<ul>
+<li>Check out the <a href="../../examples/all_features/stringification.cpp"><b>example</b></a> which shows how to stringify <span class="tt">std::vector&lt;T&gt;</span> and other types/exceptions.</li>
+<li>Note that the type <span class="tt"><a class="el" href="class_string.html">String</a></span> is used when specializing <span class="tt">StringMaker&lt;T&gt;</span> or overloading <span class="tt">toString()</span> - it is the string type <b>doctest</b> works with. <span class="tt"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a></span> is not an option because doctest would have to include the <span class="tt">&lt;string&gt;</span> header.</li>
+<li>To support the <span class="tt">operator&lt;&lt;(<a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a>&amp;...</span> stringification the library has to offer a forward declaration of <span class="tt"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a></span> and that is what the library does - but it is forbidden by the standard. It currently works everywhere - on all tested compilers - but if the user wishes to be 100% standards compliant - then the <a href="configuration.md#doctest_config_use_std_headers"><b><span class="tt">DOCTEST_CONFIG_USE_STD_HEADERS</span></b></a> identifier can be used to force the inclusion of <span class="tt">&lt;iosfwd&gt;</span>. The reason the header is not included by default is that on MSVC (for example) it drags a whole bunch of stuff with it - and after the preprocessor is finished the translation unit has grown to 42k lines of C++ code - while Clang and the libc++ are so well implemented that including <span class="tt">&lt;iosfwd&gt;</span> there results in 400 lines of code.</li>
+</ul>
+<hr  />
+<p><a href="readme.md#reference">Home</a></p>
+<p><img src="../../scripts/data/logo/icon_2.svg" alt="" style="pointer-events: none;" class="inline"/></p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

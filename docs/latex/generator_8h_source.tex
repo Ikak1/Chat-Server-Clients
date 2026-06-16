@@ -1,0 +1,34 @@
+\doxysection{generator.\+h}
+\hypertarget{generator_8h_source}{}\label{generator_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/generator.h@{build/\_deps/doctest-\/src/doctest/parts/public/generator.h}}
+\doxymbox{\hyperlink{generator_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_GENERATOR}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_GENERATOR}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{fwd_8h}{doctest/parts/public/std/fwd.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a797b9236eaabb54253865dac3069d994}{acquireGeneratorDecisionIndex}}(\textcolor{keywordtype}{size\_t}\ count);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}...\ Rest>}
+\DoxyCodeLine{00016\ T\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8100da1f695d2727a7c10145b4c5c1e4}{acquireGeneratorValue}}(T\ first,\ Rest...\ rest)\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{const}\ T\ values[]\ =\ \{first,\ \textcolor{keyword}{static\_cast<}T\textcolor{keyword}{>}(rest)...\};}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ idx\ =\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a797b9236eaabb54253865dac3069d994}{acquireGeneratorDecisionIndex}}(1\ +\ \textcolor{keyword}{sizeof}...(Rest));}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordflow}{return}\ values[idx];}
+\DoxyCodeLine{00020\ \}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00023\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_GENERATOR}}
+
+\end{DoxyCode}

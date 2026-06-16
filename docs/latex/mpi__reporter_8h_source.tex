@@ -1,0 +1,271 @@
+\doxysection{mpi\+\_\+reporter.\+h}
+\hypertarget{mpi__reporter_8h_source}{}\label{mpi__reporter_8h_source}\index{build/\_deps/doctest-\/src/doctest/extensions/mpi\_reporter.h@{build/\_deps/doctest-\/src/doctest/extensions/mpi\_reporter.h}}
+\doxymbox{\hyperlink{mpi__reporter_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_MPI\_REPORTER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_MPI\_REPORTER\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ \#include\ <doctest/doctest.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}mpi.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_abc8d05c3f3012554ddf365d0d68726cf}{nb\_test\_cases\_skipped\_insufficient\_procs}};}
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_a43b461984ffead1ccd9e21c64be0c144}{mpi\_comm\_world\_size}}();}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\{}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ https://stackoverflow.com/a/11826666/1583122}}
+\DoxyCodeLine{00020\ \textcolor{keyword}{struct\ }NullBuffer\ :\ std::streambuf\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ overflow(\textcolor{keywordtype}{int}\ c)\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ c;}
+\DoxyCodeLine{00023\ \ \ \ \ \}}
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }NullStream\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ \ \ \ \ NullStream()}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ :\ std::\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}}(\&nullBuff)\ \{\}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \ \ NullBuffer\ nullBuff\ =\ \{\};}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ \textcolor{keyword}{static}\ NullStream\ nullStream;}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{/*\ \(\backslash\)brief\ Extends\ the\ ConsoleReporter\ of\ doctest}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ Each\ process\ writes\ its\ results\ to\ its\ own\ file}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ Intended\ to\ be\ used\ when\ a\ test\ assertion\ fails\ and\ the\ user\ wants\ to\ know\ exactly\ what\ happens\ on\ which}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ *\ process}}
+\DoxyCodeLine{00039\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00040\ \textcolor{keyword}{struct\ }MpiFileReporter\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter}{ConsoleReporter}}\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ std::ofstream\ logfile\_stream\ =\ \{\};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ MpiFileReporter(\textcolor{keyword}{const}\ ContextOptions\ \&co)}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ :\ ConsoleReporter(co,\ logfile\_stream)\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rank\ =\ 0;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&rank);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ logfile\_name\ =\ \textcolor{stringliteral}{"{}doctest\_"{}}\ +\ std::to\_string(rank)\ +\ \textcolor{stringliteral}{"{}.log"{}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ logfile\_stream\ =\ std::ofstream(logfile\_name.c\_str(),\ std::fstream::out);}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ \};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{/*\ \(\backslash\)brief\ Extends\ the\ ConsoleReporter\ of\ doctest}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ Allows\ to\ manage\ the\ execution\ of\ tests\ in\ a\ parallel\ framework}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ All\ results\ are\ collected\ on\ rank\ 0}}
+\DoxyCodeLine{00057\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00058\ \textcolor{keyword}{struct\ }MpiConsoleReporter\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter}{ConsoleReporter}}\ \{}
+\DoxyCodeLine{00059\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&replace\_by\_null\_if\_not\_rank\_0(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *os)\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rank\ =\ 0;}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&rank);}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rank\ ==\ 0)\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *os;}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ nullStream;}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \ \ \ \ std::vector<std::pair<std::string,\ int>>\ m\_failure\_str\_queue\ =\ \{\};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00072\ \ \ \ \ MpiConsoleReporter(\textcolor{keyword}{const}\ ContextOptions\ \&co)}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ :\ ConsoleReporter(co,\ replace\_by\_null\_if\_not\_rank\_0(co.cout))\ \{\}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ file\_line\_to\_string(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *file,\ \textcolor{keywordtype}{int}\ line,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *tail\ =\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ std::stringstream\ ss;}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ ss\ <<\ \doxymbox{\hyperlink{namespacedoctest_a31b19b71f2b30f77f84b6a8bb4943925}{skipPathFromFilename}}(file)\ <<\ (opt.gnu\_file\_line\ ?\ \textcolor{stringliteral}{"{}:"{}}\ :\ \textcolor{stringliteral}{"{}("{}})}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ <<\ (opt.no\_line\_numbers\ ?\ 0\ :\ line)\ \textcolor{comment}{//\ 0\ or\ the\ real\ num\ depending\ on\ the\ option}}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ <<\ (opt.gnu\_file\_line\ ?\ \textcolor{stringliteral}{"{}:"{}}\ :\ \textcolor{stringliteral}{"{}):"{}})\ <<\ tail;}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ ss.str();}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_run\_end(\textcolor{keyword}{const}\ TestRunStats\ \&p)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a170f8909b06b9dd250f85467677e003b}{ConsoleReporter::test\_run\_end}}(p);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ anythingFailed\ =\ \doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numTestCasesFailed\ >\ 0\ ||\ \doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numAssertsFailed\ >\ 0;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ >\ Gather\ information\ in\ rank\ 0}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ n\_rank,\ rank;}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&rank);}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ MPI\_Comm\_size(MPI\_COMM\_WORLD,\ \&n\_rank);}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ g\_numAsserts\ =\ 0;}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ g\_numAssertsFailed\ =\ 0;}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ g\_numTestCasesFailed\ =\ 0;}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ MPI\_Reduce(\&\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numAsserts,\ \&g\_numAsserts,\ 1,\ MPI\_INT,\ MPI\_SUM,\ 0,\ MPI\_COMM\_WORLD);}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ MPI\_Reduce(\&\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numAssertsFailed,\ \&g\_numAssertsFailed,\ 1,\ MPI\_INT,\ MPI\_SUM,\ 0,\ MPI\_COMM\_WORLD);}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ MPI\_Reduce(\&\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numTestCasesFailed,\ \&g\_numTestCasesFailed,\ 1,\ MPI\_INT,\ MPI\_SUM,\ 0,\ MPI\_COMM\_WORLD);}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ std::vector<int>\ numAssertsFailedByRank;}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rank\ ==\ 0)\ \{}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ numAssertsFailedByRank.resize(\textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\textcolor{keyword}{>}(n\_rank));}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ MPI\_Gather(\&\doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}.numAssertsFailed,\ 1,\ MPI\_INT,\ numAssertsFailedByRank.data(),\ 1,\ MPI\_INT,\ 0,\ MPI\_COMM\_WORLD);}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rank\ ==\ 0)\ \{}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ separator\_to\_stream();}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a224464feccc4e9f73da5db46fdcc1f68}{Color::Cyan}}\ <<\ \textcolor{stringliteral}{"{}[doctest]\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ \textcolor{stringliteral}{"{}assertions\ on\ all\ processes:\ "{}}\ <<\ std::setw(6)}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ g\_numAsserts\ <<\ \textcolor{stringliteral}{"{}\ |\ "{}}\ <<\ ((g\_numAsserts\ ==\ 0\ ||\ anythingFailed)\ ?\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ :\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a528915d98b89c5ce06249f11b502e1a6}{Color::Green}})}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ std::setw(6)\ <<\ (g\_numAsserts\ -\/\ g\_numAssertsFailed)\ <<\ \textcolor{stringliteral}{"{}\ passed"{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ \textcolor{stringliteral}{"{}\ |\ "{}}}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ (g\_numAssertsFailed\ >\ 0\ ?\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92aa3eaac8aa7fd734593ad59d60f723428}{Color::Red}}\ :\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}})\ <<\ std::setw(6)\ <<\ g\_numAssertsFailed\ <<\ \textcolor{stringliteral}{"{}\ failed"{}}}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ \textcolor{stringliteral}{"{}\ |\(\backslash\)n"{}};}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacedoctest_abc8d05c3f3012554ddf365d0d68726cf}{nb\_test\_cases\_skipped\_insufficient\_procs}}\ >\ 0)\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a224464feccc4e9f73da5db46fdcc1f68}{Color::Cyan}}\ <<\ \textcolor{stringliteral}{"{}[doctest]\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a04988252804e4f608acacb74706425b9}{Color::Yellow}}\ <<\ \textcolor{stringliteral}{"{}WARNING:\ Skipped\ "{}};}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacedoctest_abc8d05c3f3012554ddf365d0d68726cf}{nb\_test\_cases\_skipped\_insufficient\_procs}}\ >\ 1)\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_abc8d05c3f3012554ddf365d0d68726cf}{nb\_test\_cases\_skipped\_insufficient\_procs}}\ <<\ \textcolor{stringliteral}{"{}\ tests\ requiring\ more\ than\ "{}};}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_abc8d05c3f3012554ddf365d0d68726cf}{nb\_test\_cases\_skipped\_insufficient\_procs}}\ <<\ \textcolor{stringliteral}{"{}\ test\ requiring\ more\ than\ "{}};}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{namespacedoctest_a43b461984ffead1ccd9e21c64be0c144}{mpi\_comm\_world\_size}}()\ >\ 1)\ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_a43b461984ffead1ccd9e21c64be0c144}{mpi\_comm\_world\_size}}()\ <<\ \textcolor{stringliteral}{"{}\ MPI\ processes\ to\ run\(\backslash\)n"{}};}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_a43b461984ffead1ccd9e21c64be0c144}{mpi\_comm\_world\_size}}()\ <<\ \textcolor{stringliteral}{"{}\ MPI\ process\ to\ run\(\backslash\)n"{}};}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \ \ \ \ separator\_to\_stream();}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (g\_numAssertsFailed\ >\ 0)\ \{}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a224464feccc4e9f73da5db46fdcc1f68}{Color::Cyan}}\ <<\ \textcolor{stringliteral}{"{}[doctest]\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ \textcolor{stringliteral}{"{}fail\ on\ rank:"{}}\ <<\ std::setw(6)\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\ i\ =\ 0;\ i\ <\ numAssertsFailedByRank.size();\ ++i)\ \{}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (numAssertsFailedByRank[i]\ >\ 0)\ \{}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ std::setw(16)\ <<\ \textcolor{stringliteral}{"{}\ -\/>\ On\ rank\ ["{}}\ <<\ i\ <<\ \textcolor{stringliteral}{"{}]\ with\ "{}}\ <<\ numAssertsFailedByRank[i]}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ test\ failed"{}}\ <<\ std::endl;}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a224464feccc4e9f73da5db46fdcc1f68}{Color::Cyan}}\ <<\ \textcolor{stringliteral}{"{}[doctest]\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}Status:\ "{}}\ <<\ (g\_numTestCasesFailed\ >\ 0\ ?\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92aa3eaac8aa7fd734593ad59d60f723428}{Color::Red}}\ :\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a528915d98b89c5ce06249f11b502e1a6}{Color::Green}})}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ ((g\_numTestCasesFailed\ >\ 0)\ ?\ \textcolor{stringliteral}{"{}FAILURE!"{}}\ :\ \textcolor{stringliteral}{"{}SUCCESS!"{}})\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ std::endl;}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \}}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_end(\textcolor{keyword}{const}\ CurrentTestCaseStats\ \&st)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00148\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (is\_mpi\_test\_case())\ \{}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ function\ called\ by\ every\ rank\ at\ the\ end\ of\ a\ test}}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ failed\ assertions\ happened,\ they\ have\ been\ sent\ to\ rank\ 0}}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ here\ rank\ zero\ gathers\ them\ and\ prints\ them\ all}}
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rank;}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&rank);}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<MPI\_Request>\ requests;}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \ \ \ \ requests.reserve(m\_failure\_str\_queue.size());\ \textcolor{comment}{//\ avoid\ realloc\ \&\ copy\ of\ MPI\_Request}}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ std::pair<std::string,\ int>\ \&failure:\ m\_failure\_str\_queue)\ \{}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&failure\_str\ =\ failure.first;}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ failure\_line\ =\ failure.second;}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ failure\_msg\_size\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(failure\_str.size());}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ requests.push\_back(MPI\_REQUEST\_NULL);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Isend(}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ failure\_str.c\_str(),\ failure\_msg\_size,\ MPI\_BYTE,\ 0,\ failure\_line,\ MPI\_COMM\_WORLD,\ \&requests.back()}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \textcolor{comment}{//\ Tag\ =\ file\ line}}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Compute\ the\ number\ of\ assert\ with\ fail\ among\ all\ procs}}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ nb\_fail\_asserts\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(m\_failure\_str\_queue.size());}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ nb\_fail\_asserts\_glob\ =\ 0;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Reduce(\&nb\_fail\_asserts,\ \&nb\_fail\_asserts\_glob,\ 1,\ MPI\_INT,\ MPI\_SUM,\ 0,\ MPI\_COMM\_WORLD);}
+\DoxyCodeLine{00174\ }
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (rank\ ==\ 0)\ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Status\ status;}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Status\ status\_recv;}
+\DoxyCodeLine{00178\ }
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{using\ }id\_string\ =\ std::pair<int,\ std::string>;}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<id\_string>\ msgs(\textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\textcolor{keyword}{>}(nb\_fail\_asserts\_glob));}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\ i\ =\ 0;\ i\ <\ static\_cast<std::size\_t>(nb\_fail\_asserts\_glob);\ ++i)\ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Probe(MPI\_ANY\_SOURCE,\ MPI\_ANY\_TAG,\ MPI\_COMM\_WORLD,\ \&status);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ count;}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Get\_count(\&status,\ MPI\_BYTE,\ \&count);}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ recv\_msg(\textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\textcolor{keyword}{>}(count),\ \textcolor{charliteral}{'\(\backslash\)0'});}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *recv\_msg\_data\ =\ \textcolor{keyword}{const\_cast<}\textcolor{keywordtype}{char}\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ recv\_msg.data()}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );\ \textcolor{comment}{//\ const\_cast\ needed.\ Non-\/const\ .data()\ exists\ in\ C++11\ though...}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Recv(}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ recv\_msg\_data,\ count,\ MPI\_BYTE,\ status.MPI\_SOURCE,\ status.MPI\_TAG,\ MPI\_COMM\_WORLD,\ \&status\_recv}
+\DoxyCodeLine{00194\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ msgs[i]\ =\ \{status.MPI\_SOURCE,\ recv\_msg\};}
+\DoxyCodeLine{00197\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00198\ }
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ std::sort(begin(msgs),\ \doxymbox{\hyperlink{namespacebench_a7ce78ea39893edd8f6e84722cda05eff}{end}}(msgs),\ [](\textcolor{keyword}{const}\ id\_string\ \&x,\ \textcolor{keyword}{const}\ id\_string\ \&y)\ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ x.first\ <\ y.first;}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ print}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (nb\_fail\_asserts\_glob\ >\ 0)\ \{}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ separator\_to\_stream();}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ file\_line\_to\_stream(tc-\/>m\_file.c\_str(),\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(tc-\/>m\_line),\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tc-\/>m\_test\_suite\ \&\&\ tc-\/>m\_test\_suite[0]\ !=\ \textcolor{charliteral}{'\(\backslash\)0'})}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a04988252804e4f608acacb74706425b9}{Color::Yellow}}\ <<\ \textcolor{stringliteral}{"{}TEST\ SUITE:\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ tc-\/>m\_test\_suite\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (strncmp(tc-\/>m\_name,\ \textcolor{stringliteral}{"{}\ \ Scenario:"{}},\ 11)\ !=\ 0)}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a04988252804e4f608acacb74706425b9}{Color::Yellow}}\ <<\ \textcolor{stringliteral}{"{}TEST\ CASE:\ \ "{}};}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}\ <<\ tc-\/>m\_name\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n\(\backslash\)n"{}};}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&msg:\ msgs)\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ msg.second;}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ s\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}};}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Waitall(\textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(requests.size()),\ requests.data(),\ MPI\_STATUSES\_IGNORE);}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ m\_failure\_str\_queue.clear();}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aedb71e149d5296ce62eb2bbf0b7dce61}{ConsoleReporter::test\_case\_end}}(st);}
+\DoxyCodeLine{00224\ \ \ \ \ \}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keywordtype}{bool}\ is\_mpi\_test\_case()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ tc-\/>m\_description\ !=\ \textcolor{keyword}{nullptr}\ \&\&\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}(tc-\/>m\_description)\ ==\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}(\textcolor{stringliteral}{"{}MPI\_TEST\_CASE"{}});}
+\DoxyCodeLine{00228\ \ \ \ \ \}}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{void}\ log\_assert(\textcolor{keyword}{const}\ AssertData\ \&rb)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!is\_mpi\_test\_case())\ \{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_add50d6b11ce1b48f4c38b1b9df3d57a8}{ConsoleReporter::log\_assert}}(rb);}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rank;}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \ \ \ \ MPI\_Comm\_rank(MPI\_COMM\_WORLD,\ \&rank);}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!rb.m\_failed\ \&\&\ !opt.success)}
+\DoxyCodeLine{00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00239\ }
+\DoxyCodeLine{00240\ \ \ \ \ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(mutex);}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \ \ \ \ std::stringstream\ failure\_msg;}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ failure\_msg\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92aa3eaac8aa7fd734593ad59d60f723428}{Color::Red}}\ <<\ \textcolor{stringliteral}{"{}On\ rank\ ["{}}\ <<\ rank\ <<\ \textcolor{stringliteral}{"{}]\ :\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}};}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ failure\_msg\ <<\ file\_line\_to\_string(rb.m\_file,\ rb.m\_line,\ \textcolor{stringliteral}{"{}\ "{}});}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((rb.m\_at\ \&\ (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3a963a644bdf5862ad090793796ceb66bb}{assertType::is\_throws\_as}}\ |\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3a0ea2bbff31127e391e116ae517d5c514}{assertType::is\_throws\_with}}))\ ==\ 0)\ \{}
+\DoxyCodeLine{00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ failure\_msg\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a224464feccc4e9f73da5db46fdcc1f68}{Color::Cyan}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_a44bf1260a82383247d446170810493cf}{assertString}}(rb.m\_at)\ <<\ \textcolor{stringliteral}{"{}(\ "{}}\ <<\ rb.m\_expr\ <<\ \textcolor{stringliteral}{"{}\ )\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92a0ff185b954d22b4b0d3cdfa893f09c9f}{Color::None}}}
+\DoxyCodeLine{00248\ }
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ (!rb.m\_failed\ ?\ \textcolor{stringliteral}{"{}is\ correct!\(\backslash\)n"{}}\ :\ \textcolor{stringliteral}{"{}is\ NOT\ correct!\(\backslash\)n"{}})}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{}\ \ values:\ "{}}\ <<\ \doxymbox{\hyperlink{namespacedoctest_a44bf1260a82383247d446170810493cf}{assertString}}(rb.m\_at)\ <<\ \textcolor{stringliteral}{"{}(\ "{}}\ <<\ rb.m\_decomp.c\_str()\ <<\ \textcolor{stringliteral}{"{}\ )\(\backslash\)n"{}};}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00252\ }
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ m\_failure\_str\_queue.push\_back(\{failure\_msg.str(),\ rb.m\_line\});}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00255\ \ \ \ \ \}}
+\DoxyCodeLine{00256\ \};\ \textcolor{comment}{//\ MpiConsoleReporter}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \textcolor{comment}{//\ "{}1"{}\ is\ the\ priority\ -\/\ used\ for\ ordering\ when\ multiple\ reporters/listeners\ are\ used}}
+\DoxyCodeLine{00259\ \doxymbox{\hyperlink{doctest_8h_add8ee38907c3536a7c422f79260311fd}{REGISTER\_REPORTER}}(\textcolor{stringliteral}{"{}MpiConsoleReporter"{}},\ 1,\ MpiConsoleReporter);}
+\DoxyCodeLine{00260\ \doxymbox{\hyperlink{doctest_8h_add8ee38907c3536a7c422f79260311fd}{REGISTER\_REPORTER}}(\textcolor{stringliteral}{"{}MpiFileReporter"{}},\ 1,\ MpiFileReporter);}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \}\ \textcolor{comment}{//\ namespace}}
+\DoxyCodeLine{00263\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_REPORTER\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,437 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Configuration</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_build_2__deps_2doctest-src_2doc_2markdown_2configuration.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Configuration </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md85"></a></p>
+<p><b>doctest</b> is designed to "just work" as much as possible. It also allows configuring how it is built with a set of identifiers.</p>
+<p>The identifiers should be defined before the inclusion of the framework header.</p>
+<p>Defining something <span class="tt">globally</span> means for every source file of the binary (executable / shared object).</p>
+<ul>
+<li>**```DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN```**<b><span class="tt"><a class="el" href="examples_2exe__with__static__libs_2main_8cpp.html#a623b8690a262536536a43eab2d7df03d">DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_IMPLEMENT```**<b><span class="tt"><a class="el" href="assert__returns__disabled__evaluate_8cpp.html#adf980eb1ed0df2191c56fd3d218c2819">DOCTEST_CONFIG_IMPLEMENT</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_DISABLE```**<b><span class="tt"><a class="el" href="test_8873_8cpp.html#a0e3bba92651cf402d1eeb6ccf3654341">DOCTEST_CONFIG_DISABLE</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL```**<b><span class="tt"><a class="el" href="default_8cpp.html#ac7c3b557a9e89c6eddc3c75389309a62">DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_SHORT_MACRO_NAMES```**<b><span class="tt">DOCTEST_CONFIG_NO_SHORT_MACRO_NAMES</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_TREAT_CHAR_STAR_AS_STRING```**<b><span class="tt">DOCTEST_CONFIG_TREAT_CHAR_STAR_AS_STRING</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_REQUIRE_STRINGIFICATION_FOR_ALL_USED_TYPES```**<b><span class="tt">DOCTEST_CONFIG_REQUIRE_STRINGIFICATION_FOR_ALL_USED_TYPES</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_DOUBLE_STRINGIFY```**<b><span class="tt"><a class="el" href="double__stringification_8cpp.html#a9e26494ff4374a5c765993b3cd0b2766">DOCTEST_CONFIG_DOUBLE_STRINGIFY</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_SUPER_FAST_ASSERTS```**<b><span class="tt"><a class="el" href="asserts__used__outside__of__tests_8cpp.html#a052f7233cb544c5c0f1c235992fa66cf">DOCTEST_CONFIG_SUPER_FAST_ASSERTS</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_USE_STD_HEADERS```**<b><span class="tt">DOCTEST_CONFIG_USE_STD_HEADERS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_VOID_CAST_EXPRESSIONS```**<b><span class="tt">DOCTEST_CONFIG_VOID_CAST_EXPRESSIONS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_COMPARISON_WARNING_SUPPRESSION```**<b><span class="tt">DOCTEST_CONFIG_NO_COMPARISON_WARNING_SUPPRESSION</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_OPTIONS_PREFIX```**<b><span class="tt"><a class="el" href="common_8h.html#a805231f664ebd4bab301e2443810f29b">DOCTEST_CONFIG_OPTIONS_PREFIX</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_UNPREFIXED_OPTIONS```**<b><span class="tt">DOCTEST_CONFIG_NO_UNPREFIXED_OPTIONS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_OPTIONS_FILE_PREFIX_SEPARATOR```**<b><span class="tt"><a class="el" href="path_8cpp.html#af4d4eb8245557abf79a0bd7e20703330">DOCTEST_CONFIG_OPTIONS_FILE_PREFIX_SEPARATOR</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a631e7295c7abd3a071464fae6be07250">DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_EXCEPTIONS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a8d99d050db88cb183c1d02bba4e798b0">DOCTEST_CONFIG_NO_EXCEPTIONS</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS```**<b><span class="tt">DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_ASSERTION_PARAMETERS_BY_VALUE```**<b><span class="tt">DOCTEST_CONFIG_ASSERTION_PARAMETERS_BY_VALUE</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_COLORS_NONE```**<b><span class="tt"><a class="el" href="test__color_8none_8cpp.html#a0f1f18bdd9baf7124ae543f25497c64a">DOCTEST_CONFIG_COLORS_NONE</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_COLORS_WINDOWS```**<b><span class="tt">DOCTEST_CONFIG_COLORS_WINDOWS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_COLORS_ANSI```**<b><span class="tt"><a class="el" href="color_8cpp.html#ae2e6d774b3c2d41781192c176820bdf1">DOCTEST_CONFIG_COLORS_ANSI</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_WINDOWS_SEH```**<b><span class="tt">DOCTEST_CONFIG_WINDOWS_SEH</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_WINDOWS_SEH```**<b><span class="tt">DOCTEST_CONFIG_NO_WINDOWS_SEH</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_POSIX_SIGNALS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a03d1f35ae32484c0778dc0130e41de35">DOCTEST_CONFIG_POSIX_SIGNALS</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_POSIX_SIGNALS```**<b><span class="tt">DOCTEST_CONFIG_NO_POSIX_SIGNALS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS```**<b><span class="tt"><a class="el" href="test__approx_8cpp.html#ac988062be4fd2ad2db8b825f6e6a0544">DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_MULTITHREADING```**<b><span class="tt">DOCTEST_CONFIG_NO_MULTITHREADING</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS```**<b><span class="tt">DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_ASSERTS_RETURN_VALUES```**<b><span class="tt"><a class="el" href="assert__returns__disabled_8cpp.html#af058f668dc8d1b3d973833403b241f0d">DOCTEST_CONFIG_ASSERTS_RETURN_VALUES</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_EVALUATE_ASSERTS_EVEN_WHEN_DISABLED```**<b><span class="tt"><a class="el" href="assert__returns__disabled__evaluate_8cpp.html#a10bebe20ff2b34a9d314f64acdc610ab">DOCTEST_CONFIG_EVALUATE_ASSERTS_EVEN_WHEN_DISABLED</a></span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_CONTRADICTING_INLINE```**<b><span class="tt">DOCTEST_CONFIG_NO_CONTRADICTING_INLINE</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_NO_INCLUDE_IOSTREAM```**<b><span class="tt">DOCTEST_CONFIG_NO_INCLUDE_IOSTREAM</span></b></li>
+</ul>
+<ul>
+<li>**```DOCTEST_CONFIG_HANDLE_EXCEPTION```**<b><span class="tt">DOCTEST_CONFIG_HANDLE_EXCEPTION</span></b></li>
+</ul>
+<p>For most people the only configuration needed is telling <b>doctest</b> which source file should host all the implementation code:</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+<b><span class="tt">DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</span></b></h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="doctest_8h.html">doctest.h</a>&quot;</span></div>
+<div class="ttc" id="adoctest_8h_html"><div class="ttname"><a href="doctest_8h.html">doctest.h</a></div></div>
+</div><!-- fragment --><p>This should be defined only in the source file where the library is implemented. It also creates a <span class="tt"><a class="el" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main()</a></span> entry point.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<b><span class="tt">DOCTEST_CONFIG_IMPLEMENT</span></b></h2>
+<p>If the client wants to <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2main.html" title="The &lt;tt&gt;main()&lt;/tt&gt; entry point"><b>supply the <span class="tt">main()</span> function</b></a> (either to set an option with some value from the code or to integrate the framework into their existing project codebase) this identifier should be used.</p>
+<p>This should be defined only in the source file where the library is implemented.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+<b><span class="tt">DOCTEST_CONFIG_DISABLE</span></b></h2>
+<p>One of the most important configuration options - everything testing-related is removed from the binary - including most of the framework implementation and every test case written anywhere! This is one of the most unique features of <b>doctest</b>.</p>
+<p>This should be defined globally.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+<b><span class="tt">DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL</span></b></h2>
+<p>This will affect the public interface of doctest - all necessary forward declarations for writing tests will be turned into imported symbols. That way the test runner doesn't have to be implemented in the binary (executable / shared object) and can be reused from another binary where it is built and exported.</p>
+<p>To export the test runner from a binary simply use **```DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL```**<b><span class="tt"><a class="el" href="default_8cpp.html#ac7c3b557a9e89c6eddc3c75389309a62">DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL</a></span></b> together with **```DOCTEST_CONFIG_IMPLEMENT```**<b><span class="tt"><a class="el" href="assert__returns__disabled__evaluate_8cpp.html#adf980eb1ed0df2191c56fd3d218c2819">DOCTEST_CONFIG_IMPLEMENT</a></span></b> (or **```DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN```**<b><span class="tt"><a class="el" href="examples_2exe__with__static__libs_2main_8cpp.html#a623b8690a262536536a43eab2d7df03d">DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</a></span></b> but then the other binaries will have to link to the executable) in whatever source file the test runner gets implemented into. Note that this identifier should not be defined in the other source files of the binary which exports the doctest test runner - or there will be linker conflicts - having the same symbols as both imported and exported within the same binary.</p>
+<p>Checkout the <a href="../../examples/executable_dll_and_plugin/"><b>example</b></a> - it shows how to have the test runner implemented in a dll (and there are even tests in a plugin which is dynamically loaded).</p>
+<p>This should be defined globally in binaries that import the symbols.</p>
+<p>This should be defined only in the source file where the library is implemented for binaries that export the test runner.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_SHORT_MACRO_NAMES</span></b></h2>
+<p>This will remove all macros from <b>doctest</b> that don't have the <b><span class="tt">DOCTEST_</span></b> prefix - like <b><span class="tt"><a class="el" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a></span></b>, <b><span class="tt"><a class="el" href="doctest_8h.html#a8bc255ff55721571e878568d2b5dcb35">TEST_CASE</a></span></b> and <b><span class="tt"><a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a></span></b>. Then only the full macro names will be available - <b><span class="tt"><a class="el" href="doctest_8h.html#a8f40c4072e85f02a3e58c5f67a182297">DOCTEST_CHECK</a></span></b>, <b><span class="tt"><a class="el" href="doctest_8h.html#ac1216c5a9ba44f5af8b7115a3badaae2">DOCTEST_TEST_CASE</a></span></b> and <b><span class="tt"><a class="el" href="doctest_8h.html#a5acad2b6cef499ee884b8027ef41fbf6">DOCTEST_SUBCASE</a></span></b>. The user is free to make their own short versions of these macros - <a href="../../examples/all_features/alternative_macros.cpp"><b>example</b></a>.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+<b><span class="tt">DOCTEST_CONFIG_TREAT_CHAR_STAR_AS_STRING</span></b></h2>
+<p>By default <span class="tt">char*</span> is being treated as a pointer. With this option comparing <span class="tt">char*</span> pointers will switch to using <span class="tt">strcmp()</span> for comparisons and when stringified the string will be printed instead of the pointer value.</p>
+<p>This should be defined globally.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
+<b><span class="tt">DOCTEST_CONFIG_REQUIRE_STRINGIFICATION_FOR_ALL_USED_TYPES</span></b></h2>
+<p>By default if stringification is not available for a type, it is simply printed as <span class="tt">{?}</span>. By enabling this flag, whenever a type is used in an assert that does not provide stringification, the compilation is stopped.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
+<b><span class="tt">DOCTEST_CONFIG_DOUBLE_STRINGIFY</span></b></h2>
+<p>If you define your own <span class="tt">toString</span> functions that return something, that's different from <span class="tt"><a class="el" href="classdoctest_1_1_string.html">doctest::String</a></span>, but still stringifiable, you can enable this flag to stringify the result of internal stringification calls again.</p>
+<p>You can also define <span class="tt"><a class="el" href="doctest_8h.html#a0feffec655cbb5c12c8c9ddfcfd31b21">DOCTEST_STRINGIFY</a></span> yourself to override doctest's stringification behavior.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
+<b><span class="tt">DOCTEST_CONFIG_SUPER_FAST_ASSERTS</span></b></h2>
+<p>This config option makes the assert macros (except for those dealing with exceptions) compile <a href="benchmarks.md#cost-of-an-assertion-macro"><b>much faster</b></a>! (31-91% - depending on the type - <a href="assertions.md#expression-decomposing-asserts"><b>normal</b></a> or <a href="assertions.md#binary-and-unary-asserts"><b>binary</b></a>)</p>
+<p>Each assert is turned into a single function call - the only downside of this is: if an assert fails and a debugger is attached - when it breaks it will be in an internal function - the user will have to go 1 level up in the callstack to see the actual assert.</p>
+<p>It also implies **```DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a631e7295c7abd3a071464fae6be07250">DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS</a></span></b> (so exceptions thrown during the evaluation of an assert are not caught by the assert itself but by the testing framework - meaning that the test case is immediately aborted).</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
+<b><span class="tt">DOCTEST_CONFIG_USE_STD_HEADERS</span></b></h2>
+<p>The library by default provides a forward declaration of <span class="tt"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a></span> in order to support the <span class="tt">operator&lt;&lt;</span> <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2stringification.html" title="String conversions"><b>stringification</b></a> mechanism (also <span class="tt"><a class="el" href="classstd_1_1tuple.html">std::tuple</a>&lt;&gt;</span> and <span class="tt"><a class="el" href="namespacestd.html#a147badd87f1e15108e8dbee257b60b84">std::nullptr_t</a></span>). This is forbidden by the standard (even though it works everywhere on all tested compilers). However if the user wishes to be 100% standards compliant - then this configuration option can be used to force the inclusion of the relevant standard headers.</p>
+<p>Also it is possible that some STL implementation of a compiler with niche usage defines them differently - then there will be compilation errors in STL headers and using this option should fix the problem.</p>
+<p>This should be defined globally.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
+<b><span class="tt">DOCTEST_CONFIG_VOID_CAST_EXPRESSIONS</span></b></h2>
+<p>This affects the <a href="assertions.md#exceptions">asserts dealing with exceptions</a> - the expression is cast to void to avoid problems such as when functions with the <span class="tt">[[nodiscard]]</span> attribute are used but their result isn't checked.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_COMPARISON_WARNING_SUPPRESSION</span></b></h2>
+<p>By default the library suppresses warnings about comparing signed and unsigned types, etc.</p>
+<ul>
+<li>g++/clang <span class="tt">-Wsign-conversion</span></li>
+<li>g++/clang <span class="tt">-Wsign-compare</span></li>
+<li>msvc <span class="tt">C4389</span> 'operator' : signed/unsigned mismatch</li>
+<li>msvc <span class="tt">C4018</span> 'expression' : signed/unsigned mismatch</li>
+</ul>
+<p>You can checkout <a href="https://github.com/doctest/doctest/issues/16#issuecomment-246803303"><b>this</b></a> issue to better understand why I suppress these warnings by default.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
+<b><span class="tt">DOCTEST_CONFIG_OPTIONS_PREFIX</span></b></h2>
+<p>Defining this as a string will change the prefix of the <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2commandline.html" title="Command line"><b>command line</b></a> options to use the given prefix instead of the default <span class="tt">dt-</span> prefix. This can be useful for integrating the testing framework into a client codebase, where a command option prefix like <span class="tt">selftest-</span> might be more clear to users.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_UNPREFIXED_OPTIONS</span></b></h2>
+<p>This will disable the short versions of the <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2commandline.html" title="Command line"><b>command line</b></a> options and only the versions with <span class="tt">--dt-</span> prefix will be parsed by <b>doctest</b> - this is possible for easy interoperability with client command line option handling when the testing framework is integrated within a client codebase - so there are no clashes and so that the user can exclude everything starting with <span class="tt">--dt-</span> from their option parsing.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
+<b><span class="tt">DOCTEST_CONFIG_OPTIONS_FILE_PREFIX_SEPARATOR</span></b></h2>
+<p>Use the <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2commandline.html" title="Command line"><b>command line</b></a> option <span class="tt">-sfp</span> to strip the longest matching in a list of prefixes from all file names in the output. The prefixes are passed as a single string that gets split at this separator character, <span class="tt">':'</span> by default.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS</span></b></h2>
+<p>This will remove all <span class="tt">try</span> / <span class="tt">catch</span> sections from:</p>
+<ul>
+<li>the <a href="assertions.md#expression-decomposing-asserts">normal asserts</a></li>
+<li>the <a href="assertions.md#binary-and-unary-asserts">binary and unary asserts</a></li>
+</ul>
+<p>so exceptions thrown while evaluating the expression in an assert will terminate the current test case.</p>
+<p>This can be used for some mild compile time savings but for greater impact look into <a href="configuration.md#doctest_config_super_fast_asserts"><b><span class="tt">DOCTEST_CONFIG_SUPER_FAST_ASSERTS</span></b></a>.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_EXCEPTIONS</span></b></h2>
+<p>This will remove everything that uses exceptions from the framework - it is also auto detectable if exceptions are disabled for compilers (like with <span class="tt">-fno-exceptions</span> for GCC/Clang).</p>
+<p>What gets changed:</p>
+<ul>
+<li>asserts that evaluate the expression in a <span class="tt">try</span> / <span class="tt">catch</span> section no longer evaluate in such a context</li>
+<li><span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span> macros are gone (undefined)</li>
+<li><a href="assertions.md#exceptions">exception macros</a> are gone (undefined)</li>
+<li>the <span class="tt">abort-after</span> option won't be fully working because an exception is used to terminate test cases</li>
+</ul>
+<p>The <span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span> family of asserts uses exceptions to terminate the current test case when they fail. An exception is used instead of a simple <span class="tt">return;</span> because asserts can be used not only in a test case but also in functions called by a test case.</p>
+<p>Also some of the <a href="logging.md#messages-which-can-optionally-fail-test-cases"><b>logging macros</b></a> which act like a <span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span> assert (terminating the test case) - like <span class="tt"><a class="el" href="doctest_8h.html#ac8d1eaf65528f86b445cf6e45b2d72c9">FAIL()</a></span> - start to work differently - like a <span class="tt"><a class="el" href="doctest_8h.html#a3c2341a3238242fdc02d33a1968bd1d2">FAIL_CHECK()</a></span>.</p>
+<p>**```DOCTEST_CONFIG_NO_EXCEPTIONS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a8d99d050db88cb183c1d02bba4e798b0">DOCTEST_CONFIG_NO_EXCEPTIONS</a></span></b> implies **```DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a631e7295c7abd3a071464fae6be07250">DOCTEST_CONFIG_NO_TRY_CATCH_IN_ASSERTS</a></span></b></p>
+<p>If you wish to use asserts that deal with exceptions and only sometimes build without exceptions - check the **```DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS```**<b><span class="tt">DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS</span></b> config option.</p>
+<p>This should be defined globally.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_EXCEPTIONS_BUT_WITH_ALL_ASSERTS</span></b></h2>
+<p>When building with no exceptions (see **```DOCTEST_CONFIG_NO_EXCEPTIONS```**<b><span class="tt"><a class="el" href="doctest_8h.html#a8d99d050db88cb183c1d02bba4e798b0">DOCTEST_CONFIG_NO_EXCEPTIONS</a></span></b>) <span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span> asserts and the ones about dealing with exceptions are gone.</p>
+<p>If however you want your code to use these assertions and only sometimes build without exceptions - then using this config will be of help. The effects of using it are the following:</p>
+<ul>
+<li><span class="tt"><a class="el" href="doctest_8h.html#ad57835ba8f1bb419a865ada6bd011a85">REQUIRE</a></span> asserts are not gone - but they act like <span class="tt"><a class="el" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a></span> asserts - when one of them fails the whole test case will be marked as failed but will not be exited immediately</li>
+<li>the <a href="assertions.md#exceptions">asserts for dealing with exceptions</a> are turned into a no-op (instead of being totally undefined)</li>
+</ul>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
+<b><span class="tt">DOCTEST_CONFIG_ASSERTION_PARAMETERS_BY_VALUE</span></b></h2>
+<p>This option forces all doctest asserts to copy by value the expressions they are given instead of binding them to const references. This might be useful to avoid ODR-usage of static constants (which might lead to linker errors with g++/clang):</p>
+<div class="fragment"><div class="line"><span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
+<div class="line"><span class="keyword">struct </span>type_traits {</div>
+<div class="line">    <span class="keyword">static</span> <span class="keyword">const</span> <span class="keywordtype">bool</span> value = <span class="keyword">false</span>;</div>
+<div class="line">};</div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// unless DOCTEST_CONFIG_ASSERTION_PARAMETERS_BY_VALUE is defined the following assertion</span></div>
+<div class="line"><span class="comment">// will lead to a linker error if type_traits&lt;int&gt;::value isn&#39;t defined in a translation unit</span></div>
+<div class="line"><a class="code hl_define" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a>(type_traits&lt;int&gt;::value == <span class="keyword">false</span>);</div>
+<div class="ttc" id="adoctest_8h_html_a836cca6b6ed3a1706353f6d1bca0935f"><div class="ttname"><a href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a></div><div class="ttdeci">#define CHECK(...)</div><div class="ttdef"><b>Определения</b> doctest.h:3781</div></div>
+</div><!-- fragment --><p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
+<b><span class="tt">DOCTEST_CONFIG_COLORS_NONE</span></b></h2>
+<p>This will remove support for colors in the console output of the framework.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
+<b><span class="tt">DOCTEST_CONFIG_COLORS_WINDOWS</span></b></h2>
+<p>This will force the support for colors in the console output to use the Windows APIs and headers.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<b><span class="tt">DOCTEST_CONFIG_COLORS_ANSI</span></b></h2>
+<p>This will force the support for colors in the console output to use ANSI escape codes.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<b><span class="tt">DOCTEST_CONFIG_WINDOWS_SEH</span></b></h2>
+<p>This will enable SEH handling on Windows. Currently enabled only when compiled with MSVC, because some versions of MinGW do not have the necessary Win32 API support. The user may choose to enable this explicitly - it is known to work with the MinGW-w64 project.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_WINDOWS_SEH</span></b></h2>
+<p>This can be used to disable **```DOCTEST_CONFIG_WINDOWS_SEH```**<b><span class="tt">DOCTEST_CONFIG_WINDOWS_SEH</span></b> when it is auto-selected by the library.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<b><span class="tt">DOCTEST_CONFIG_POSIX_SIGNALS</span></b></h2>
+<p>This will enable the use of signals under UNIX for handling crashes. On by default.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_POSIX_SIGNALS</span></b></h2>
+<p>This can be used to disable <b><span class="tt"><a class="el" href="doctest_8h.html#a03d1f35ae32484c0778dc0130e41de35">DOCTEST_CONFIG_POSIX_SIGNALS</a></span></b> when it is auto-selected by the library.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<b><span class="tt">DOCTEST_CONFIG_INCLUDE_TYPE_TRAITS</span></b></h2>
+<p>This can be used to include the <span class="tt">&lt;type_traits&gt;</span> C++11 header. That in turn will enable the ability for the <span class="tt"><a class="el" href="struct_approx.html">Approx</a></span> helper to be used with strong typedefs of <span class="tt">double</span> - check <a href="https://github.com/doctest/doctest/issues/62">this</a> or <a href="https://github.com/doctest/doctest/issues/85">this</a> issue for more details on that.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_MULTITHREADING</span></b></h2>
+<p>This can be used to disable all multithreading support.</p>
+<p>Speeds up single threaded applications.</p>
+<p>Includes **```DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS```**<b><span class="tt">DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS</span></b>.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_MULTI_LANE_ATOMICS</span></b></h2>
+<p>This can be used to disable multi lane atomics. Multi lane atomics can speed up highly parallel use of assert statements, but have a small overhead for single threaded applications.</p>
+<p>This should be defined only in the source file where the library is implemented (it's relevant only there).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<b><span class="tt">DOCTEST_CONFIG_ASSERTS_RETURN_VALUES</span></b></h2>
+<p>Makes all assertion macros return a boolean value, reporting whether the assertion succeeded. This can be used, for example, to have <span class="tt">nullptr</span> checks that don't terminate the test case on failure.</p>
+<p>Example: </p><div class="fragment"><div class="line"><span class="keywordflow">if</span> (<a class="code hl_define" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a>(somePtr != <span class="keyword">nullptr</span>))</div>
+<div class="line">    <a class="code hl_define" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a>(somePtr-&gt;someMethod() == 42);</div>
+</div><!-- fragment --><p>This has a slight negative impact on performance as well as disabling some functionality inside assertions (e.g. <span class="tt">co_return</span>).</p>
+<p>When **```DOCTEST_CONFIG_DISABLE```**<b><span class="tt"><a class="el" href="test_8873_8cpp.html#a0e3bba92651cf402d1eeb6ccf3654341">DOCTEST_CONFIG_DISABLE</a></span></b> is defined, all macros return <span class="tt">false</span> by default.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<b><span class="tt">DOCTEST_CONFIG_EVALUATE_ASSERTS_EVEN_WHEN_DISABLED</span></b></h2>
+<p>When **```DOCTEST_CONFIG_ASSERTS_RETURN_VALUES```**<b><span class="tt"><a class="el" href="assert__returns__disabled_8cpp.html#af058f668dc8d1b3d973833403b241f0d">DOCTEST_CONFIG_ASSERTS_RETURN_VALUES</a></span></b> and **```DOCTEST_CONFIG_DISABLE```**<b><span class="tt"><a class="el" href="test_8873_8cpp.html#a0e3bba92651cf402d1eeb6ccf3654341">DOCTEST_CONFIG_DISABLE</a></span></b> are defined, this macro will cause conditions from assertions to evaluate properly (instead of returning <span class="tt">false</span>), although all overhead and functionality from doctest is removed. This is useful when assertions are used in production code within if statements so that the condition continues to be evaluated.</p>
+<p>Since all <span class="tt">THROWS_WITH</span> assertions depend on doctest functionality which is not available when **```DOCTEST_CONFIG_DISABLE```**<b><span class="tt"><a class="el" href="test_8873_8cpp.html#a0e3bba92651cf402d1eeb6ccf3654341">DOCTEST_CONFIG_DISABLE</a></span></b> is defined (stringification), they will still unconditionally return <span class="tt">false</span>.</p>
+<p>This can be defined both globally and in specific source files only.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_CONTRADICTING_INLINE</span></b></h2>
+<p>Some functions in doctest are marked with both <span class="tt">inline</span> and a compiler specific no-inline attribute. This is done because they need to be weak symbols (inline) so that they can be defined in multiple compilation units, but they should not actually be inlined as a compiler optimization as that would degrade compilation speed.</p>
+<p>However, this is known to cause some issues with a few compilers with hard to suppress warnings. This flag disables the use of the no-inline attribute in order to suppress the warning if your build requires that.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<b><span class="tt">DOCTEST_CONFIG_NO_INCLUDE_IOSTREAM</span></b></h2>
+<p>This option disables any inclusion of <span class="tt">&lt;iostream&gt;</span>, <span class="tt">std::cout</span> and <span class="tt">std::cerr</span>. This implies that the <span class="tt">cout</span> context field must be supplied. If </p><div class="fragment"><div class="line">_CONFIG_NO_EXCEPTIONS</div>
+</div><!-- fragment --><p> is defined, then the unhandled exception is not printed to <span class="tt">std::cerr</span>. ```DOCTEST_CONFIG_HANDLE_EXCEPTION```<span class="tt">DOCTEST_CONFIG_HANDLE_EXCEPTION</span> can be defined to handle this case.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<b><span class="tt">DOCTEST_CONFIG_HANDLE_EXCEPTION</span></b></h2>
+<p>This macro function can be defined to handle exceptions instead of just printing them to <span class="tt">std::cerr</span>.</p>
+<hr  />
+<p><a href="readme.md#reference">Home</a></p>
+<p><img src="../../scripts/data/logo/icon_2.svg" alt="" style="pointer-events: none;" class="inline"/></p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

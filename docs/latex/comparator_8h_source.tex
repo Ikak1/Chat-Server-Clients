@@ -1,0 +1,101 @@
+\doxysection{comparator.\+h}
+\hypertarget{comparator_8h_source}{}\label{comparator_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/comparator.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/comparator.h}}
+\doxymbox{\hyperlink{comparator_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_COMPARATOR}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_COMPARATOR}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }decay\_array\ \ \ \ \ \ \ \{\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1timer__large__integer_ad79cfc81a7f0194f549614fc1b768c2f}{type}}\ =\ T;\ \};}
+\DoxyCodeLine{00016\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T,\ \textcolor{keywordtype}{unsigned}\ N>\ \ \ \textcolor{keyword}{struct\ }decay\_array<T[N]>\ \{\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1timer__large__integer_ad79cfc81a7f0194f549614fc1b768c2f}{type}}\ =\ T\ *;\ \};}
+\DoxyCodeLine{00017\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }decay\_array<T[]>\ \ \{\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1timer__large__integer_ad79cfc81a7f0194f549614fc1b768c2f}{type}}\ =\ T\ *;\ \};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>\ \ \ \textcolor{keyword}{struct\ }not\_char\_pointer\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{int}\ value\ =\ 1;\ \};}
+\DoxyCodeLine{00020\ \textcolor{keyword}{template}<>\ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }not\_char\_pointer<char\ *>\ \ \ \ \ \ \ \{\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{int}\ value\ =\ 0;\ \};}
+\DoxyCodeLine{00021\ \textcolor{keyword}{template}<>\ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }not\_char\_pointer<const\ char\ *>\ \{\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{int}\ value\ =\ 0;\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>\ \textcolor{keyword}{struct\ }can\_use\_op\ :\ \textcolor{keyword}{public}\ not\_char\_pointer<typename\ decay\_array<T>::type>\ \{\};}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ DOCTEST\_COMPARISON\_RETURN\_TYPE\ bool}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#else\ \ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ DOCTEST\_COMPARISON\_RETURN\_TYPE\ typename\ types::enable\_if<can\_use\_op<L>::value\ ||\ can\_use\_op<R>::value,\ bool>::type}}
+\DoxyCodeLine{00032\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ eq(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_string}{String}}(lhs)\ ==\ \doxymbox{\hyperlink{class_string}{String}}(rhs);\ \}}
+\DoxyCodeLine{00033\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b}{ne}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ String(lhs)\ !=\ String(rhs);\ \}}
+\DoxyCodeLine{00034\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6}{lt}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ String(lhs)\ <\ \ String(rhs);\ \}}
+\DoxyCodeLine{00035\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178}{gt}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ String(lhs)\ >\ \ String(rhs);\ \}}
+\DoxyCodeLine{00036\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474}{le}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ String(lhs)\ <=\ String(rhs);\ \}}
+\DoxyCodeLine{00037\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927}{ge}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *rhs)\ \{\ \textcolor{keywordflow}{return}\ String(lhs)\ >=\ String(rhs);\ \}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ DOCTEST\_RELATIONAL\_OP(name,\ op)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\ \ \ \ template\ <typename\ L,\ typename\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_COMPARISON\_RETURN\_TYPE\ name(const\ DOCTEST\_REF\_WRAP(L)\ lhs,\ const\ DOCTEST\_REF\_WRAP(R)\ rhs)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ return\ lhs\ op\ rhs;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(eq,\ ==)}
+\DoxyCodeLine{00048\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(ne,\ !=)}
+\DoxyCodeLine{00049\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(lt,\ <)}
+\DoxyCodeLine{00050\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(gt,\ >)}
+\DoxyCodeLine{00051\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(le,\ <=)}
+\DoxyCodeLine{00052\ \doxymbox{\hyperlink{doctest_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\_RELATIONAL\_OP}}(ge,\ >=)}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_EQ(l,\ r)\ l\ ==\ r}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_NE(l,\ r)\ l\ !=\ r}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_GT(l,\ r)\ l\ >\ r}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_LT(l,\ r)\ l\ <\ r}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_GE(l,\ r)\ l\ >=\ r}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_LE(l,\ r)\ l\ <=\ r}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_EQ(l,\ r)\ eq(l,\ r)}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_NE(l,\ r)\ ne(l,\ r)}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_GT(l,\ r)\ gt(l,\ r)}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_LT(l,\ r)\ lt(l,\ r)}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_GE(l,\ r)\ ge(l,\ r)}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ DOCTEST\_CMP\_LE(l,\ r)\ le(l,\ r)}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{namespace\ }binaryAssertComparison\ \{}
+\DoxyCodeLine{00071\ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569}{Enum}}\ \{\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a31400b6aee9c81d74967037c7454f5f9}{eq}}\ =\ 0,\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b}{ne}},\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178}{gt}},\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6}{lt}},\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927}{ge}},\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474}{le}}\ \};}
+\DoxyCodeLine{00072\ \}\ \textcolor{comment}{//\ namespace\ binaryAssertComparison}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \textcolor{comment}{//\ clang-\/format\ off}}
+\DoxyCodeLine{00075\ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{int},\ \textcolor{keyword}{class}\ L,\ \textcolor{keyword}{class}\ R>\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_relational_comparator}{RelationalComparator}}\ \{\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_relational_comparator_a51062ad46cd23c982838a0a51df70512}{operator()}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(L),\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(R)\ \ \ \ )\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \ \ \ \ \ \ \ \}\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#define\ DOCTEST\_BINARY\_RELATIONAL\_OP(n,\ op)\ \(\backslash\)}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\ \ \ \ template\ <class\ L,\ class\ R>\ struct\ RelationalComparator<n,\ L,\ R>\ \{\ bool\ operator()(const\ DOCTEST\_REF\_WRAP(L)\ lhs,\ const\ DOCTEST\_REF\_WRAP(R)\ rhs)\ const\ \{\ return\ op(lhs,\ rhs);\ \}\ \};}}
+\DoxyCodeLine{00079\ \textcolor{comment}{//\ clang-\/format\ on}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(0,\ doctest::detail::eq)}
+\DoxyCodeLine{00082\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(1,\ doctest::detail::ne)}
+\DoxyCodeLine{00083\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(2,\ doctest::detail::gt)}
+\DoxyCodeLine{00084\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(3,\ doctest::detail::lt)}
+\DoxyCodeLine{00085\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(4,\ doctest::detail::ge)}
+\DoxyCodeLine{00086\ \doxymbox{\hyperlink{doctest_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\_BINARY\_RELATIONAL\_OP}}(5,\ doctest::detail::le)}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00089\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_ASSERT\_COMPARATOR}}
+
+\end{DoxyCode}

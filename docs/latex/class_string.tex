@@ -1,0 +1,472 @@
+\doxysection{Класс String}
+\hypertarget{class_string}{}\label{class_string}\index{String@{String}}
+
+
+{\ttfamily \+\#include $<$doctest.\+h$>$}
+
+\doxysubsubsection*{Открытые типы}
+\begin{DoxyCompactItemize}
+\item 
+using \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} = \doxymbox{\hyperlink{doctest_8h_aa32aa864d1d9c8d04ec8b27a202f679a}{DOCTEST\+\_\+\+CONFIG\+\_\+\+STRING\+\_\+\+SIZE\+\_\+\+TYPE}}
+\item 
+using \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} = \doxymbox{\hyperlink{doctest_8h_aa32aa864d1d9c8d04ec8b27a202f679a}{DOCTEST\+\_\+\+CONFIG\+\_\+\+STRING\+\_\+\+SIZE\+\_\+\+TYPE}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}} () noexcept
+\item 
+\doxymbox{\hyperlink{class_string_abb4449cbc613cd973ae774c704fca5dd}{String}} (const char \texorpdfstring{$\ast$}{*}in)
+\item 
+\doxymbox{\hyperlink{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3}{String}} (const char \texorpdfstring{$\ast$}{*}in, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} in\+\_\+size)
+\item 
+\doxymbox{\hyperlink{class_string_ac6e38dd40b68e19ef6898a13f60d2a07}{String}} (\doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{std::\+istream}} \&in, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} in\+\_\+size)
+\item 
+{\footnotesize template$<$typename T, typename detail::\+types::\+enable\+\_\+if$<$ detail::\+is\+\_\+std\+\_\+string$<$ T $>$::\+value, bool $>$::\+type = true$>$ }\\\doxymbox{\hyperlink{class_string_ab47726fe5fa782775d3181aac72e412c}{String}} (const T \&in)
+\item 
+\doxymbox{\hyperlink{class_string_a27ca7976da20bdebbf225fa496c38ad1}{String}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+\doxymbox{\hyperlink{class_string_a2a0aa72649d92cb8da5b89b98bcff752}{String}} (\doxymbox{\hyperlink{class_string}{String}} \&\&other) noexcept
+\item 
+\doxymbox{\hyperlink{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}} () noexcept
+\item 
+\doxymbox{\hyperlink{class_string_abb4449cbc613cd973ae774c704fca5dd}{String}} (const char \texorpdfstring{$\ast$}{*}in)
+\item 
+\doxymbox{\hyperlink{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3}{String}} (const char \texorpdfstring{$\ast$}{*}in, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} in\+\_\+size)
+\item 
+\doxymbox{\hyperlink{class_string_ac6e38dd40b68e19ef6898a13f60d2a07}{String}} (\doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{std::\+istream}} \&in, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} in\+\_\+size)
+\item 
+{\footnotesize template$<$typename T, typename detail::\+types::\+enable\+\_\+if$<$ detail::\+is\+\_\+std\+\_\+string$<$ T $>$::\+value, bool $>$::\+type = true$>$ }\\\doxymbox{\hyperlink{class_string_ab47726fe5fa782775d3181aac72e412c}{String}} (const T \&in)
+\item 
+\doxymbox{\hyperlink{class_string_a27ca7976da20bdebbf225fa496c38ad1}{String}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+\doxymbox{\hyperlink{class_string_a2a0aa72649d92cb8da5b89b98bcff752}{String}} (\doxymbox{\hyperlink{class_string}{String}} \&\&other) noexcept
+\item 
+\doxymbox{\hyperlink{class_string_af5dce5deeb8f25a4866efdff75e92975}{\texorpdfstring{$\sim$}{\string~}\+String}} ()
+\item 
+\doxymbox{\hyperlink{class_string_af5dce5deeb8f25a4866efdff75e92975}{\texorpdfstring{$\sim$}{\string~}\+String}} ()
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_a43d58193ddd859ffc1dbd8ea4d263103}{operator=}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed}{operator=}} (\doxymbox{\hyperlink{class_string}{String}} \&\&other) noexcept
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_a43d58193ddd859ffc1dbd8ea4d263103}{operator=}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed}{operator=}} (\doxymbox{\hyperlink{class_string}{String}} \&\&other) noexcept
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_a3025142a313b3d9bacb6bfd32c1bc36f}{operator+=}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \& \doxymbox{\hyperlink{class_string_a3025142a313b3d9bacb6bfd32c1bc36f}{operator+=}} (const \doxymbox{\hyperlink{class_string}{String}} \&other)
+\item 
+char \doxymbox{\hyperlink{class_string_a15633c5d68057a07bccdadadd6acae05}{operator\+[$\,$]\+}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} i) const
+\item 
+char \& \doxymbox{\hyperlink{class_string_a538ea195bcaba01af86d3492ca32ec5a}{operator\+[$\,$]\+}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} i)
+\item 
+char \doxymbox{\hyperlink{class_string_a15633c5d68057a07bccdadadd6acae05}{operator\+[$\,$]\+}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} i) const
+\item 
+char \& \doxymbox{\hyperlink{class_string_a538ea195bcaba01af86d3492ca32ec5a}{operator\+[$\,$]\+}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} i)
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_string_a59fcdcf1abd7d66572158049c1b4a8c0}{c\+\_\+str}} () const
+\item 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e}{c\+\_\+str}} ()
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_string_a59fcdcf1abd7d66572158049c1b4a8c0}{c\+\_\+str}} () const
+\item 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e}{c\+\_\+str}} ()
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{size}} () const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_acc9888303b7330a8dc78d3d79eadcf7c}{size}} () const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_aa384117d35438c100e70e9ef300fb6d6}{capacity}} () const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_a1592b42fc76438d5a87a94654a828ced}{capacity}} () const
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{class_string_a6fd53b95d33900d8a38a3a33c43c928e}{substr}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} cnt=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) \&\&
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{class_string_ace5bc90d48d52944412addef185de9a6}{substr}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} cnt=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) const \&
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{class_string_a6fd53b95d33900d8a38a3a33c43c928e}{substr}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} cnt=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) \&\&
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{class_string_ace5bc90d48d52944412addef185de9a6}{substr}} (\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} cnt=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) const \&
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_a31e145b4ec2a5de119a9ac426d34d1db}{find}} (char ch, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos=0) const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_aa7b27b07ca5bf081b3ec25a3224a7a05}{find}} (char ch, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos=0) const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_acbd651a872aa8b1e5c31951a9fc21b98}{rfind}} (char ch, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) const
+\item 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_a6e22f4f3820de5ffdf82e0acc6646759}{rfind}} (char ch, \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} pos=\doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}) const
+\item 
+int \doxymbox{\hyperlink{class_string_aef87d1f106d32d8c31af87335b44164d}{compare}} (const char \texorpdfstring{$\ast$}{*}other, bool no\+\_\+case=false) const
+\item 
+int \doxymbox{\hyperlink{class_string_adb57becb56e054d981e7c2b967a7e359}{compare}} (const \doxymbox{\hyperlink{class_string}{String}} \&other, bool no\+\_\+case=false) const
+\item 
+int \doxymbox{\hyperlink{class_string_aef87d1f106d32d8c31af87335b44164d}{compare}} (const char \texorpdfstring{$\ast$}{*}other, bool no\+\_\+case=false) const
+\item 
+int \doxymbox{\hyperlink{class_string_adb57becb56e054d981e7c2b967a7e359}{compare}} (const \doxymbox{\hyperlink{class_string}{String}} \&other, bool no\+\_\+case=false) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Статические открытые данные}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\+\_\+\+CONSTEXPR}} \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}} = static\+\_\+cast$<$\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}$>$(-\/1)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Друзья}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& \doxymbox{\hyperlink{class_string_a782c199b9e7c3bdf94579410c8a82fc3}{operator$<$$<$}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&s, const \doxymbox{\hyperlink{class_string}{String}} \&in)
+\item 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& \doxymbox{\hyperlink{class_string_a782c199b9e7c3bdf94579410c8a82fc3}{operator$<$$<$}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&s, const \doxymbox{\hyperlink{class_string}{String}} \&in)
+\end{DoxyCompactItemize}
+
+
+\label{class_string_doc-typedef-members}
+\Hypertarget{class_string_doc-typedef-members}
+\doxysubsection{Определения типов}
+\Hypertarget{class_string_a955471ce254dca78b33f8167bad6b0f0}\index{String@{String}!size\_type@{size\_type}}
+\index{size\_type@{size\_type}!String@{String}}
+\doxysubsubsection{\texorpdfstring{size\_type}{size\_type}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_a955471ce254dca78b33f8167bad6b0f0} 
+using \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{doctest::\+\+String::\+size\+\_\+type}} = \doxymbox{\hyperlink{doctest_8h_aa32aa864d1d9c8d04ec8b27a202f679a}{DOCTEST\+\_\+\+CONFIG\+\_\+\+STRING\+\_\+\+SIZE\+\_\+\+TYPE}}}
+
+\Hypertarget{class_string_a955471ce254dca78b33f8167bad6b0f0}\index{String@{String}!size\_type@{size\_type}}
+\index{size\_type@{size\_type}!String@{String}}
+\doxysubsubsection{\texorpdfstring{size\_type}{size\_type}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_a955471ce254dca78b33f8167bad6b0f0} 
+using \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{doctest::\+\+String::\+size\+\_\+type}} = \doxymbox{\hyperlink{doctest_8h_aa32aa864d1d9c8d04ec8b27a202f679a}{DOCTEST\+\_\+\+CONFIG\+\_\+\+STRING\+\_\+\+SIZE\+\_\+\+TYPE}}}
+
+
+
+\label{class_string_doc-constructors}
+\Hypertarget{class_string_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [1/14]}}
+{\footnotesize\ttfamily \label{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_abb4449cbc613cd973ae774c704fca5dd}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [2/14]}}
+{\footnotesize\ttfamily \label{class_string_abb4449cbc613cd973ae774c704fca5dd} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{in}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [3/14]}}
+{\footnotesize\ttfamily \label{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{in\+\_\+size}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_ac6e38dd40b68e19ef6898a13f60d2a07}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [4/14]}}
+{\footnotesize\ttfamily \label{class_string_ac6e38dd40b68e19ef6898a13f60d2a07} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{std::\+istream}} \&}]{in}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{in\+\_\+size}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_ab47726fe5fa782775d3181aac72e412c}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [5/14]}}
+{\footnotesize\ttfamily \label{class_string_ab47726fe5fa782775d3181aac72e412c} 
+template$<$typename T, typename detail::\+types::\+enable\+\_\+if$<$ detail::\+is\+\_\+std\+\_\+string$<$ T $>$::\+value, bool $>$::\+type = true$>$ \\
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_a27ca7976da20bdebbf225fa496c38ad1}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [6/14]}}
+{\footnotesize\ttfamily \label{class_string_a27ca7976da20bdebbf225fa496c38ad1} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a2a0aa72649d92cb8da5b89b98bcff752}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [7/14]}}
+{\footnotesize\ttfamily \label{class_string_a2a0aa72649d92cb8da5b89b98bcff752} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string}{String}} \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [8/14]}}
+{\footnotesize\ttfamily \label{class_string_ac458ccc54bb0f2d66fe8ca14146ec5f0} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_abb4449cbc613cd973ae774c704fca5dd}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [9/14]}}
+{\footnotesize\ttfamily \label{class_string_abb4449cbc613cd973ae774c704fca5dd} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{in}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [10/14]}}
+{\footnotesize\ttfamily \label{class_string_a0ce0a3e6a00b63b0a219a988fc42cec3} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{in}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{in\+\_\+size}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_ac6e38dd40b68e19ef6898a13f60d2a07}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [11/14]}}
+{\footnotesize\ttfamily \label{class_string_ac6e38dd40b68e19ef6898a13f60d2a07} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{std::\+istream}} \&}]{in}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{in\+\_\+size}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_ab47726fe5fa782775d3181aac72e412c}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [12/14]}}
+{\footnotesize\ttfamily \label{class_string_ab47726fe5fa782775d3181aac72e412c} 
+template$<$typename T, typename detail::\+types::\+enable\+\_\+if$<$ detail::\+is\+\_\+std\+\_\+string$<$ T $>$::\+value, bool $>$::\+type = true$>$ \\
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_a27ca7976da20bdebbf225fa496c38ad1}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [13/14]}}
+{\footnotesize\ttfamily \label{class_string_a27ca7976da20bdebbf225fa496c38ad1} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a2a0aa72649d92cb8da5b89b98bcff752}\index{String@{String}!String@{String}}
+\index{String@{String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{String()}{String()}\hspace{0.1cm}{\footnotesize\ttfamily [14/14]}}
+{\footnotesize\ttfamily \label{class_string_a2a0aa72649d92cb8da5b89b98bcff752} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{doctest::\+\+String::\+\+String}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string}{String}} \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_af5dce5deeb8f25a4866efdff75e92975}\index{String@{String}!````~String@{\texorpdfstring{$\sim$}{\string~}String}}
+\index{````~String@{\texorpdfstring{$\sim$}{\string~}String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}String()}{\string~String()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_af5dce5deeb8f25a4866efdff75e92975} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_af5dce5deeb8f25a4866efdff75e92975}{doctest::\+\+String::\+\texorpdfstring{$\sim$}{\string~}\+String}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_af5dce5deeb8f25a4866efdff75e92975}\index{String@{String}!````~String@{\texorpdfstring{$\sim$}{\string~}String}}
+\index{````~String@{\texorpdfstring{$\sim$}{\string~}String}!String@{String}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}String()}{\string~String()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_af5dce5deeb8f25a4866efdff75e92975} 
+\doxymbox{\hyperlink{classdoctest_1_1_string_af5dce5deeb8f25a4866efdff75e92975}{doctest::\+\+String::\+\texorpdfstring{$\sim$}{\string~}\+String}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\label{class_string_doc-func-members}
+\Hypertarget{class_string_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e}\index{String@{String}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!String@{String}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e} 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{doctest::\+\+String::\+c\+\_\+str}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e}\index{String@{String}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!String@{String}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_string_a4a59b9aa0980d93e15a4cf459dab7f7e} 
+char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{doctest::\+\+String::\+c\+\_\+str}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_a59fcdcf1abd7d66572158049c1b4a8c0}\index{String@{String}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!String@{String}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_string_a59fcdcf1abd7d66572158049c1b4a8c0} 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{doctest::\+\+String::\+c\+\_\+str}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_a59fcdcf1abd7d66572158049c1b4a8c0}\index{String@{String}!c\_str@{c\_str}}
+\index{c\_str@{c\_str}!String@{String}}
+\doxysubsubsection{\texorpdfstring{c\_str()}{c\_str()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_string_a59fcdcf1abd7d66572158049c1b4a8c0} 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{doctest::\+\+String::\+c\+\_\+str}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_string_aa384117d35438c100e70e9ef300fb6d6}\index{String@{String}!capacity@{capacity}}
+\index{capacity@{capacity}!String@{String}}
+\doxysubsubsection{\texorpdfstring{capacity()}{capacity()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_aa384117d35438c100e70e9ef300fb6d6} 
+\doxymbox{\hyperlink{doctest_8h_a656f7b58766e5e82f1799da962ebc17c}{DOCTEST\+\_\+\+GCC\+\_\+\+SUPPRESS\+\_\+\+WARNING\+\_\+\+POP}} \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::\+size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_aa384117d35438c100e70e9ef300fb6d6}{doctest::\+\+String::\+capacity}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a1592b42fc76438d5a87a94654a828ced}\index{String@{String}!capacity@{capacity}}
+\index{capacity@{capacity}!String@{String}}
+\doxysubsubsection{\texorpdfstring{capacity()}{capacity()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_a1592b42fc76438d5a87a94654a828ced} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_aa384117d35438c100e70e9ef300fb6d6}{doctest::\+\+String::\+capacity}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_aef87d1f106d32d8c31af87335b44164d}\index{String@{String}!compare@{compare}}
+\index{compare@{compare}!String@{String}}
+\doxysubsubsection{\texorpdfstring{compare()}{compare()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_string_aef87d1f106d32d8c31af87335b44164d} 
+int \doxymbox{\hyperlink{classdoctest_1_1_string_aef87d1f106d32d8c31af87335b44164d}{doctest::\+\+String::\+compare}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{other}{, }\item[{bool}]{no\+\_\+case}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_aef87d1f106d32d8c31af87335b44164d}\index{String@{String}!compare@{compare}}
+\index{compare@{compare}!String@{String}}
+\doxysubsubsection{\texorpdfstring{compare()}{compare()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_string_aef87d1f106d32d8c31af87335b44164d} 
+int \doxymbox{\hyperlink{classdoctest_1_1_string_aef87d1f106d32d8c31af87335b44164d}{doctest::\+\+String::\+compare}} (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{other}{, }\item[{bool}]{no\+\_\+case}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_adb57becb56e054d981e7c2b967a7e359}\index{String@{String}!compare@{compare}}
+\index{compare@{compare}!String@{String}}
+\doxysubsubsection{\texorpdfstring{compare()}{compare()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_string_adb57becb56e054d981e7c2b967a7e359} 
+int \doxymbox{\hyperlink{classdoctest_1_1_string_aef87d1f106d32d8c31af87335b44164d}{doctest::\+\+String::\+compare}} (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{, }\item[{bool}]{no\+\_\+case}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_adb57becb56e054d981e7c2b967a7e359}\index{String@{String}!compare@{compare}}
+\index{compare@{compare}!String@{String}}
+\doxysubsubsection{\texorpdfstring{compare()}{compare()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_string_adb57becb56e054d981e7c2b967a7e359} 
+int \doxymbox{\hyperlink{classdoctest_1_1_string_aef87d1f106d32d8c31af87335b44164d}{doctest::\+\+String::\+compare}} (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{, }\item[{bool}]{no\+\_\+case}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a31e145b4ec2a5de119a9ac426d34d1db}\index{String@{String}!find@{find}}
+\index{find@{find}!String@{String}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_a31e145b4ec2a5de119a9ac426d34d1db} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::\+size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_a31e145b4ec2a5de119a9ac426d34d1db}{doctest::\+\+String::\+find}} (\begin{DoxyParamCaption}\item[{char}]{ch}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{ = {\ttfamily 0}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_aa7b27b07ca5bf081b3ec25a3224a7a05}\index{String@{String}!find@{find}}
+\index{find@{find}!String@{String}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_aa7b27b07ca5bf081b3ec25a3224a7a05} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_a31e145b4ec2a5de119a9ac426d34d1db}{doctest::\+\+String::\+find}} (\begin{DoxyParamCaption}\item[{char}]{ch}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{ = {\ttfamily 0}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a3025142a313b3d9bacb6bfd32c1bc36f}\index{String@{String}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_a3025142a313b3d9bacb6bfd32c1bc36f} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator+= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a3025142a313b3d9bacb6bfd32c1bc36f}\index{String@{String}!operator+=@{operator+=}}
+\index{operator+=@{operator+=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator+=()}{operator+=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_a3025142a313b3d9bacb6bfd32c1bc36f} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator+= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a43d58193ddd859ffc1dbd8ea4d263103}\index{String@{String}!operator=@{operator=}}
+\index{operator=@{operator=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_string_a43d58193ddd859ffc1dbd8ea4d263103} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a43d58193ddd859ffc1dbd8ea4d263103}\index{String@{String}!operator=@{operator=}}
+\index{operator=@{operator=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_string_a43d58193ddd859ffc1dbd8ea4d263103} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator= (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{other}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed}\index{String@{String}!operator=@{operator=}}
+\index{operator=@{operator=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string}{String}} \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed}\index{String@{String}!operator=@{operator=}}
+\index{operator=@{operator=}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_string_afc06e2f0bc08246c54d12cb5c2ece4ed} 
+\doxymbox{\hyperlink{class_string}{String}} \& doctest::\+\+String::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string}{String}} \&\&}]{other}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [noexcept]}}
+
+\Hypertarget{class_string_a538ea195bcaba01af86d3492ca32ec5a}\index{String@{String}!operator\+[]\+@{operator[]}}
+\index{operator\+[]\+@{operator[]}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_string_a538ea195bcaba01af86d3492ca32ec5a} 
+char \& doctest::\+\+String::\+operator\+[$\,$]\+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{i}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a538ea195bcaba01af86d3492ca32ec5a}\index{String@{String}!operator\+[]\+@{operator[]}}
+\index{operator\+[]\+@{operator[]}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_string_a538ea195bcaba01af86d3492ca32ec5a} 
+char \& doctest::\+\+String::\+operator\+[$\,$]\+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{i}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_string_a15633c5d68057a07bccdadadd6acae05}\index{String@{String}!operator\+[]\+@{operator[]}}
+\index{operator\+[]\+@{operator[]}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_string_a15633c5d68057a07bccdadadd6acae05} 
+char doctest::\+\+String::\+operator\+[$\,$]\+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{i}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a15633c5d68057a07bccdadadd6acae05}\index{String@{String}!operator\+[]\+@{operator[]}}
+\index{operator\+[]\+@{operator[]}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator[]()}{operator[]()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_string_a15633c5d68057a07bccdadadd6acae05} 
+char doctest::\+\+String::\+operator\+[$\,$]\+ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{i}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_acbd651a872aa8b1e5c31951a9fc21b98}\index{String@{String}!rfind@{rfind}}
+\index{rfind@{rfind}!String@{String}}
+\doxysubsubsection{\texorpdfstring{rfind()}{rfind()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_acbd651a872aa8b1e5c31951a9fc21b98} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::\+size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_acbd651a872aa8b1e5c31951a9fc21b98}{doctest::\+\+String::\+rfind}} (\begin{DoxyParamCaption}\item[{char}]{ch}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a6e22f4f3820de5ffdf82e0acc6646759}\index{String@{String}!rfind@{rfind}}
+\index{rfind@{rfind}!String@{String}}
+\doxysubsubsection{\texorpdfstring{rfind()}{rfind()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_a6e22f4f3820de5ffdf82e0acc6646759} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_acbd651a872aa8b1e5c31951a9fc21b98}{doctest::\+\+String::\+rfind}} (\begin{DoxyParamCaption}\item[{char}]{ch}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_ab4008e0f2ae99e105f9bc36fb3139ac5}\index{String@{String}!size@{size}}
+\index{size@{size}!String@{String}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_ab4008e0f2ae99e105f9bc36fb3139ac5} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::\+size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{doctest::\+\+String::\+size}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_acc9888303b7330a8dc78d3d79eadcf7c}\index{String@{String}!size@{size}}
+\index{size@{size}!String@{String}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_acc9888303b7330a8dc78d3d79eadcf7c} 
+\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{doctest::\+\+String::\+size}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_string_a6fd53b95d33900d8a38a3a33c43c928e}\index{String@{String}!substr@{substr}}
+\index{substr@{substr}!String@{String}}
+\doxysubsubsection{\texorpdfstring{substr()}{substr()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{class_string_a6fd53b95d33900d8a38a3a33c43c928e} 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{classdoctest_1_1_string_a6fd53b95d33900d8a38a3a33c43c928e}{doctest::\+\+String::\+substr}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{cnt}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) \&\&}
+
+\Hypertarget{class_string_a6fd53b95d33900d8a38a3a33c43c928e}\index{String@{String}!substr@{substr}}
+\index{substr@{substr}!String@{String}}
+\doxysubsubsection{\texorpdfstring{substr()}{substr()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{class_string_a6fd53b95d33900d8a38a3a33c43c928e} 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{classdoctest_1_1_string_a6fd53b95d33900d8a38a3a33c43c928e}{doctest::\+\+String::\+substr}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{cnt}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) \&\&}
+
+\Hypertarget{class_string_ace5bc90d48d52944412addef185de9a6}\index{String@{String}!substr@{substr}}
+\index{substr@{substr}!String@{String}}
+\doxysubsubsection{\texorpdfstring{substr()}{substr()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{class_string_ace5bc90d48d52944412addef185de9a6} 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{classdoctest_1_1_string_a6fd53b95d33900d8a38a3a33c43c928e}{doctest::\+\+String::\+substr}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{cnt}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) const \&}
+
+\Hypertarget{class_string_ace5bc90d48d52944412addef185de9a6}\index{String@{String}!substr@{substr}}
+\index{substr@{substr}!String@{String}}
+\doxysubsubsection{\texorpdfstring{substr()}{substr()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{class_string_ace5bc90d48d52944412addef185de9a6} 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{classdoctest_1_1_string_a6fd53b95d33900d8a38a3a33c43c928e}{doctest::\+\+String::\+substr}} (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{pos}{, }\item[{\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}}]{cnt}{ = {\ttfamily \doxymbox{\hyperlink{class_string_a054312c2fba6fcb19af924822dd2e682}{npos}}}}\end{DoxyParamCaption}) const \&}
+
+
+
+\label{class_string_doc-related-members}
+\Hypertarget{class_string_doc-related-members}
+\doxysubsection{Друзья класса и относящимся к классу обозначения}
+\Hypertarget{class_string_a782c199b9e7c3bdf94579410c8a82fc3}\index{String@{String}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_string_a782c199b9e7c3bdf94579410c8a82fc3} 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&}]{s}{, }\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+\Hypertarget{class_string_a782c199b9e7c3bdf94579410c8a82fc3}\index{String@{String}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!String@{String}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$}{operator<<}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_string_a782c199b9e7c3bdf94579410c8a82fc3} 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&}]{s}{, }\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\label{class_string_doc-variable-members}
+\Hypertarget{class_string_doc-variable-members}
+\doxysubsection{Данные класса}
+\Hypertarget{class_string_a7e031ced488588936a540eba26facf67}\index{String@{String}!buf@{buf}}
+\index{buf@{buf}!String@{String}}
+\doxysubsubsection{\texorpdfstring{buf}{buf}}
+{\footnotesize\ttfamily \label{class_string_a7e031ced488588936a540eba26facf67} 
+char \doxymbox{\hyperlink{classdoctest_1_1_string_a7e031ced488588936a540eba26facf67}{doctest::\+\+String::\+buf}}\+[len]\+}
+
+\Hypertarget{class_string_a5c77ed634a1b81aea739a73fb01d986a}\index{String@{String}!data@{data}}
+\index{data@{data}!String@{String}}
+\doxysubsubsection{\texorpdfstring{data}{data}}
+{\footnotesize\ttfamily \label{class_string_a5c77ed634a1b81aea739a73fb01d986a} 
+view \doxymbox{\hyperlink{classdoctest_1_1_string_a5c77ed634a1b81aea739a73fb01d986a}{doctest::\+\+String::\+data}}}
+
+\Hypertarget{class_string_a054312c2fba6fcb19af924822dd2e682}\index{String@{String}!npos@{npos}}
+\index{npos@{npos}!String@{String}}
+\doxysubsubsection{\texorpdfstring{npos}{npos}}
+{\footnotesize\ttfamily \label{class_string_a054312c2fba6fcb19af924822dd2e682} 
+\doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\+\_\+\+CONSTEXPR}} \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}} \doxymbox{\hyperlink{classdoctest_1_1_string_a054312c2fba6fcb19af924822dd2e682}{doctest::\+\+String::\+npos}} = static\+\_\+cast$<$\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{size\+\_\+type}}$>$(-\/1)\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Объявления и описания членов классов находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+\doxymbox{\hyperlink{doctest_8h}{doctest.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+\doxymbox{\hyperlink{string_8h}{string.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+\doxymbox{\hyperlink{string_8cpp}{string.\+cpp}}\end{DoxyCompactItemize}

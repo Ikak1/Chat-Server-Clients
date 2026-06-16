@@ -1,0 +1,199 @@
+\doxysection{Структура doctest::\+detail::\+Result\+Builder}
+\hypertarget{structdoctest_1_1detail_1_1_result_builder}{}\label{structdoctest_1_1detail_1_1_result_builder}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+
+
+{\ttfamily \+\#include $<$doctest.\+h$>$}
+
+Граф наследования:\+doctest::\+detail::\+Result\+Builder:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{structdoctest_1_1detail_1_1_result_builder}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680}{Result\+Builder}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type="{}"{}, const \doxymbox{\hyperlink{class_string}{String}} \&exception\+\_\+string="{}"{})
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3}{Result\+Builder}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type, const \doxymbox{\hyperlink{class_contains}{Contains}} \&exception\+\_\+string)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23}{set\+Result}} (const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{Result}} \&res)
+\item 
+{\footnotesize template$<$int comparison, typename L, typename R$>$ }\\\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85}{binary\+\_\+assert}} (const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L) lhs, const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(R) rhs)
+\item 
+{\footnotesize template$<$typename L$>$ }\\\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a}{unary\+\_\+assert}} (const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L) val)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3}{translate\+Exception}} ()
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085}{log}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213}{react}} () const
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680}{Result\+Builder}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type="{}"{}, const \doxymbox{\hyperlink{class_string}{String}} \&exception\+\_\+string="{}"{})
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3}{Result\+Builder}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type, const \doxymbox{\hyperlink{class_contains}{Contains}} \&exception\+\_\+string)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23}{set\+Result}} (const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{Result}} \&res)
+\item 
+{\footnotesize template$<$int comparison, typename L, typename R$>$ }\\\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85}{binary\+\_\+assert}} (const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L) lhs, const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(R) rhs)
+\item 
+{\footnotesize template$<$typename L$>$ }\\\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a}{unary\+\_\+assert}} (const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L) val)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3}{translate\+Exception}} ()
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085}{log}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213}{react}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Открытые члены унаследованные от \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{doctest::\+\+Assert\+Data}}}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1_assert_data_ae1f9906888c2dd06b6291ab196f5074e}{Assert\+Data}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type, const \doxymbox{\hyperlink{classdoctest_1_1_assert_data_1_1_string_contains}{String\+Contains}} \&exception\+\_\+string)
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1_assert_data_ae1f9906888c2dd06b6291ab196f5074e}{Assert\+Data}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}expr, const char \texorpdfstring{$\ast$}{*}exception\+\_\+type, const \doxymbox{\hyperlink{classdoctest_1_1_assert_data_1_1_string_contains}{String\+Contains}} \&exception\+\_\+string)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Дополнительные унаследованные члены}
+\doxysubsection*{Открытые атрибуты унаследованные от \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{doctest::\+\+Assert\+Data}}}
+\begin{DoxyCompactItemize}
+\item 
+const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a2b39295fb9433efc497b8f8f458ef29a}{m\+\_\+test\+\_\+case}}
+\item 
+\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a0b3b2866b13ba048c0beea51bd798749}{m\+\_\+at}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a3b37fb8a1e89f3d3f71c6157d32468dd}{m\+\_\+file}}
+\item 
+int \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a1142f5fb5d171964b7677a9d23f81548}{m\+\_\+line}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a119de0a0e3da5e1b15a9ede3f69813b3}{m\+\_\+expr}}
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1_assert_data_ac9ddaf3e6532fdadba3c1f74eb931d4a}{m\+\_\+failed}}
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a3e9d4c7eeff7c4fe310b0597bf7027b8}{m\+\_\+threw}}
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a1fdbef933ef26c0bc174f9ec716924cd}{m\+\_\+exception}}
+\item 
+\doxymbox{\hyperlink{class_string}{String}} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a1c6b5804b7dd4d8ba70126cb598f30bd}{m\+\_\+decomp}}
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1_assert_data_ace744d365532d299052c8a80a63f7079}{m\+\_\+threw\+\_\+as}}
+\item 
+const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a0144e1530ce95c559d5455826dd5429c}{m\+\_\+exception\+\_\+type}}
+\item 
+class \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} \doxymbox{\hyperlink{classdoctest_1_1_assert_data_1_1_string_contains}{doctest::\+\+Assert\+Data::\+\+String\+Contains}} \doxymbox{\hyperlink{structdoctest_1_1_assert_data_a86c189116f12eccc2d3362ec6d8862f4}{m\+\_\+exception\+\_\+string}}
+\end{DoxyCompactItemize}
+
+
+\label{structdoctest_1_1detail_1_1_result_builder_doc-constructors}
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!ResultBuilder@{ResultBuilder}}
+\index{ResultBuilder@{ResultBuilder}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{ResultBuilder()}{ResultBuilder()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680} 
+doctest::\+detail::\+\+Result\+Builder::\+\+Result\+Builder (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{expr}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{exception\+\_\+type}{ = {\ttfamily "{}"{}}, }\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{exception\+\_\+string}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!ResultBuilder@{ResultBuilder}}
+\index{ResultBuilder@{ResultBuilder}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{ResultBuilder()}{ResultBuilder()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3} 
+doctest::\+detail::\+\+Result\+Builder::\+\+Result\+Builder (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{expr}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{exception\+\_\+type}{, }\item[{const \doxymbox{\hyperlink{class_contains}{Contains}} \&}]{exception\+\_\+string}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!ResultBuilder@{ResultBuilder}}
+\index{ResultBuilder@{ResultBuilder}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{ResultBuilder()}{ResultBuilder()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a135e00690002d376f3d050700a635680} 
+doctest::\+detail::\+\+Result\+Builder::\+\+Result\+Builder (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{expr}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{exception\+\_\+type}{ = {\ttfamily "{}"{}}, }\item[{const \doxymbox{\hyperlink{class_string}{String}} \&}]{exception\+\_\+string}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!ResultBuilder@{ResultBuilder}}
+\index{ResultBuilder@{ResultBuilder}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{ResultBuilder()}{ResultBuilder()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_ab55660e3aaa5d8fccbe19360f65bb1f3} 
+doctest::\+detail::\+\+Result\+Builder::\+\+Result\+Builder (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{expr}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{exception\+\_\+type}{, }\item[{const \doxymbox{\hyperlink{class_contains}{Contains}} \&}]{exception\+\_\+string}{}\end{DoxyParamCaption})}
+
+
+
+\label{structdoctest_1_1detail_1_1_result_builder_doc-func-members}
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!binary\_assert@{binary\_assert}}
+\index{binary\_assert@{binary\_assert}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{binary\_assert()}{binary\_assert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85} 
+template$<$int comparison, typename L, typename R$>$ \\
+\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool doctest::\+detail::\+\+Result\+Builder::\+binary\+\_\+assert (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L)}]{lhs}{, }\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(R)}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!binary\_assert@{binary\_assert}}
+\index{binary\_assert@{binary\_assert}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{binary\_assert()}{binary\_assert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_aa920a0617a26939d7adcd1ba2dec0e85} 
+template$<$int comparison, typename L, typename R$>$ \\
+\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool doctest::\+detail::\+\+Result\+Builder::\+binary\+\_\+assert (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L)}]{lhs}{, }\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(R)}]{rhs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!log@{log}}
+\index{log@{log}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{log()}{log()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085} 
+bool doctest::\+detail::\+\+Result\+Builder::\+log (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!log@{log}}
+\index{log@{log}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{log()}{log()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a2af75dd1d8db8d3aa949d78025854085} 
+bool doctest::\+detail::\+\+Result\+Builder::\+log (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!react@{react}}
+\index{react@{react}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{react()}{react()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213} 
+void doctest::\+detail::\+\+Result\+Builder::\+react (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!react@{react}}
+\index{react@{react}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{react()}{react()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a03686f862471728c2980d72e02980213} 
+void doctest::\+detail::\+\+Result\+Builder::\+react (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!setResult@{setResult}}
+\index{setResult@{setResult}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{setResult()}{setResult()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23} 
+void doctest::\+detail::\+\+Result\+Builder::\+set\+Result (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{Result}} \&}]{res}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!setResult@{setResult}}
+\index{setResult@{setResult}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{setResult()}{setResult()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a86c0ca727fead43263de4a7e9a59ad23} 
+void doctest::\+detail::\+\+Result\+Builder::\+set\+Result (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{Result}} \&}]{res}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!translateException@{translateException}}
+\index{translateException@{translateException}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{translateException()}{translateException()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3} 
+void doctest::\+detail::\+\+Result\+Builder::\+translate\+Exception (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!translateException@{translateException}}
+\index{translateException@{translateException}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{translateException()}{translateException()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a5eece6aa3b1a2cb366cf5a0cc6c854a3} 
+void doctest::\+detail::\+\+Result\+Builder::\+translate\+Exception (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!unary\_assert@{unary\_assert}}
+\index{unary\_assert@{unary\_assert}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{unary\_assert()}{unary\_assert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a} 
+template$<$typename L$>$ \\
+\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool doctest::\+detail::\+\+Result\+Builder::\+unary\+\_\+assert (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L)}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a}\index{doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}!unary\_assert@{unary\_assert}}
+\index{unary\_assert@{unary\_assert}!doctest::detail::ResultBuilder@{doctest::detail::ResultBuilder}}
+\doxysubsubsection{\texorpdfstring{unary\_assert()}{unary\_assert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1detail_1_1_result_builder_a63a2a19638f4a761c70abd5563e2d23a} 
+template$<$typename L$>$ \\
+\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\+\_\+\+NOINLINE}} bool doctest::\+detail::\+\+Result\+Builder::\+unary\+\_\+assert (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\+\_\+\+REF\+\_\+\+WRAP}}(L)}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Объявления и описания членов структур находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+\doxymbox{\hyperlink{doctest_8h}{doctest.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+assert/\+\doxymbox{\hyperlink{result_8h}{result.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+assert/\+\doxymbox{\hyperlink{result_8cpp}{result.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,219 @@
+\chapter{Parameterized test cases }
+\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests}{}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests}\index{Parameterized test cases@{Parameterized test cases}}
+\label{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md162}%
+\Hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md162}%
+
+
+Test cases can be parameterized easily by type and by value.\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md163}{}\doxysection{\texorpdfstring{Value-\/parameterized test cases}{Value-\/parameterized test cases}}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md163}
+Value-\/parameterized tests are supported via the {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} macro in {\ttfamily \doxylink{doctest_8h}{doctest/\+doctest.\+h}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8bc255ff55721571e878568d2b5dcb35}{TEST\_CASE}}(\textcolor{stringliteral}{"{}example"{}})\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{auto}\ x\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(1,\ 2,\ 3);\ \ \textcolor{comment}{//\ runs\ 3\ times:\ x=1,\ x=2,\ x=3}}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(x\ >\ 0);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+Each additional {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} call adds a dimension. The last {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} in source order cycles fastest (innermost loop):\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8bc255ff55721571e878568d2b5dcb35}{TEST\_CASE}}(\textcolor{stringliteral}{"{}cartesian\ product"{}})\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{auto}\ x\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(1,\ 2);\ \ \ \ \ \ \ \ \textcolor{comment}{//\ outer\ -\/\ 2\ values}}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{auto}\ y\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(10,\ 20,\ 30);\ \ \textcolor{comment}{//\ inner\ -\/\ 3\ values}}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ 6\ runs:\ (1,10),(1,20),(1,30),(2,10),(2,20),(2,30)}}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(x\ *\ y\ >\ 0);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+{\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} is generator-\/outer:\+ each generator combination runs through all subcase paths before the generator advances.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8bc255ff55721571e878568d2b5dcb35}{TEST\_CASE}}(\textcolor{stringliteral}{"{}generator\ +\ subcases"{}})\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{auto}\ x\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(1,\ 2);}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}positive"{}})\ \{\ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(x\ >\ 0);\ \}}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}nonzero"{}})\ \ \{\ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(x\ !=\ 0);\ \}}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ 4\ runs:\ (x=1,positive),(x=1,nonzero),(x=2,positive),(x=2,nonzero)}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+The value type is deduced from the first argument. All subsequent arguments are implicitly converted to that type. Use an explicit cast on the first argument to control the type:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ x\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(1.0,\ 2,\ 3);\ \ \ \ \textcolor{comment}{//\ double\ -\/\ 2\ and\ 3\ are\ implicit\ cast\ to\ double}}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ s\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(\textcolor{stringliteral}{"{}foo"{}},\ \textcolor{stringliteral}{"{}bar"{}});\ \textcolor{comment}{//\ const\ char*}}
+
+\end{DoxyCode}
+
+
+User-\/defined types work as long as they are copyable:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{struct\ }Point\ \{\ \textcolor{keywordtype}{int}\ x,\ y;\ \};}
+\DoxyCodeLine{Point\ p1\{1,\ 2\},\ p2\{3,\ 4\};}
+\DoxyCodeLine{\textcolor{keyword}{auto}\ \doxymbox{\hyperlink{namespacerange__based__execution_a3cbfb4cb2a4db7e87bfaf712902acfa7}{p}}\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(p1,\ p2);}
+
+\end{DoxyCode}
+
+
+{\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} may appear inside control flow whose shape is determined by earlier traversal choices on the current path (for example, an outer {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} or {\ttfamily \doxylink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}). 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ i\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(1,\ 2);}
+\DoxyCodeLine{\textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ i;\ ++j)\ \{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(std::to\_string(j).c\_str())\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ k\ =\ \doxymbox{\hyperlink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}}(10\ -\/\ i\ -\/\ j,\ 20\ -\/\ i\ -\/\ j);}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(((i\ +\ j\ +\ k)\ \%\ 10)\ ==\ 0);}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+When using {\ttfamily \doxylink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} inside a loop, each iteration must have a distinct name. A loop such as:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ 3;\ ++j)\ \{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\textcolor{stringliteral}{"{}fixed\ name"{}})\ \{\ \textcolor{comment}{/*\ ...\ */}\ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+is unsupported because each iteration reuses the same subcase identity at the same source location and this leads to unpredictable (but deterministic) behavior.
+
+If the name varies per iteration, the discovered loop subcases behave as siblings at that nesting depth:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ 3;\ ++j)\ \{}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}}(\doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{doctest::toString}}(j))\ \{\ \textcolor{comment}{/*\ ...\ */}\ \}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+This behaves the same as replacing the loop with a {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} over those sibling choices. As with {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} in control flow generally, this relies on the loop shape being stable across reruns and determined only by earlier traversal choices on the current path.
+
+Constraints:\+
+
+
+\begin{DoxyItemize}
+\item All arguments must be implicitly convertible to the type of the first argument.
+\item {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} must not appear inside control flow that varies between reruns independently of {\ttfamily \doxylink{doctest_8h_a4147381e5cb6f68c1a315a852c63bf70}{SUBCASE}} or earlier {\ttfamily \doxylink{doctest_8h_a4941c6427cfa36ee7c52d734e460f9df}{GENERATE}} choices (for example, mutable external state, randomness, or time-\/dependent conditions).
+\end{DoxyItemize}
+
+See \href{../../examples/all_features/generators.cpp}{\texttt{{\ttfamily examples/\+all\+\_\+features/\+generators.\+cpp}}}.\hypertarget{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md164}{}\doxysection{\texorpdfstring{Templated test cases -\/ parameterized by type}{Templated test cases -\/ parameterized by type}}\label{md_build_2__deps_2doctest-src_2doc_2markdown_2parameterized-tests_autotoc_md164}
+Suppose you have multiple implementations of the same interface and want to make sure that all of them satisfy some common requirements. Or, you may have defined several types that are supposed to conform to the same "{}concept"{} and you want to verify it. In both cases, you want the same test logic repeated for different types.
+
+While you can write one {\ttfamily \doxylink{doctest_8h_a8bc255ff55721571e878568d2b5dcb35}{TEST\+\_\+\+CASE}} for each type you want to test (and you may even factor the test logic into a function template that you invoke from the test case), it\textquotesingle{}s tedious and doesn\textquotesingle{}t scale:\+ if you want {\ttfamily M} tests over {\ttfamily \doxylink{namespace_n}{N}} types, you\textquotesingle{}ll end up writing {\ttfamily M \texorpdfstring{$\ast$}{*} \doxylink{namespace_n}{N}} tests.
+
+Templated tests allow you to repeat the same test logic over a list of types. You only need to write the test logic once.
+
+There are 2 ways to do it:\+
+
+
+\begin{DoxyItemize}
+\item directly pass the list of types to the templated test case
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8ab7703bbaae3e25e7e5f5eb9fbe3642}{TEST\_CASE\_TEMPLATE}}(\textcolor{stringliteral}{"{}signed\ integers\ stuff"{}},\ T,\ \textcolor{keywordtype}{char},\ \textcolor{keywordtype}{short},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int})\ \{}
+\DoxyCodeLine{\ \ \ \ T\ var\ =\ T();}
+\DoxyCodeLine{\ \ \ \ -\/-\/var;}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(var\ ==\ -\/1);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+\item define the templated test case with a specific unique name (identifier) for later instantiation
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a39cb44ec5ab4ae7457e06cc734b57286}{TEST\_CASE\_TEMPLATE\_DEFINE}}(\textcolor{stringliteral}{"{}signed\ integer\ stuff"{}},\ T,\ test\_id)\ \{}
+\DoxyCodeLine{\ \ \ \ T\ var\ =\ T();}
+\DoxyCodeLine{\ \ \ \ -\/-\/var;}
+\DoxyCodeLine{\ \ \ \ \doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(var\ ==\ -\/1);}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a6d6b09ad857bf02d03049faf3235ed55}{TEST\_CASE\_TEMPLATE\_INVOKE}}(test\_id,\ \textcolor{keywordtype}{char},\ \textcolor{keywordtype}{short},\ \textcolor{keywordtype}{int},\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{int});}
+\DoxyCodeLine{}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a19d32dc25683908b43c4503dc6698a87}{TEST\_CASE\_TEMPLATE\_APPLY}}(test\_id,\ \doxymbox{\hyperlink{classstd_1_1tuple}{std::tuple<float,\ double>}});}
+
+\end{DoxyCode}
+ If you are designing an interface or concept, you can define a suite of type-\/parameterized tests to verify properties that any valid implementation of the interface/\+concept should have. Then, the author of each implementation can just instantiate the test suite with their type to verify that it conforms to the requirements, without having to write similar tests repeatedly.
+\end{DoxyItemize}
+
+A test case named {\ttfamily signed integers stuff} instantiated for type {\ttfamily int} will yield the following test case name:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{signed\ integers\ stuff<int>}
+
+\end{DoxyCode}
+
+
+By default all primitive types (fundamental -\/ {\ttfamily int}, {\ttfamily bool}, {\ttfamily float}...) have stringification provided by the library. For all other types the user will have to use the {\ttfamily \doxylink{doctest_8h_a8245b61f7381307d76a1472436d35ebe}{TYPE\+\_\+\+TO\+\_\+\+STRING(type)}} macro -\/ like this:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8245b61f7381307d76a1472436d35ebe}{TYPE\_TO\_STRING}}(std::vector<int>);}
+
+\end{DoxyCode}
+
+
+The {\ttfamily \doxylink{doctest_8h_a8245b61f7381307d76a1472436d35ebe}{TYPE\+\_\+\+TO\+\_\+\+STRING}} macro has an effect only in the current source file and thus needs to be used in some header if the same type will be used in separate source files for templated test cases.
+
+Other testing frameworks use the header {\ttfamily \texorpdfstring{$<$}{<}typeinfo\texorpdfstring{$>$}{>}} in addition to demangling to get the string for types automatically but doctest cannot afford to include any header in its forward declaration part (the public one) of the header -\/ so the user has to teach the framework for each type. This is done to achieve \doxysectlink{md_build_2__deps_2doctest-src_2doc_2markdown_2benchmarks}{maximal compile time performance}{0}.
+
+Some notes:\+
+
+
+\begin{DoxyItemize}
+\item types are NOT filtered for uniqueness -\/ the same templated test case can be instantiated multiple times for the same type -\/ preventing that is left up to the user
+\item you don\textquotesingle{}t need to provide stringification for every type as that plays a role only in the test case name -\/ the default is {\ttfamily \texorpdfstring{$<$}{<}\texorpdfstring{$>$}{>}} -\/ the tests will still work and be distinct
+\item if you need parameterization on more than 1 type you can package multiple types in a single one like this:\+
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ first,\ \textcolor{keyword}{typename}\ second>}
+\DoxyCodeLine{\textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_type_pair}{TypePair}}\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{typedef}\ first\ \doxymbox{\hyperlink{struct_type_pair_a992ddacb9c5bcf6bce380a3c2e96832a}{A}};}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{typedef}\ second\ \doxymbox{\hyperlink{struct_type_pair_a91c3db1aa16650c80fd26610a0a04982}{B}};}
+\DoxyCodeLine{\};}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#define\ pairs\ TypePair<int,\ char>,\ TypePair<char,\ int>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a8ab7703bbaae3e25e7e5f5eb9fbe3642}{TEST\_CASE\_TEMPLATE}}(\textcolor{stringliteral}{"{}multiple\ types"{}},\ T,\ pairs)\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ T::A\ T1;}
+\DoxyCodeLine{\ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{typename}\ T::B\ T2;}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ use\ T1\ and\ T2\ types}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+
+
+
+\begin{DoxyItemize}
+\item Check out the \href{../../examples/all_features/templated_test_cases.cpp}{\texttt{{\bfseries{example}}}} which shows how all of these are used.
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+
+
+\href{readme.md\#reference}{\texttt{Home}}
+

@@ -1,0 +1,418 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/examples/all_features/stringification.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('stringification_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл stringification.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;<a class="el" href="doctest_8h_source.html">doctest/doctest.h</a>&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &quot;<a class="el" href="header_8h_source.html">header.h</a>&quot;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;list&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:N_3A_3AA" id="r_N_3A_3AA"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_n_1_1_a.html">N::A</a></td></tr>
+<tr class="memitem:N_3A_3AB" id="r_N_3A_3AB"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_n_1_1_b.html">N::B</a></td></tr>
+<tr class="memitem:N_3A_3AC" id="r_N_3A_3AC"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_n_1_1_c.html">N::C</a></td></tr>
+<tr class="memitem:doctest_3A_3AStringMaker_3C_20std_3A_3Alist_3C_20T_20_3E_20_3E" id="r_doctest_3A_3AStringMaker_3C_20std_3A_3Alist_3C_20T_20_3E_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_string_maker_3_01std_1_1list_3_01_t_01_4_01_4.html">doctest::StringMaker&lt; std::list&lt; T &gt; &gt;</a></td></tr>
+<tr class="memitem:MyType_3C_20T_2C_20K_20_3E" id="r_MyType_3C_20T_2C_20K_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_my_type.html">MyType&lt; T, K &gt;</a></td></tr>
+<tr class="memitem:MyTypeInherited_3C_20T_20_3E" id="r_MyTypeInherited_3C_20T_20_3E"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_my_type_inherited.html">MyTypeInherited&lt; T &gt;</a></td></tr>
+<tr class="memitem:Bar_3A_3AFoo" id="r_Bar_3A_3AFoo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_bar_1_1_foo.html">Bar::Foo</a></td></tr>
+<tr class="memitem:Bar_3A_3AMyOtherType" id="r_Bar_3A_3AMyOtherType"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_bar_1_1_my_other_type.html">Bar::MyOtherType</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:N" id="r_N"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_n.html">N</a></td></tr>
+<tr class="memitem:std" id="r_std"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacestd.html">std</a></td></tr>
+<tr class="memitem:doctest" id="r_doctest"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html">doctest</a></td></tr>
+<tr class="memitem:Bar" id="r_Bar"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespace_bar.html">Bar</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a2acdc4aa0f128c9b2788707db3e6935e" id="r_a2acdc4aa0f128c9b2788707db3e6935e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2acdc4aa0f128c9b2788707db3e6935e">MOVE</a>&#160;&#160;&#160;std::move</td></tr>
+<tr class="memitem:abeaeba4cdc724ae205a847a2ebfda0d2" id="r_abeaeba4cdc724ae205a847a2ebfda0d2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abeaeba4cdc724ae205a847a2ebfda0d2">CHECK_NOT_DEFAULT_STR</a>(var)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:aa621f6f849ec2327dabfc4392fd59a70" id="r_aa621f6f849ec2327dabfc4392fd59a70"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#aa621f6f849ec2327dabfc4392fd59a70">Foo</a> </td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:ab7f7193b4d4c7d9637654176043d3fe6" id="r_ab7f7193b4d4c7d9637654176043d3fe6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab7f7193b4d4c7d9637654176043d3fe6">TEST_CASE</a> (&quot;operator&lt;&lt;&quot;)</td></tr>
+<tr class="memitem:ac8a97062cf1ee8926569324eadb93ac4" id="r_ac8a97062cf1ee8926569324eadb93ac4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac8a97062cf1ee8926569324eadb93ac4">TEST_CASE</a> (&quot;no headers&quot;)</td></tr>
+<tr class="memitem:a4f759b8f7d019aba865c741ed5df68dc" id="r_a4f759b8f7d019aba865c741ed5df68dc"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a4f759b8f7d019aba865c741ed5df68dc template"><td class="memItemLeft"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">ostream</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="namespacestd.html#a4f759b8f7d019aba865c741ed5df68dc">std::operator&lt;&lt;</a> (<a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">ostream</a> &amp;stream, const vector&lt; T &gt; &amp;in)</td></tr>
+<tr class="memitem:a1f781ff7a0bf5be5472c21f819671121" id="r_a1f781ff7a0bf5be5472c21f819671121"><td class="memTemplParams" colspan="2">template&lt;typename T, typename K&gt; </td></tr>
+<tr class="memitem:a1f781ff7a0bf5be5472c21f819671121 template"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1f781ff7a0bf5be5472c21f819671121">operator==</a> (const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;lhs, const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;rhs)</td></tr>
+<tr class="memitem:a9e947501f968e72964f20080e5099723" id="r_a9e947501f968e72964f20080e5099723"><td class="memTemplParams" colspan="2">template&lt;typename T, typename K&gt; </td></tr>
+<tr class="memitem:a9e947501f968e72964f20080e5099723 template"><td class="memItemLeft"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a9e947501f968e72964f20080e5099723">operator&lt;&lt;</a> (<a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;stream, const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;in)</td></tr>
+<tr class="memitem:afaaac24a49a90d14978aceb5d1212451" id="r_afaaac24a49a90d14978aceb5d1212451"><td class="memItemLeft"><a class="el" href="classdoctest_1_1_string.html">doctest::String</a>&#160;</td><td class="memItemRight"><a class="el" href="namespace_bar.html#afaaac24a49a90d14978aceb5d1212451">Bar::toString</a> (const <a class="el" href="struct_bar_1_1_foo.html">Foo</a> &amp;)</td></tr>
+<tr class="memitem:a69b6b7aa4d2fa9bf7f2f368f079e46e8" id="r_a69b6b7aa4d2fa9bf7f2f368f079e46e8"><td class="memTemplParams" colspan="2">template&lt;class OStream&gt; </td></tr>
+<tr class="memitem:a69b6b7aa4d2fa9bf7f2f368f079e46e8 template"><td class="memItemLeft">OStream &amp;&#160;</td><td class="memItemRight"><a class="el" href="namespace_bar.html#a69b6b7aa4d2fa9bf7f2f368f079e46e8">Bar::operator&lt;&lt;</a> (OStream &amp;stream, const <a class="el" href="struct_bar_1_1_my_other_type.html">MyOtherType</a> &amp;in)</td></tr>
+<tr class="memitem:ac49781eb2fe15b0a1820ba0e3ef1558e" id="r_ac49781eb2fe15b0a1820ba0e3ef1558e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac49781eb2fe15b0a1820ba0e3ef1558e">REGISTER_EXCEPTION_TRANSLATOR</a> (<a class="el" href="struct_my_type_inherited.html">MyTypeInherited</a>&lt; int &gt; &amp;ex)</td></tr>
+<tr class="memitem:a26a9fbf928bf7887fb023d7f7ca1e5d5" id="r_a26a9fbf928bf7887fb023d7f7ca1e5d5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a26a9fbf928bf7887fb023d7f7ca1e5d5">TEST_CASE</a> (&quot;all asserts should fail and show how the objects get stringified&quot;)</td></tr>
+<tr class="memitem:a59e8cda39bc152624b5ef0099060d9f6" id="r_a59e8cda39bc152624b5ef0099060d9f6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59e8cda39bc152624b5ef0099060d9f6">TEST_CASE</a> (&quot;a <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a> case that registers an exception translator for int and then throws one&quot;)</td></tr>
+<tr class="memitem:a570b5ac76d01ac55c9c255d67f3defe8" id="r_a570b5ac76d01ac55c9c255d67f3defe8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a570b5ac76d01ac55c9c255d67f3defe8">TEST_CASE</a> (&quot;pointer comparisons&quot;)</td></tr>
+<tr class="memitem:a87313e3745c4de13fed5fe76546dd04d" id="r_a87313e3745c4de13fed5fe76546dd04d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a87313e3745c4de13fed5fe76546dd04d">TEST_CASE</a> (&quot;enum with operator&lt;&lt;&quot;)</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Макросы</h2>
+<a id="abeaeba4cdc724ae205a847a2ebfda0d2" name="abeaeba4cdc724ae205a847a2ebfda0d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeaeba4cdc724ae205a847a2ebfda0d2">&#9670;&#160;</a></span>CHECK_NOT_DEFAULT_STR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CHECK_NOT_DEFAULT_STR</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>var</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line"><a class="code hl_define" href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a>(toString(var) != <span class="stringliteral">&quot;{?}&quot;</span>)</div>
+<div class="ttc" id="adoctest_8h_html_a836cca6b6ed3a1706353f6d1bca0935f"><div class="ttname"><a href="doctest_8h.html#a836cca6b6ed3a1706353f6d1bca0935f">CHECK</a></div><div class="ttdeci">#define CHECK(...)</div><div class="ttdef"><b>Определения</b> doctest.h:3781</div></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a2acdc4aa0f128c9b2788707db3e6935e" name="a2acdc4aa0f128c9b2788707db3e6935e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2acdc4aa0f128c9b2788707db3e6935e">&#9670;&#160;</a></span>MOVE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MOVE&#160;&#160;&#160;std::move</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="aa621f6f849ec2327dabfc4392fd59a70" name="aa621f6f849ec2327dabfc4392fd59a70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa621f6f849ec2327dabfc4392fd59a70">&#9670;&#160;</a></span>Foo</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#aa621f6f849ec2327dabfc4392fd59a70">Foo</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="a9e947501f968e72964f20080e5099723" name="a9e947501f968e72964f20080e5099723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e947501f968e72964f20080e5099723">&#9670;&#160;</a></span>operator&lt;&lt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename K&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp; operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacestd.html#af1127a426e9584e1fc5e158ded14b7da">std::ostream</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1f781ff7a0bf5be5472c21f819671121" name="a1f781ff7a0bf5be5472c21f819671121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f781ff7a0bf5be5472c21f819671121">&#9670;&#160;</a></span>operator==()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, typename K&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>lhs</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="struct_my_type.html">MyType</a>&lt; T, K &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>rhs</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac49781eb2fe15b0a1820ba0e3ef1558e" name="ac49781eb2fe15b0a1820ba0e3ef1558e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac49781eb2fe15b0a1820ba0e3ef1558e">&#9670;&#160;</a></span>REGISTER_EXCEPTION_TRANSLATOR()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">REGISTER_EXCEPTION_TRANSLATOR </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_my_type_inherited.html">MyTypeInherited</a>&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ex</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a59e8cda39bc152624b5ef0099060d9f6" name="a59e8cda39bc152624b5ef0099060d9f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59e8cda39bc152624b5ef0099060d9f6">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[1/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;a <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a> case that registers an exception translator for int and then throws one&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a26a9fbf928bf7887fb023d7f7ca1e5d5" name="a26a9fbf928bf7887fb023d7f7ca1e5d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26a9fbf928bf7887fb023d7f7ca1e5d5">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;all asserts should fail and show how the objects get stringified&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a87313e3745c4de13fed5fe76546dd04d" name="a87313e3745c4de13fed5fe76546dd04d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87313e3745c4de13fed5fe76546dd04d">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[3/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;enum with operator&lt;&lt;&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac8a97062cf1ee8926569324eadb93ac4" name="ac8a97062cf1ee8926569324eadb93ac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a97062cf1ee8926569324eadb93ac4">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[4/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;no headers&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab7f7193b4d4c7d9637654176043d3fe6" name="ab7f7193b4d4c7d9637654176043d3fe6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f7193b4d4c7d9637654176043d3fe6">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[5/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;operator&lt;&lt;&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a570b5ac76d01ac55c9c255d67f3defe8" name="a570b5ac76d01ac55c9c255d67f3defe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a570b5ac76d01ac55c9c255d67f3defe8">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[6/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;pointer comparisons&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_5b519a8d1f6ad2560e623a56ba70dd2c.html">examples</a></li><li class="navelem"><a href="dir_211db8a2c69420f4ce572fd277c5fa9d.html">all_features</a></li><li class="navelem"><a href="stringification_8cpp.html">stringification.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

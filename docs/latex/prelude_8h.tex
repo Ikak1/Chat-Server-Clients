@@ -1,0 +1,144 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+prelude.h}
+\hypertarget{prelude_8h}{}\label{prelude_8h}\index{build/\_deps/doctest-\/src/doctest/parts/private/prelude.h@{build/\_deps/doctest-\/src/doctest/parts/private/prelude.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+doctest\+\_\+fwd.\+h"{}}\newline
+{\ttfamily \+\#include $<$ctime$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$climits$>$}\newline
+{\ttfamily \+\#include $<$new$>$}\newline
+{\ttfamily \+\#include $<$cstdio$>$}\newline
+{\ttfamily \+\#include $<$cstdlib$>$}\newline
+{\ttfamily \+\#include $<$cstring$>$}\newline
+{\ttfamily \+\#include $<$limits$>$}\newline
+{\ttfamily \+\#include $<$utility$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$iomanip$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$atomic$>$}\newline
+{\ttfamily \+\#include $<$mutex$>$}\newline
+{\ttfamily \+\#include $<$set$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \+\#include $<$exception$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$cfloat$>$}\newline
+{\ttfamily \+\#include $<$cctype$>$}\newline
+{\ttfamily \+\#include $<$cstdint$>$}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$sys/\+time.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1}{DOCTEST\+\_\+\+DECLARE\+\_\+\+MUTEX}}(name)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_ae423a042928382c76334d70b7f501c9f}{DOCTEST\+\_\+\+DECLARE\+\_\+\+STATIC\+\_\+\+MUTEX}}(name)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a32807dcba98f24c61716160bff8025c7}{DOCTEST\+\_\+\+LOCK\+\_\+\+MUTEX}}(name)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_abd165ee6474b5b75bf075842fff13a04}{STDOUT\+\_\+\+FILENO}}~fileno(stdout)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a613ab1d060fe3fb972c3b777744e7579}{DOCTEST\+\_\+\+COUNTOF}}(x)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_ad560d71151aef18edd4ca7a13e1c16ee}{DOCTEST\+\_\+\+BRANCH\+\_\+\+ON\+\_\+\+DISABLED}}(if\+\_\+disabled,  if\+\_\+not\+\_\+disabled)
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a8f3293f622cc7fbd71ddfeb73fb37340}{DOCTEST\+\_\+\+THREAD\+\_\+\+LOCAL}}~thread\+\_\+local
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a9287b3dcfc1184fca554e6e1674fee4c}{DOCTEST\+\_\+\+MULTI\+\_\+\+LANE\+\_\+\+ATOMICS\+\_\+\+THREAD\+\_\+\+LANES}}~32
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_ace932f88ae6fa26ad3862e9abb187867}{DOCTEST\+\_\+\+MULTI\+\_\+\+LANE\+\_\+\+ATOMICS\+\_\+\+CACHE\+\_\+\+LINE\+\_\+\+SIZE}}~64
+\item 
+\+\#define \doxymbox{\hyperlink{prelude_8h_a6f9f6fd57a2d5f380767593ae98a71e2}{DOCTEST\+\_\+\+CDECL}}~\+\_\+\+\_\+cdecl
+\end{DoxyCompactItemize}
+
+
+\label{prelude_8h_doc-define-members}
+\Hypertarget{prelude_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{prelude_8h_ad560d71151aef18edd4ca7a13e1c16ee}\index{prelude.h@{prelude.h}!DOCTEST\_BRANCH\_ON\_DISABLED@{DOCTEST\_BRANCH\_ON\_DISABLED}}
+\index{DOCTEST\_BRANCH\_ON\_DISABLED@{DOCTEST\_BRANCH\_ON\_DISABLED}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_BRANCH\_ON\_DISABLED}{DOCTEST\_BRANCH\_ON\_DISABLED}}
+{\footnotesize\ttfamily \label{prelude_8h_ad560d71151aef18edd4ca7a13e1c16ee} 
+\+\#define DOCTEST\+\_\+\+BRANCH\+\_\+\+ON\+\_\+\+DISABLED(\begin{DoxyParamCaption}\item[{}]{if\+\_\+disabled}{, }\item[{}]{if\+\_\+not\+\_\+disabled}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{if\_not\_disabled}
+
+\end{DoxyCode}
+\Hypertarget{prelude_8h_a6f9f6fd57a2d5f380767593ae98a71e2}\index{prelude.h@{prelude.h}!DOCTEST\_CDECL@{DOCTEST\_CDECL}}
+\index{DOCTEST\_CDECL@{DOCTEST\_CDECL}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CDECL}{DOCTEST\_CDECL}}
+{\footnotesize\ttfamily \label{prelude_8h_a6f9f6fd57a2d5f380767593ae98a71e2} 
+\+\#define DOCTEST\+\_\+\+CDECL~\+\_\+\+\_\+cdecl}
+
+\Hypertarget{prelude_8h_a613ab1d060fe3fb972c3b777744e7579}\index{prelude.h@{prelude.h}!DOCTEST\_COUNTOF@{DOCTEST\_COUNTOF}}
+\index{DOCTEST\_COUNTOF@{DOCTEST\_COUNTOF}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_COUNTOF}{DOCTEST\_COUNTOF}}
+{\footnotesize\ttfamily \label{prelude_8h_a613ab1d060fe3fb972c3b777744e7579} 
+\+\#define DOCTEST\+\_\+\+COUNTOF(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(\textcolor{keyword}{sizeof}(x)\ /\ \textcolor{keyword}{sizeof}(x[0]))}
+
+\end{DoxyCode}
+\Hypertarget{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1}\index{prelude.h@{prelude.h}!DOCTEST\_DECLARE\_MUTEX@{DOCTEST\_DECLARE\_MUTEX}}
+\index{DOCTEST\_DECLARE\_MUTEX@{DOCTEST\_DECLARE\_MUTEX}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_DECLARE\_MUTEX}{DOCTEST\_DECLARE\_MUTEX}}
+{\footnotesize\ttfamily \label{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1} 
+\+\#define DOCTEST\+\_\+\+DECLARE\+\_\+\+MUTEX(\begin{DoxyParamCaption}\item[{}]{name}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{std::mutex\ name;}
+
+\end{DoxyCode}
+\Hypertarget{prelude_8h_ae423a042928382c76334d70b7f501c9f}\index{prelude.h@{prelude.h}!DOCTEST\_DECLARE\_STATIC\_MUTEX@{DOCTEST\_DECLARE\_STATIC\_MUTEX}}
+\index{DOCTEST\_DECLARE\_STATIC\_MUTEX@{DOCTEST\_DECLARE\_STATIC\_MUTEX}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_DECLARE\_STATIC\_MUTEX}{DOCTEST\_DECLARE\_STATIC\_MUTEX}}
+{\footnotesize\ttfamily \label{prelude_8h_ae423a042928382c76334d70b7f501c9f} 
+\+\#define DOCTEST\+\_\+\+DECLARE\+\_\+\+STATIC\+\_\+\+MUTEX(\begin{DoxyParamCaption}\item[{}]{name}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{static}\ \doxymbox{\hyperlink{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1}{DOCTEST\_DECLARE\_MUTEX}}(name)}
+
+\end{DoxyCode}
+\Hypertarget{prelude_8h_a32807dcba98f24c61716160bff8025c7}\index{prelude.h@{prelude.h}!DOCTEST\_LOCK\_MUTEX@{DOCTEST\_LOCK\_MUTEX}}
+\index{DOCTEST\_LOCK\_MUTEX@{DOCTEST\_LOCK\_MUTEX}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_LOCK\_MUTEX}{DOCTEST\_LOCK\_MUTEX}}
+{\footnotesize\ttfamily \label{prelude_8h_a32807dcba98f24c61716160bff8025c7} 
+\+\#define DOCTEST\+\_\+\+LOCK\+\_\+\+MUTEX(\begin{DoxyParamCaption}\item[{}]{name}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{const}\ std::lock\_guard<std::mutex>\ \doxymbox{\hyperlink{doctest_8h_ac2799231daab4b10ca221f997ef94981}{DOCTEST\_ANONYMOUS}}(DOCTEST\_ANON\_LOCK\_)(name);}
+
+\end{DoxyCode}
+\Hypertarget{prelude_8h_ace932f88ae6fa26ad3862e9abb187867}\index{prelude.h@{prelude.h}!DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE@{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}}
+\index{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE@{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}{DOCTEST\_MULTI\_LANE\_ATOMICS\_CACHE\_LINE\_SIZE}}
+{\footnotesize\ttfamily \label{prelude_8h_ace932f88ae6fa26ad3862e9abb187867} 
+\+\#define DOCTEST\+\_\+\+MULTI\+\_\+\+LANE\+\_\+\+ATOMICS\+\_\+\+CACHE\+\_\+\+LINE\+\_\+\+SIZE~64}
+
+\Hypertarget{prelude_8h_a9287b3dcfc1184fca554e6e1674fee4c}\index{prelude.h@{prelude.h}!DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES@{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}}
+\index{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES@{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}{DOCTEST\_MULTI\_LANE\_ATOMICS\_THREAD\_LANES}}
+{\footnotesize\ttfamily \label{prelude_8h_a9287b3dcfc1184fca554e6e1674fee4c} 
+\+\#define DOCTEST\+\_\+\+MULTI\+\_\+\+LANE\+\_\+\+ATOMICS\+\_\+\+THREAD\+\_\+\+LANES~32}
+
+\Hypertarget{prelude_8h_a8f3293f622cc7fbd71ddfeb73fb37340}\index{prelude.h@{prelude.h}!DOCTEST\_THREAD\_LOCAL@{DOCTEST\_THREAD\_LOCAL}}
+\index{DOCTEST\_THREAD\_LOCAL@{DOCTEST\_THREAD\_LOCAL}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_THREAD\_LOCAL}{DOCTEST\_THREAD\_LOCAL}}
+{\footnotesize\ttfamily \label{prelude_8h_a8f3293f622cc7fbd71ddfeb73fb37340} 
+\+\#define DOCTEST\+\_\+\+THREAD\+\_\+\+LOCAL~thread\+\_\+local}
+
+\Hypertarget{prelude_8h_abd165ee6474b5b75bf075842fff13a04}\index{prelude.h@{prelude.h}!STDOUT\_FILENO@{STDOUT\_FILENO}}
+\index{STDOUT\_FILENO@{STDOUT\_FILENO}!prelude.h@{prelude.h}}
+\doxysubsubsection{\texorpdfstring{STDOUT\_FILENO}{STDOUT\_FILENO}}
+{\footnotesize\ttfamily \label{prelude_8h_abd165ee6474b5b75bf075842fff13a04} 
+\+\#define STDOUT\+\_\+\+FILENO~fileno(stdout)}
+

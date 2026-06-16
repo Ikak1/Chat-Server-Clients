@@ -1,0 +1,191 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: The &lt;tt&gt;main()&lt;/tt&gt; entry point</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_build_2__deps_2doctest-src_2doc_2markdown_2main.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">The <span class="tt">main()</span> entry point </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md159"></a></p>
+<p>The usual way of writing tests in C++ has always been into separate source files from the code they test that form an executable containing only tests. In that scenario the default <span class="tt"><a class="el" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main()</a></span> provided by <b>doctest</b> is usually sufficient:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="doctest_8h.html">doctest.h</a>&quot;</span></div>
+<div class="ttc" id="adoctest_8h_html"><div class="ttname"><a href="doctest_8h.html">doctest.h</a></div></div>
+</div><!-- fragment --><p>This should be done in exactly one source file and is even a good idea to do this in a separate file with nothing else in it.</p>
+<p>However if you need more control - want to set options with code to the execution context or want to integrate the framework in your production code - then the default <span class="tt"><a class="el" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main()</a></span> just won't do the job. In that case use <a href="configuration.md#doctest_config_implement"><b><span class="tt">DOCTEST_CONFIG_IMPLEMENT</span></b></a>.</p>
+<p>All the <a class="el" href="md_build_2__deps_2doctest-src_2doc_2markdown_2commandline.html" title="Command line"><b>command line</b></a> options can be set like this (flags cannot because it wouldn't make sense). Filters can only be appended or cleared with the <span class="tt">addFilter()</span> or <span class="tt">clearFilters()</span> method of a <span class="tt"><a class="el" href="classdoctest_1_1_context.html">doctest::Context</a></span> object - the user cannot remove a specific filter with code.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#define DOCTEST_CONFIG_IMPLEMENT</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="doctest_8h.html">doctest.h</a>&quot;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
+<div class="line">    <a class="code hl_class" href="classdoctest_1_1_context.html">doctest::Context</a> context;</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// !!! THIS IS JUST AN EXAMPLE SHOWING HOW DEFAULTS/OVERRIDES ARE SET !!!</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// defaults</span></div>
+<div class="line">    context.<a class="code hl_function" href="classdoctest_1_1_context.html#a60ad57a46c19db2b142468c3acac448a">addFilter</a>(<span class="stringliteral">&quot;test-case-exclude&quot;</span>, <span class="stringliteral">&quot;*math*&quot;</span>); <span class="comment">// exclude test cases with &quot;math&quot; in their name</span></div>
+<div class="line">    context.<a class="code hl_function" href="classdoctest_1_1_context.html#a7f7735caa75c60cdf8c8d86a75ce1d81">setOption</a>(<span class="stringliteral">&quot;abort-after&quot;</span>, 5);              <span class="comment">// stop test execution after 5 failed assertions</span></div>
+<div class="line">    context.<a class="code hl_function" href="classdoctest_1_1_context.html#a7f7735caa75c60cdf8c8d86a75ce1d81">setOption</a>(<span class="stringliteral">&quot;order-by&quot;</span>, <span class="stringliteral">&quot;name&quot;</span>);            <span class="comment">// sort the test cases by their name</span></div>
+<div class="line"> </div>
+<div class="line">    context.<a class="code hl_function" href="classdoctest_1_1_context.html#ad55229220bf9ca74e6e0c6323bf672e1">applyCommandLine</a>(argc, argv);</div>
+<div class="line"> </div>
+<div class="line">    <span class="comment">// overrides</span></div>
+<div class="line">    context.<a class="code hl_function" href="classdoctest_1_1_context.html#a7f7735caa75c60cdf8c8d86a75ce1d81">setOption</a>(<span class="stringliteral">&quot;no-breaks&quot;</span>, <span class="keyword">true</span>); <span class="comment">// don&#39;t break in the debugger when assertions fail</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">int</span> res = context.<a class="code hl_function" href="classdoctest_1_1_context.html#a8059b137ef41cbe6c5d8160806a3cc63">run</a>(); <span class="comment">// run</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">if</span> (context.<a class="code hl_function" href="classdoctest_1_1_context.html#a219b10301380b81c84c0824a6876d9aa">shouldExit</a>()) <span class="comment">// important - query flags (and --exit) rely on the user doing this</span></div>
+<div class="line">        <span class="keywordflow">return</span> res;           <span class="comment">// propagate the result of the tests</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordtype">int</span> client_stuff_return_code = 0;</div>
+<div class="line">    <span class="comment">// your program - if the testing framework is integrated in your production code</span></div>
+<div class="line"> </div>
+<div class="line">    <span class="keywordflow">return</span> res + client_stuff_return_code; <span class="comment">// the result from doctest is propagated here as well</span></div>
+<div class="line">}</div>
+<div class="ttc" id="aclassdoctest_1_1_context_html"><div class="ttname"><a href="classdoctest_1_1_context.html">doctest::Context</a></div><div class="ttdef"><b>Определения</b> doctest.h:2595</div></div>
+<div class="ttc" id="aclassdoctest_1_1_context_html_a219b10301380b81c84c0824a6876d9aa"><div class="ttname"><a href="classdoctest_1_1_context.html#a219b10301380b81c84c0824a6876d9aa">doctest::Context::shouldExit</a></div><div class="ttdeci">bool shouldExit()</div><div class="ttdef"><b>Определения</b> context.cpp:388</div></div>
+<div class="ttc" id="aclassdoctest_1_1_context_html_a60ad57a46c19db2b142468c3acac448a"><div class="ttname"><a href="classdoctest_1_1_context.html#a60ad57a46c19db2b142468c3acac448a">doctest::Context::addFilter</a></div><div class="ttdeci">void addFilter(const char *filter, const char *value)</div><div class="ttdef"><b>Определения</b> context.cpp:360</div></div>
+<div class="ttc" id="aclassdoctest_1_1_context_html_a7f7735caa75c60cdf8c8d86a75ce1d81"><div class="ttname"><a href="classdoctest_1_1_context.html#a7f7735caa75c60cdf8c8d86a75ce1d81">doctest::Context::setOption</a></div><div class="ttdeci">void setOption(const char *option, bool value)</div><div class="ttdef"><b>Определения</b> context.cpp:371</div></div>
+<div class="ttc" id="aclassdoctest_1_1_context_html_a8059b137ef41cbe6c5d8160806a3cc63"><div class="ttname"><a href="classdoctest_1_1_context.html#a8059b137ef41cbe6c5d8160806a3cc63">doctest::Context::run</a></div><div class="ttdeci">int run()</div><div class="ttdef"><b>Определения</b> context.cpp:428</div></div>
+<div class="ttc" id="aclassdoctest_1_1_context_html_ad55229220bf9ca74e6e0c6323bf672e1"><div class="ttname"><a href="classdoctest_1_1_context.html#ad55229220bf9ca74e6e0c6323bf672e1">doctest::Context::applyCommandLine</a></div><div class="ttdeci">void applyCommandLine(int argc, const char *const *argv)</div><div class="ttdef"><b>Определения</b> context.cpp:227</div></div>
+<div class="ttc" id="ahow__exception__translators__work_8cpp_html_ae66f6b31b5ad750f1fe042a706a4e3d4"><div class="ttname"><a href="how__exception__translators__work_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a></div><div class="ttdeci">int main()</div><div class="ttdef"><b>Определения</b> how_exception_translators_work.cpp:77</div></div>
+</div><!-- fragment --><p>Note the call to <span class="tt">.shouldExit()</span> on the context - that is very important - it will be set when a query flag has been used (or the <span class="tt">--no-run</span> option is set to <span class="tt">true</span>) and it is the user's responsibility to exit the application in a normal way.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md160"></a>
+Dealing with shared objects (DLLs)</h2>
+<p>The framework can be used separately in binaries (executables / shared objects) with each having its own test runner - this way even different versions of doctest can be used - but there will be no simple way to execute the tests from all loaded binaries and have the results aggregated and summarized.</p>
+<p>There is also an option to have the test runner (implementation) built in a binary and shared with others (so there is a single test registry) by exporting its public symbols (the ones needed for writing tests by the user - all the forward declarations of the framework).</p>
+<p>For more info on that checkout the <a href="configuration.md#doctest_config_implementation_in_dll"><b><span class="tt">DOCTEST_CONFIG_IMPLEMENTATION_IN_DLL</span></b></a> config identifier and <a href="../../examples/executable_dll_and_plugin/"><b>this example</b></a>.</p>
+<hr  />
+<p><a href="readme.md#reference">Home</a></p>
+<p><img src="../../scripts/data/logo/icon_2.svg" alt="" style="pointer-events: none;" class="inline"/></p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

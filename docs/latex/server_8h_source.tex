@@ -1,0 +1,32 @@
+\doxysection{server.\+h}
+\hypertarget{server_8h_source}{}\label{server_8h_source}\index{server/include/server.h@{server/include/server.h}}
+\doxymbox{\hyperlink{server_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ SERVER\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ SERVER\_H}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a11717c934f77ad5167dac5d28562d85a}{PORT}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a0c7522e7c88b2dbaaf2fa0b2590d3293}{MAX\_CLIENTS}};\ \ \ \ \ \ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a91f806c1bc7c1f4f402a627773840252}{BUFFER\_SIZE}};\ \ \ \ \ \ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ std::string\ \doxymbox{\hyperlink{server_8h_a48eab280d604712ae568bf6a6b00312e}{LOG\_FILE}};\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{extern}\ std::mutex\ \doxymbox{\hyperlink{server_8h_a1fc673d29ec13c406c140b4bbe7ff31c}{clientsMutex}};\ \ \ \ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{extern}\ std::ofstream\ \doxymbox{\hyperlink{server_8h_a436ee5100c9f7c541dc8648cf2afec59}{logFile}};\ \ \ \ \ \ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_client}{Client}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_client_ad085d064e89a4f4b5772e049e75d806b}{fd}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00026\ \ \ \ \ std::string\ \doxymbox{\hyperlink{struct_client_a698016dabdfb42e5e3d8c506b4272163}{nickname}};\ }
+\DoxyCodeLine{00027\ \};}
+\DoxyCodeLine{00028\ \textcolor{keyword}{extern}\ std::vector<Client>\ \doxymbox{\hyperlink{server_8h_a8c15579eea40e5573f26bcf671f3fda9}{clients}};\ }
+\DoxyCodeLine{00033\ std::string\ \doxymbox{\hyperlink{server_8h_ad071810deec42b0244cfc9e838a7aff1}{currentTime}}();}
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_af7c39e404c1b294b3fd521751c088fe5}{writeLog}}(\textcolor{keyword}{const}\ std::string\ \&message);}
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_ac99486658ab584d1140fa613bd01a470}{sendTo}}(\textcolor{keywordtype}{int}\ fd,\ \textcolor{keyword}{const}\ std::string\ \&message);}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_a37081e8ca3fe8064847736435ea8eb42}{broadcast}}(\textcolor{keyword}{const}\ std::string\ \&message,\ \textcolor{keywordtype}{int}\ senderFd);}
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_a9349aa6d104efb9d88a0713422fca55f}{broadcastAll}}(\textcolor{keyword}{const}\ std::string\ \&message);}
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a9d5317e48d3c45be55ec2618cbbca73b}{findFdByNickname}}(\textcolor{keyword}{const}\ std::string\ \&nick);}
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_a62f0cee72ce14d1188b070607d12f5ab}{handleCommand}}(\textcolor{keyword}{const}\ std::string\ \&cmd,\ \doxymbox{\hyperlink{struct_client}{Client}}\ \&sender);}
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{server_8h_ac3237ccc33941dc1b0ead4c177dde9b3}{handleClient}}(\textcolor{keywordtype}{int}\ clientFd);}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

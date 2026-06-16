@@ -1,0 +1,143 @@
+\doxysection{Класс doctest::\+detail::\+Xml\+Writer}
+\hypertarget{classdoctest_1_1detail_1_1_xml_writer}{}\label{classdoctest_1_1detail_1_1_xml_writer}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+
+
+{\ttfamily \+\#include $<$xml.\+h$>$}
+
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element}{Scoped\+Element}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&os=std::\+cout)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a117f87fc0809df9f1426cd5ef0a729a6}{\texorpdfstring{$\sim$}{\string~}\+Xml\+Writer}} ()
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a060307fff41515aabb0e75248e0930cb}{Xml\+Writer}} (Xml\+Writer const \&)=delete
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_abcfd0beeb10987256319841f96e7097f}{operator=}} (\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} const \&)=delete
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a5f675f2cac41fef83b0778b9a860a627}{start\+Element}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element}{Scoped\+Element}} \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a420394c9caf4a230f75f6ae7a9f5cadc}{scoped\+Element}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ad7aa1dfcc54bb3f783d5d549034cdc37}{end\+Element}} ()
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}{write\+Attribute}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name, \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&attribute)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a2bf82fb2263998c0461d7ce19c3a15ec}{write\+Attribute}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name, const char \texorpdfstring{$\ast$}{*}attribute)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_aa8dd0bbeab1debc25acb6b4beddfdf66}{write\+Attribute}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name, bool attribute)
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2}{write\+Attribute}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&name, T const \&attribute)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_aa7c83da5e65d9c5816bb5c713eb66fd9}{write\+Text}} (\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&text, bool indent=true)
+\item 
+void \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a32351a79b8a86018872eabffb988db95}{ensure\+Tag\+Closed}} ()
+\item 
+void \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a92e6db0a0b69dd888727cde9cae46bfe}{write\+Declaration}} ()
+\end{DoxyCompactItemize}
+
+
+\label{classdoctest_1_1detail_1_1_xml_writer_doc-constructors}
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!XmlWriter@{XmlWriter}}
+\index{XmlWriter@{XmlWriter}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{XmlWriter()}{XmlWriter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db} 
+doctest::\+detail::\+\+Xml\+Writer::\+\+Xml\+Writer (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&}]{os}{ = {\ttfamily std:\+:\+cout}}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a117f87fc0809df9f1426cd5ef0a729a6}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!````~XmlWriter@{\texorpdfstring{$\sim$}{\string~}XmlWriter}}
+\index{````~XmlWriter@{\texorpdfstring{$\sim$}{\string~}XmlWriter}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}XmlWriter()}{\string~XmlWriter()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a117f87fc0809df9f1426cd5ef0a729a6} 
+doctest::\+detail::\+\+Xml\+Writer::\+\texorpdfstring{$\sim$}{\string~}\+Xml\+Writer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a060307fff41515aabb0e75248e0930cb}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!XmlWriter@{XmlWriter}}
+\index{XmlWriter@{XmlWriter}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{XmlWriter()}{XmlWriter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a060307fff41515aabb0e75248e0930cb} 
+doctest::\+detail::\+\+Xml\+Writer::\+\+Xml\+Writer (\begin{DoxyParamCaption}\item[{Xml\+Writer const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+
+
+\label{classdoctest_1_1detail_1_1_xml_writer_doc-func-members}
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_ad7aa1dfcc54bb3f783d5d549034cdc37}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!endElement@{endElement}}
+\index{endElement@{endElement}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{endElement()}{endElement()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_ad7aa1dfcc54bb3f783d5d549034cdc37} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+end\+Element (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a32351a79b8a86018872eabffb988db95}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!ensureTagClosed@{ensureTagClosed}}
+\index{ensureTagClosed@{ensureTagClosed}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{ensureTagClosed()}{ensureTagClosed()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a32351a79b8a86018872eabffb988db95} 
+void doctest::\+detail::\+\+Xml\+Writer::\+ensure\+Tag\+Closed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_abcfd0beeb10987256319841f96e7097f}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!operator=@{operator=}}
+\index{operator=@{operator=}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{operator=()}{operator=()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_abcfd0beeb10987256319841f96e7097f} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+operator= (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} const \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [delete]}}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a420394c9caf4a230f75f6ae7a9f5cadc}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!scopedElement@{scopedElement}}
+\index{scopedElement@{scopedElement}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{scopedElement()}{scopedElement()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a420394c9caf4a230f75f6ae7a9f5cadc} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element}{Xml\+Writer::\+\+Scoped\+Element}} doctest::\+detail::\+\+Xml\+Writer::\+scoped\+Element (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a5f675f2cac41fef83b0778b9a860a627}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!startElement@{startElement}}
+\index{startElement@{startElement}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{startElement()}{startElement()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a5f675f2cac41fef83b0778b9a860a627} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+start\+Element (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_aa8dd0bbeab1debc25acb6b4beddfdf66}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeAttribute@{writeAttribute}}
+\index{writeAttribute@{writeAttribute}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeAttribute()}{writeAttribute()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_aa8dd0bbeab1debc25acb6b4beddfdf66} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+write\+Attribute (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{, }\item[{bool}]{attribute}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a2bf82fb2263998c0461d7ce19c3a15ec}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeAttribute@{writeAttribute}}
+\index{writeAttribute@{writeAttribute}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeAttribute()}{writeAttribute()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a2bf82fb2263998c0461d7ce19c3a15ec} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+write\+Attribute (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{attribute}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeAttribute@{writeAttribute}}
+\index{writeAttribute@{writeAttribute}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeAttribute()}{writeAttribute()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+write\+Attribute (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{, }\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{attribute}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeAttribute@{writeAttribute}}
+\index{writeAttribute@{writeAttribute}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeAttribute()}{writeAttribute()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+write\+Attribute (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{name}{, }\item[{T const \&}]{attribute}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_a92e6db0a0b69dd888727cde9cae46bfe}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeDeclaration@{writeDeclaration}}
+\index{writeDeclaration@{writeDeclaration}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeDeclaration()}{writeDeclaration()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_a92e6db0a0b69dd888727cde9cae46bfe} 
+void doctest::\+detail::\+\+Xml\+Writer::\+write\+Declaration (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{classdoctest_1_1detail_1_1_xml_writer_aa7c83da5e65d9c5816bb5c713eb66fd9}\index{doctest::detail::XmlWriter@{doctest::detail::XmlWriter}!writeText@{writeText}}
+\index{writeText@{writeText}!doctest::detail::XmlWriter@{doctest::detail::XmlWriter}}
+\doxysubsubsection{\texorpdfstring{writeText()}{writeText()}}
+{\footnotesize\ttfamily \label{classdoctest_1_1detail_1_1_xml_writer_aa7c83da5e65d9c5816bb5c713eb66fd9} 
+\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{Xml\+Writer}} \& doctest::\+detail::\+\+Xml\+Writer::\+write\+Text (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} const \&}]{text}{, }\item[{bool}]{indent}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+
+
+Объявления и описания членов классов находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+\doxymbox{\hyperlink{xml_8h}{xml.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+\doxymbox{\hyperlink{xml_8cpp}{xml.\+cpp}}\end{DoxyCompactItemize}

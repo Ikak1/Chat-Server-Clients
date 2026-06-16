@@ -1,0 +1,62 @@
+\doxysection{utility.\+h}
+\hypertarget{utility_8h_source}{}\label{utility_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/utility.h@{build/\_deps/doctest-\/src/doctest/parts/public/utility.h}}
+\doxymbox{\hyperlink{utility_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_UTILITY}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_UTILITY}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{config_8h}{doctest/parts/public/config.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ DOCTEST\_DECLARE\_INTERFACE(name)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\ \ \ \ virtual\ \string~name();\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\ \ \ \ name()\ =\ default;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\ \ \ \ name(const\ name\ \&)\ =\ delete;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\ \ \ \ name(name\ \&\&)\ =\ delete;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\ \ \ \ name\ \&operator=(const\ name\ \&)\ =\ delete;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \ \ \ name\ \&operator=(name\ \&\&)\ =\ delete;}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ DOCTEST\_DEFINE\_INTERFACE(name)\ name::\string~name()\ =\ default;}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#if\ !defined(DOCTEST\_COUNTER)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ >=\ DOCTEST\_COMPILER(22,\ 0,\ 0)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ DOCTEST\_COUNTER\ \_\_LINE\_\_}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#elif\ defined(\_\_COUNTER\_\_)}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ DOCTEST\_COUNTER\ \_\_COUNTER\_\_}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ DOCTEST\_COUNTER\ \_\_LINE\_\_}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ defined(DOCTEST\_COUNTER)}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ internal\ macros\ for\ string\ concatenation\ and\ anonymous\ variable\ name\ generation}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAT\_IMPL(s1,\ s2)\ s1\#\#s2}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ DOCTEST\_CAT(s1,\ s2)\ DOCTEST\_CAT\_IMPL(s1,\ s2)}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ DOCTEST\_ANONYMOUS(x)\ DOCTEST\_CAT(x,\ DOCTEST\_COUNTER)}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_ASSERTION\_PARAMETERS\_BY\_VALUE}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ DOCTEST\_REF\_WRAP(x)\ x\ \&}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_ASSERTION\_PARAMETERS\_BY\_VALUE}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ DOCTEST\_REF\_WRAP(x)\ x}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_ASSERTION\_PARAMETERS\_BY\_VALUE}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{namespace\ }detail\ \{}
+\DoxyCodeLine{00041\ \doxymbox{\hyperlink{doctest_8h_aeffeb8afb2053d165c856f4ee520b62b}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH}}(\textcolor{stringliteral}{"{}-\/Wunused-\/function"{}})}
+\DoxyCodeLine{00042\ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{int}\ consume(\textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ *,\ \textcolor{keywordtype}{int})\ \textcolor{keyword}{noexcept}\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00044\ \}}
+\DoxyCodeLine{00045\ \doxymbox{\hyperlink{doctest_8h_a569dfd3f8dfae352f35e8f62aadbdbc4}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00046\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00047\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ DOCTEST\_GLOBAL\_NO\_WARNINGS(var,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH("{}-\/Wglobal-\/constructors"{})\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\ \ \ \ static\ const\ int\ var\ =\ doctest::detail::consume(\&var,\ \_\_VA\_ARGS\_\_);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\ \ \ \ DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_UTILITY}}
+
+\end{DoxyCode}

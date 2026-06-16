@@ -1,0 +1,93 @@
+\doxysection{callback.\+h}
+\hypertarget{callback_8h_source}{}\label{callback_8h_source}\index{build/\_deps/doctest-\/src/tests/common/utils/callback.h@{build/\_deps/doctest-\/src/tests/common/utils/callback.h}}
+\doxymbox{\hyperlink{callback_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{platform_8h}{doctest/parts/public/platform.h}}>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{warnings_8h}{doctest/parts/public/warnings.h}}>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceutils}{utils}}\ \{}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespaceutils_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ Fn>}
+\DoxyCodeLine{00023\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{callback\_traits}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ R,\ \textcolor{keyword}{typename}...\ Args>}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{callback\_traits}}<R(Args...)>\ \{}
+\DoxyCodeLine{00027\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a82fe5e34b6c6efc6bc77541fe820b165}{function\_type}}\ =\ std::function<R(Args...)>;}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a771f1bf86344b5909c0e3a4f714d1b65}{args\_type}}\ =\ \doxymbox{\hyperlink{classstd_1_1tuple}{std::tuple<typename\ std::decay<Args>::type}}...>;}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}{return\_type}}\ =\ R;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_a3ba68216c5ef4cfc5d40399a5b41707d}{return\_type}}\ \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits_3_01_r_07_args_8_8_8_08_4_af50f233d613cbce11286c70101809922}{default\_handler}}(Args...)\ noexcept\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\};}
+\DoxyCodeLine{00035\ \ \ \ \ \}}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#if\ defined(DOCTEST\_PLATFORM\_WINDOWS)\ \&\&\ (defined(\_M\_IX86)\ ||\ defined(\_\_i386\_\_))}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00040\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ R,\ \textcolor{keyword}{typename}...\ Args>}
+\DoxyCodeLine{00041\ \textcolor{keyword}{class\ }callback\_traits<R\ \_\_stdcall(Args...)>\ :\ \textcolor{keyword}{public}\ callback\_traits<R(Args...)>\ \{\};}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ defined(DOCTEST\_PLATFORM\_WINDOWS)}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00053\ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4820)}
+\DoxyCodeLine{00054\ template\ <typename\ Fn>}
+\DoxyCodeLine{00055\ class\ \doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}}\ \{}
+\DoxyCodeLine{00056\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1callback_a4fba476087f4945885eacafafc3a201a}{traits\_type}}\ =\ \doxymbox{\hyperlink{classutils_1_1detail_1_1callback__traits}{detail::callback\_traits<Fn>}};}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\_type}}\ =\ \textcolor{keyword}{typename}\ traits\_type::function\_type;}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\_type}}\ =\ \textcolor{keyword}{typename}\ traits\_type::args\_type;}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}{return\_type}}\ =\ \textcolor{keyword}{typename}\ traits\_type::return\_type;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00064\ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\_type}}\ \_handler;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00067\ \ \ \ \ std::vector<args\_type>\ \_call\_history\{\};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00071\ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}}()}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ :\ \_handler(\doxymbox{\hyperlink{classutils_1_1callback_a4fba476087f4945885eacafafc3a201a}{traits\_type}}::default\_handler)\ \{\}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00075\ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_ad5232f51a0a30f4e08d0fc8fa620cb99}{callback}}(\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\_type}}\ fn)}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ :\ \_handler(fn)\ \{\}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00079\ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_a2db8fd7d1e098d9e15b44e7d3a89d2bb}{callback}}\ \&\doxymbox{\hyperlink{classutils_1_1callback_ab940d8b51aa47cceda7907971a3603f1}{operator=}}(\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\_type}}\ fn)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_a861ad88dab8dc3bbf7f31d0de1a9cf75}{set\_handler}}(fn);}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00082\ \ \ \ \ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classutils_1_1callback_a861ad88dab8dc3bbf7f31d0de1a9cf75}{set\_handler}}(\doxymbox{\hyperlink{classutils_1_1callback_a0f3cbb3db4e788d9f05e8f6d3fb8b068}{function\_type}}\ fn)\ \{}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \_handler\ =\ fn;}
+\DoxyCodeLine{00087\ \ \ \ \ \}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{const}\ std::vector<args\_type>\ \&\doxymbox{\hyperlink{classutils_1_1callback_a15f2818d3106e294356c8d89ae6fcb58}{call\_history}}()\ noexcept\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_call\_history;}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\_type}}\ \&\doxymbox{\hyperlink{classutils_1_1callback_acda534cbfab0442c111c268ffa77082a}{latest\_call}}()\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_call\_history.back();}
+\DoxyCodeLine{00097\ \ \ \ \ \}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00100\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::size\_t}}\ \doxymbox{\hyperlink{classutils_1_1callback_a616f16214f3666bbcf10fdbb07b74375}{call\_count}}()\ noexcept\ \{}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_call\_history.size();}
+\DoxyCodeLine{00102\ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}...\ InnerArgs>}
+\DoxyCodeLine{00106\ \ \ \ \ \doxymbox{\hyperlink{classutils_1_1callback_a7f5c594087b936edc1d190cea18ba918}{return\_type}}\ \doxymbox{\hyperlink{classutils_1_1callback_a74eeb8ee5c0188cec591263bcd253087}{operator()}}(InnerArgs\ \&\&...args)\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \_call\_history.push\_back(\doxymbox{\hyperlink{classutils_1_1callback_a0b94b127052de4ac30c346ae6c18f5c1}{args\_type}}\{args...\});}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_handler(std::forward<InnerArgs>(args)...);}
+\DoxyCodeLine{00109\ \ \ \ \ \}}
+\DoxyCodeLine{00110\ \};}
+\DoxyCodeLine{00111\ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \}\ \textcolor{comment}{//\ namespace\ utils}}
+
+\end{DoxyCode}

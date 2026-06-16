@@ -1,0 +1,44 @@
+\doxysection{is\+\_\+nan.\+h}
+\hypertarget{is__nan_8h_source}{}\label{is__nan_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/matchers/is\_nan.h@{build/\_deps/doctest-\/src/doctest/parts/public/matchers/is\_nan.h}}
+\doxymbox{\hyperlink{is__nan_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_MATCHERS\_IS\_NAN}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_MATCHERS\_IS\_NAN}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ F>}
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a423c7e3dc94b0f49db2d45be8c65c921}{DOCTEST\_INTERFACE\_DECL}}\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ F\ value;}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordtype}{bool}\ flipped;}
+\DoxyCodeLine{00014\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a47f3957c504f7d8bc40dd4014cce5ee1}{IsNaN}}(F\ f,\ \textcolor{keywordtype}{bool}\ flip\ =\ \textcolor{keyword}{false})}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a6a490d3d5f5561bcf019fefc88291475}{value}}(f),\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a3c25335f2708d9360b8e92813b3ac17d}{flipped}}(flip)\ \{\}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a47f3957c504f7d8bc40dd4014cce5ee1}{IsNaN<F>}}\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a73a171e22174f846ffdb68cc33f2b010}{operator!}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \{\doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a6a490d3d5f5561bcf019fefc88291475}{value}},\ !\doxymbox{\hyperlink{structdoctest_1_1_is_na_n_a3c25335f2708d9360b8e92813b3ac17d}{flipped}}\};}
+\DoxyCodeLine{00019\ \ \ \ \ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{operator}\ bool()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#ifndef\ \_\_MINGW32\_\_}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{extern}\ \textcolor{keyword}{template}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a423c7e3dc94b0f49db2d45be8c65c921}{DOCTEST\_INTERFACE\_DECL}}\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<float>}};}
+\DoxyCodeLine{00026\ \textcolor{keyword}{extern}\ \textcolor{keyword}{template}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a423c7e3dc94b0f49db2d45be8c65c921}{DOCTEST\_INTERFACE\_DECL}}\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<double>}};}
+\DoxyCodeLine{00027\ \textcolor{keyword}{extern}\ \textcolor{keyword}{template}\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a423c7e3dc94b0f49db2d45be8c65c921}{DOCTEST\_INTERFACE\_DECL}}\ \doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<long\ double>}};}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<float>}}\ in);}
+\DoxyCodeLine{00031\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<double>}}\ in);}
+\DoxyCodeLine{00032\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\doxymbox{\hyperlink{structdoctest_1_1_is_na_n}{IsNaN<double\ long>}}\ in);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_MATCHERS\_IS\_NAN}}
+
+\end{DoxyCode}

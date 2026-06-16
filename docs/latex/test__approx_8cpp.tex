@@ -1,0 +1,76 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+tests/\+doctest/\+matchers/\+test\+\_\+approx.cpp}
+\hypertarget{test__approx_8cpp}{}\label{test__approx_8cpp}\index{build/\_deps/doctest-\/src/tests/doctest/matchers/test\_approx.cpp@{build/\_deps/doctest-\/src/tests/doctest/matchers/test\_approx.cpp}}
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+{\ttfamily \+\#include $<$algorithm$>$}\newline
+{\ttfamily \+\#include $<$limits$>$}\newline
+{\ttfamily \+\#include $<$cmath$>$}\newline
+{\ttfamily \+\#include $<$tuple$>$}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_approx}{Approx}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{test__approx_8cpp_ac988062be4fd2ad2db8b825f6e6a0544}{DOCTEST\+\_\+\+CONFIG\+\_\+\+INCLUDE\+\_\+\+TYPE\+\_\+\+TRAITS}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{test__approx_8cpp_a5ba6ba71952fec3fbd222d61693403e1}{TEST\+\_\+\+CASE\+\_\+\+TEMPLATE}} ("{}Construction with non-\/double values"{}, T, float, double, long double)
+\item 
+\doxymbox{\hyperlink{test__approx_8cpp_ae4c6421d6b5ccd0c904cbfd3f4f0672f}{TEST\+\_\+\+CASE\+\_\+\+TEMPLATE}} ("{}Verification of relational operators"{}, T, float, double, long double)
+\item 
+\doxymbox{\hyperlink{test__approx_8cpp_a149487138641f4ad6024738e846b371f}{TEST\+\_\+\+CASE}} ("{}Comparison with finite floating-\/point values"{} \texorpdfstring{$\ast$}{*}doctest::\+expected\+\_\+failures(2))
+\item 
+\doxymbox{\hyperlink{test__approx_8cpp_aec7e29c962cb81bc1bde9dbc94460ee2}{TEST\+\_\+\+CASE}} ("{}Comparison with non-\/finite floating-\/point values"{})
+\item 
+\doxymbox{\hyperlink{test__approx_8cpp_ac5c2aeb8e370b75ef2af8634da97acb7}{TEST\+\_\+\+CASE}} ("{}Stringification"{})
+\end{DoxyCompactItemize}
+
+
+\label{test__approx_8cpp_doc-define-members}
+\Hypertarget{test__approx_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{test__approx_8cpp_ac988062be4fd2ad2db8b825f6e6a0544}\index{test\_approx.cpp@{test\_approx.cpp}!DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS@{DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}}
+\index{DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS@{DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}{DOCTEST\_CONFIG\_INCLUDE\_TYPE\_TRAITS}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_ac988062be4fd2ad2db8b825f6e6a0544} 
+\+\#define DOCTEST\+\_\+\+CONFIG\+\_\+\+INCLUDE\+\_\+\+TYPE\+\_\+\+TRAITS}
+
+
+
+\label{test__approx_8cpp_doc-func-members}
+\Hypertarget{test__approx_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{test__approx_8cpp_a149487138641f4ad6024738e846b371f}\index{test\_approx.cpp@{test\_approx.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_a149487138641f4ad6024738e846b371f} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Comparison with finite floating-\/point values"{} \texorpdfstring{$\ast$}{*}}]{doctest::\+expected\+\_\+failures}{2}\end{DoxyParamCaption})}
+
+\Hypertarget{test__approx_8cpp_aec7e29c962cb81bc1bde9dbc94460ee2}\index{test\_approx.cpp@{test\_approx.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_aec7e29c962cb81bc1bde9dbc94460ee2} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Comparison with non-\/finite floating-\/point values"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test__approx_8cpp_ac5c2aeb8e370b75ef2af8634da97acb7}\index{test\_approx.cpp@{test\_approx.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_ac5c2aeb8e370b75ef2af8634da97acb7} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}Stringification"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test__approx_8cpp_a5ba6ba71952fec3fbd222d61693403e1}\index{test\_approx.cpp@{test\_approx.cpp}!TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}}
+\index{TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_TEMPLATE()}{TEST\_CASE\_TEMPLATE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_a5ba6ba71952fec3fbd222d61693403e1} 
+TEST\+\_\+\+CASE\+\_\+\+TEMPLATE (\begin{DoxyParamCaption}\item[{"{}Construction with non-\/double values"{}}]{}{, }\item[{T}]{}{, }\item[{float}]{}{, }\item[{double}]{}{, }\item[{long double}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{test__approx_8cpp_ae4c6421d6b5ccd0c904cbfd3f4f0672f}\index{test\_approx.cpp@{test\_approx.cpp}!TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}}
+\index{TEST\_CASE\_TEMPLATE@{TEST\_CASE\_TEMPLATE}!test\_approx.cpp@{test\_approx.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE\_TEMPLATE()}{TEST\_CASE\_TEMPLATE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{test__approx_8cpp_ae4c6421d6b5ccd0c904cbfd3f4f0672f} 
+TEST\+\_\+\+CASE\+\_\+\+TEMPLATE (\begin{DoxyParamCaption}\item[{"{}Verification of relational operators"{}}]{}{, }\item[{T}]{}{, }\item[{float}]{}{, }\item[{double}]{}{, }\item[{long double}]{}{}\end{DoxyParamCaption})}
+

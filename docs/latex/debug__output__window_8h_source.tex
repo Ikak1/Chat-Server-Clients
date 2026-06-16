@@ -1,0 +1,48 @@
+\doxysection{debug\+\_\+output\+\_\+window.\+h}
+\hypertarget{debug__output__window_8h_source}{}\label{debug__output__window_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/reporters/debug\_output\_window.h@{build/\_deps/doctest-\/src/doctest/parts/private/reporters/debug\_output\_window.h}}
+\doxymbox{\hyperlink{debug__output__window_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_DEBUG\_OUTPUT\_WINDOW}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_DEBUG\_OUTPUT\_WINDOW}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{console_8h}{doctest/parts/private/reporters/console.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{context__state_8h}{doctest/parts/private/context\_state.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{struct\ }DebugOutputWindowReporter\ :\ \textcolor{keyword}{public}\ ConsoleReporter\ \{}
+\DoxyCodeLine{00017\ \ \ \ \ \doxymbox{\hyperlink{prelude_8h_a8f3293f622cc7fbd71ddfeb73fb37340}{DOCTEST\_THREAD\_LOCAL}}\ \textcolor{keyword}{static}\ std::ostringstream\ oss;}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ DebugOutputWindowReporter(\textcolor{keyword}{const}\ ContextOptions\ \&co);}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_run\_start()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_run\_end(\textcolor{keyword}{const}\ TestRunStats\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_start(\textcolor{keyword}{const}\ TestCaseData\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_reenter(\textcolor{keyword}{const}\ TestCaseData\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_end(\textcolor{keyword}{const}\ CurrentTestCaseStats\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_exception(\textcolor{keyword}{const}\ TestCaseException\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ subcase\_start(\textcolor{keyword}{const}\ SubcaseSignature\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ subcase\_end(\doxymbox{\hyperlink{doctest_8h_ab46a6d1a6d00f0bda5fcf8b93966a20a}{DOCTEST\_EMPTY}}\ \doxymbox{\hyperlink{doctest_8h_ab46a6d1a6d00f0bda5fcf8b93966a20a}{DOCTEST\_EMPTY}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ log\_assert(\textcolor{keyword}{const}\ AssertData\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ log\_message(\textcolor{keyword}{const}\ MessageData\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ test\_case\_skipped(\textcolor{keyword}{const}\ TestCaseData\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00032\ \};}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PLATFORM\_WINDOWS}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00036\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_DEBUG\_OUTPUT\_WINDOW}}
+
+\end{DoxyCode}

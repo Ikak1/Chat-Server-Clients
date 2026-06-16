@@ -1,0 +1,357 @@
+\doxysection{Структура doctest::\+Console\+Reporter}
+\hypertarget{structdoctest_1_1_console_reporter}{}\label{structdoctest_1_1_console_reporter}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+
+
+{\ttfamily \+\#include $<$console.\+h$>$}
+
+Граф наследования:\+doctest::\+Console\+Reporter:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{structdoctest_1_1_console_reporter}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f}{Console\+Reporter}} (const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \&co)
+\item 
+\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aaf26153c70b3c2316076e920276c9880}{Console\+Reporter}} (const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \&co, \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&ostr)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a05cbd357fab94aef8f39fbcf835bc9f4}{separator\+\_\+to\+\_\+stream}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad5b6750e613c82f6811438b04b1f4908}{success\+Or\+Fail\+Colored\+String\+To\+Stream}} (bool success, \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}success\+\_\+str="{}SUCCESS"{})
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a81f054f528f7ed2ffba869105b37f075}{log\+\_\+contexts}} ()
+\item 
+virtual void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a67b7732b4300dcef55b580f86adf3986}{file\+\_\+line\+\_\+to\+\_\+stream}} (const char \texorpdfstring{$\ast$}{*}file, int line, const char \texorpdfstring{$\ast$}{*}tail="{}"{})
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a5d7d687e88069da59404c896eee45250}{log\+Test\+Start}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a413ba2603a4121363f915853a57ec21c}{print\+Version}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad08b55486f2dbbdc7ce3a7c1e72b5eca}{print\+Intro}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae5d39a96c5bcafa2bc43b0bdb940c5c2}{print\+Help}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aed2fd870456a84238d93d1bdb312c6d2}{print\+Registered\+Reporters}} ()
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a9eb111ce35c75a205d79ef8131279d12}{report\+\_\+query}} (const \doxymbox{\hyperlink{structdoctest_1_1_query_data}{Query\+Data}} \&in) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a7a75c188a9098e4ef871eabbf68c62fc}{test\+\_\+run\+\_\+start}} () override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a170f8909b06b9dd250f85467677e003b}{test\+\_\+run\+\_\+end}} (const \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{Test\+Run\+Stats}} \&p) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a2b3de7e6ccecb3f1717814d46b698434}{test\+\_\+case\+\_\+start}} (const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&in) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a88e988cea906a8fb4b7386a54be9b970}{test\+\_\+case\+\_\+reenter}} (const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aedb71e149d5296ce62eb2bbf0b7dce61}{test\+\_\+case\+\_\+end}} (const \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{Current\+Test\+Case\+Stats}} \&st) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0a35a8d289147d90cf6a1d351634a861}{test\+\_\+case\+\_\+exception}} (const \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{Test\+Case\+Exception}} \&e) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_adef31814299ed6cf66bf96bfcfee5413}{subcase\+\_\+start}} (const \doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}} \&subc) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a4d9ae8c4db5ec307dc1b54bcb07dfdf2}{subcase\+\_\+end}} () override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_add50d6b11ce1b48f4c38b1b9df3d57a8}{log\+\_\+assert}} (const \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{Assert\+Data}} \&rb) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0518ef68e22d7ad9414e67d01b1a5dbc}{log\+\_\+message}} (const \doxymbox{\hyperlink{structdoctest_1_1_message_data}{Message\+Data}} \&mb) override
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ac4f2e52d7a24fdacc22ebc79fb795dfe}{test\+\_\+case\+\_\+skipped}} (const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&) override
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad63f073466b82b715220a1f0d36da7dc}{get\+Success\+Or\+Fail\+String}} (bool success, \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at, const char \texorpdfstring{$\ast$}{*}success\+\_\+str)
+\item 
+static \doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92}{Color::\+\+Enum}} \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a087c9b30878c2787c595023af492ce82}{get\+Success\+Or\+Fail\+Color}} (bool success, \doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at)
+\end{DoxyCompactItemize}
+\doxysubsection*{Открытые статические члены унаследованные от \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{doctest::\+\+IReporter}}}
+\begin{DoxyCompactItemize}
+\item 
+static int \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_aafc10945b736a76a93282050d9d0ff55}{get\+\_\+num\+\_\+active\+\_\+contexts}} ()
+\item 
+static const \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope}{IContext\+Scope}} \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_af535d2f4e0bcacbcc87e35994dd97586}{get\+\_\+active\+\_\+contexts}} ()
+\item 
+static int \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_af4c8e8eadf0954c8f8f28cc8d77a7882}{get\+\_\+num\+\_\+stringified\+\_\+contexts}} ()
+\item 
+static const \doxymbox{\hyperlink{class_string}{String}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ab71f787b3d18e5d6108f7c380dadd304}{get\+\_\+stringified\+\_\+contexts}} ()
+\item 
+static int \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a7d520de46d9104c0eeb02375fabad32d}{get\+\_\+num\+\_\+active\+\_\+contexts}} ()
+\item 
+static const \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope}{IContext\+Scope}} \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ad34f2f1954ff43b6e8fe2dc595cec53a}{get\+\_\+active\+\_\+contexts}} ()
+\item 
+static int \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ac8b96fef046edc609a3374a61b84797d}{get\+\_\+num\+\_\+stringified\+\_\+contexts}} ()
+\item 
+static const \doxymbox{\hyperlink{class_string}{String}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a6db31e528efe08c9bc9b4037a2143c3a}{get\+\_\+stringified\+\_\+contexts}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0d8dd8995edc6853517afdbc75918e88}{s}}
+\item 
+bool \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a06501f6434d03fba89886a2850b883c1}{has\+Logged\+Current\+Test\+Start}}
+\item 
+std::\+vector$<$ \doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}} $>$ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae8fc40aa604889dafcb8a275ac66d56b}{subcases\+Stack}}
+\item 
+\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{size\+\_\+t}} \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae2cc701a2ed411b9efbbf0b5192a8d46}{current\+Subcase\+Level}}
+\item 
+const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \& \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a70b4fbde52a5dec9ef6c544c92bd0391}{opt}}
+\item 
+const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a360361ac1651b4a39244c11709f7f99d}{tc}}
+\end{DoxyCompactItemize}
+
+
+\label{structdoctest_1_1_console_reporter_doc-constructors}
+\Hypertarget{structdoctest_1_1_console_reporter_doc-constructors}
+\doxysubsection{Конструктор(ы)}
+\Hypertarget{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!ConsoleReporter@{ConsoleReporter}}
+\index{ConsoleReporter@{ConsoleReporter}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{ConsoleReporter()}{ConsoleReporter()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f} 
+doctest::\+\+Console\+Reporter::\+\+Console\+Reporter (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \&}]{co}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_aaf26153c70b3c2316076e920276c9880}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!ConsoleReporter@{ConsoleReporter}}
+\index{ConsoleReporter@{ConsoleReporter}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{ConsoleReporter()}{ConsoleReporter()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_aaf26153c70b3c2316076e920276c9880} 
+doctest::\+\+Console\+Reporter::\+\+Console\+Reporter (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}} \&}]{co}{, }\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&}]{ostr}{}\end{DoxyParamCaption})}
+
+
+
+\label{structdoctest_1_1_console_reporter_doc-func-members}
+\Hypertarget{structdoctest_1_1_console_reporter_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{structdoctest_1_1_console_reporter_a67b7732b4300dcef55b580f86adf3986}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!file\_line\_to\_stream@{file\_line\_to\_stream}}
+\index{file\_line\_to\_stream@{file\_line\_to\_stream}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{file\_line\_to\_stream()}{file\_line\_to\_stream()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a67b7732b4300dcef55b580f86adf3986} 
+void doctest::\+\+Console\+Reporter::\+file\+\_\+line\+\_\+to\+\_\+stream (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{file}{, }\item[{int}]{line}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{tail}{ = {\ttfamily "{}"{}}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a087c9b30878c2787c595023af492ce82}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!getSuccessOrFailColor@{getSuccessOrFailColor}}
+\index{getSuccessOrFailColor@{getSuccessOrFailColor}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{getSuccessOrFailColor()}{getSuccessOrFailColor()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a087c9b30878c2787c595023af492ce82} 
+\doxymbox{\hyperlink{namespacedoctest_1_1_color_a32e9eaf6013139846e848af6e6cf2b92}{Color::\+\+Enum}} doctest::\+\+Console\+Reporter::\+get\+Success\+Or\+Fail\+Color (\begin{DoxyParamCaption}\item[{bool}]{success}{, }\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{structdoctest_1_1_console_reporter_ad63f073466b82b715220a1f0d36da7dc}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!getSuccessOrFailString@{getSuccessOrFailString}}
+\index{getSuccessOrFailString@{getSuccessOrFailString}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{getSuccessOrFailString()}{getSuccessOrFailString()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ad63f073466b82b715220a1f0d36da7dc} 
+const char \texorpdfstring{$\ast$}{*} doctest::\+\+Console\+Reporter::\+get\+Success\+Or\+Fail\+String (\begin{DoxyParamCaption}\item[{bool}]{success}{, }\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{success\+\_\+str}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{structdoctest_1_1_console_reporter_add50d6b11ce1b48f4c38b1b9df3d57a8}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!log\_assert@{log\_assert}}
+\index{log\_assert@{log\_assert}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{log\_assert()}{log\_assert()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_add50d6b11ce1b48f4c38b1b9df3d57a8} 
+void doctest::\+\+Console\+Reporter::\+log\+\_\+assert (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{Assert\+Data}} \&}]{rb}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a5bb54923eab233bb02f2fcfc178fa12a}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a81f054f528f7ed2ffba869105b37f075}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!log\_contexts@{log\_contexts}}
+\index{log\_contexts@{log\_contexts}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{log\_contexts()}{log\_contexts()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a81f054f528f7ed2ffba869105b37f075} 
+void doctest::\+\+Console\+Reporter::\+log\+\_\+contexts (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a0518ef68e22d7ad9414e67d01b1a5dbc}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!log\_message@{log\_message}}
+\index{log\_message@{log\_message}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{log\_message()}{log\_message()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a0518ef68e22d7ad9414e67d01b1a5dbc} 
+void doctest::\+\+Console\+Reporter::\+log\+\_\+message (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_message_data}{Message\+Data}} \&}]{mb}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a2b2cb4f15aa7417d4903a0edc3147018}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a5d7d687e88069da59404c896eee45250}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!logTestStart@{logTestStart}}
+\index{logTestStart@{logTestStart}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{logTestStart()}{logTestStart()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a5d7d687e88069da59404c896eee45250} 
+void doctest::\+\+Console\+Reporter::\+log\+Test\+Start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_ae5d39a96c5bcafa2bc43b0bdb940c5c2}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!printHelp@{printHelp}}
+\index{printHelp@{printHelp}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{printHelp()}{printHelp()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ae5d39a96c5bcafa2bc43b0bdb940c5c2} 
+void doctest::\+\+Console\+Reporter::\+print\+Help (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_ad08b55486f2dbbdc7ce3a7c1e72b5eca}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!printIntro@{printIntro}}
+\index{printIntro@{printIntro}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{printIntro()}{printIntro()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ad08b55486f2dbbdc7ce3a7c1e72b5eca} 
+void doctest::\+\+Console\+Reporter::\+print\+Intro (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_aed2fd870456a84238d93d1bdb312c6d2}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!printRegisteredReporters@{printRegisteredReporters}}
+\index{printRegisteredReporters@{printRegisteredReporters}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{printRegisteredReporters()}{printRegisteredReporters()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_aed2fd870456a84238d93d1bdb312c6d2} 
+void doctest::\+\+Console\+Reporter::\+print\+Registered\+Reporters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a413ba2603a4121363f915853a57ec21c}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!printVersion@{printVersion}}
+\index{printVersion@{printVersion}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{printVersion()}{printVersion()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a413ba2603a4121363f915853a57ec21c} 
+void doctest::\+\+Console\+Reporter::\+print\+Version (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a9eb111ce35c75a205d79ef8131279d12}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!report\_query@{report\_query}}
+\index{report\_query@{report\_query}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{report\_query()}{report\_query()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a9eb111ce35c75a205d79ef8131279d12} 
+void doctest::\+\+Console\+Reporter::\+report\+\_\+query (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_query_data}{Query\+Data}} \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ae7e30d1c2cd332094c66d39bf3a85e52}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a05cbd357fab94aef8f39fbcf835bc9f4}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!separator\_to\_stream@{separator\_to\_stream}}
+\index{separator\_to\_stream@{separator\_to\_stream}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{separator\_to\_stream()}{separator\_to\_stream()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a05cbd357fab94aef8f39fbcf835bc9f4} 
+void doctest::\+\+Console\+Reporter::\+separator\+\_\+to\+\_\+stream (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a4d9ae8c4db5ec307dc1b54bcb07dfdf2}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!subcase\_end@{subcase\_end}}
+\index{subcase\_end@{subcase\_end}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{subcase\_end()}{subcase\_end()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a4d9ae8c4db5ec307dc1b54bcb07dfdf2} 
+void doctest::\+\+Console\+Reporter::\+subcase\+\_\+end (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a05196dd1a5f7e40e8c734cd2a37d4e1e}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_adef31814299ed6cf66bf96bfcfee5413}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!subcase\_start@{subcase\_start}}
+\index{subcase\_start@{subcase\_start}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{subcase\_start()}{subcase\_start()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_adef31814299ed6cf66bf96bfcfee5413} 
+void doctest::\+\+Console\+Reporter::\+subcase\+\_\+start (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}} \&}]{subc}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a03ef82d6fb9afe8b0e3bbe24f28dd268}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_ad5b6750e613c82f6811438b04b1f4908}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!successOrFailColoredStringToStream@{successOrFailColoredStringToStream}}
+\index{successOrFailColoredStringToStream@{successOrFailColoredStringToStream}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{successOrFailColoredStringToStream()}{successOrFailColoredStringToStream()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ad5b6750e613c82f6811438b04b1f4908} 
+void doctest::\+\+Console\+Reporter::\+success\+Or\+Fail\+Colored\+String\+To\+Stream (\begin{DoxyParamCaption}\item[{bool}]{success}{, }\item[{\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}}}]{at}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{success\+\_\+str}{ = {\ttfamily "{}SUCCESS"{}}}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_console_reporter_aedb71e149d5296ce62eb2bbf0b7dce61}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_case\_end@{test\_case\_end}}
+\index{test\_case\_end@{test\_case\_end}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_case\_end()}{test\_case\_end()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_aedb71e149d5296ce62eb2bbf0b7dce61} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+case\+\_\+end (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{Current\+Test\+Case\+Stats}} \&}]{st}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a43f8f19681dd5d42218ecb4fd935cda7}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a0a35a8d289147d90cf6a1d351634a861}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_case\_exception@{test\_case\_exception}}
+\index{test\_case\_exception@{test\_case\_exception}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_case\_exception()}{test\_case\_exception()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a0a35a8d289147d90cf6a1d351634a861} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+case\+\_\+exception (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{Test\+Case\+Exception}} \&}]{e}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a40b0cdf1ad59dabc736e35fde63d516f}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a88e988cea906a8fb4b7386a54be9b970}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_case\_reenter@{test\_case\_reenter}}
+\index{test\_case\_reenter@{test\_case\_reenter}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_case\_reenter()}{test\_case\_reenter()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a88e988cea906a8fb4b7386a54be9b970} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+case\+\_\+reenter (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a46c2fe41e5fa3d6930a3cb26d81ed764}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_ac4f2e52d7a24fdacc22ebc79fb795dfe}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_case\_skipped@{test\_case\_skipped}}
+\index{test\_case\_skipped@{test\_case\_skipped}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_case\_skipped()}{test\_case\_skipped()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ac4f2e52d7a24fdacc22ebc79fb795dfe} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+case\+\_\+skipped (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_ab4ecfea9cd9582aad4a5e90e0c8ba45d}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a2b3de7e6ccecb3f1717814d46b698434}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_case\_start@{test\_case\_start}}
+\index{test\_case\_start@{test\_case\_start}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_case\_start()}{test\_case\_start()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a2b3de7e6ccecb3f1717814d46b698434} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+case\+\_\+start (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}} \&}]{in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_afa107df2d0230607e2f86f1876f48526}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a170f8909b06b9dd250f85467677e003b}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_run\_end@{test\_run\_end}}
+\index{test\_run\_end@{test\_run\_end}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_run\_end()}{test\_run\_end()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a170f8909b06b9dd250f85467677e003b} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+run\+\_\+end (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{Test\+Run\+Stats}} \&}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a610495b7caa29e36b5ea62bff62952ed}{doctest::\+\+IReporter}}.
+
+\Hypertarget{structdoctest_1_1_console_reporter_a7a75c188a9098e4ef871eabbf68c62fc}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!test\_run\_start@{test\_run\_start}}
+\index{test\_run\_start@{test\_run\_start}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{test\_run\_start()}{test\_run\_start()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a7a75c188a9098e4ef871eabbf68c62fc} 
+void doctest::\+\+Console\+Reporter::\+test\+\_\+run\+\_\+start (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Замещает \doxymbox{\hyperlink{structdoctest_1_1_i_reporter_a7f4a4b654726d4b266c91cc0e1569f96}{doctest::\+\+IReporter}}.
+
+
+
+\label{structdoctest_1_1_console_reporter_doc-variable-members}
+\Hypertarget{structdoctest_1_1_console_reporter_doc-variable-members}
+\doxysubsection{Данные класса}
+\Hypertarget{structdoctest_1_1_console_reporter_ae2cc701a2ed411b9efbbf0b5192a8d46}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!currentSubcaseLevel@{currentSubcaseLevel}}
+\index{currentSubcaseLevel@{currentSubcaseLevel}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{currentSubcaseLevel}{currentSubcaseLevel}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ae2cc701a2ed411b9efbbf0b5192a8d46} 
+\doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{size\+\_\+t}} doctest::\+\+Console\+Reporter::\+current\+Subcase\+Level}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a06501f6434d03fba89886a2850b883c1}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!hasLoggedCurrentTestStart@{hasLoggedCurrentTestStart}}
+\index{hasLoggedCurrentTestStart@{hasLoggedCurrentTestStart}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{hasLoggedCurrentTestStart}{hasLoggedCurrentTestStart}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a06501f6434d03fba89886a2850b883c1} 
+bool doctest::\+\+Console\+Reporter::\+has\+Logged\+Current\+Test\+Start}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a70b4fbde52a5dec9ef6c544c92bd0391}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!opt@{opt}}
+\index{opt@{opt}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{opt}{opt}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a70b4fbde52a5dec9ef6c544c92bd0391} 
+const \doxymbox{\hyperlink{structdoctest_1_1_context_options}{Context\+Options}}\& doctest::\+\+Console\+Reporter::\+opt}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a0d8dd8995edc6853517afdbc75918e88}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!s@{s}}
+\index{s@{s}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{s}{s}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a0d8dd8995edc6853517afdbc75918e88} 
+\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}}\& doctest::\+\+Console\+Reporter::\+s}
+
+\Hypertarget{structdoctest_1_1_console_reporter_ae8fc40aa604889dafcb8a275ac66d56b}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!subcasesStack@{subcasesStack}}
+\index{subcasesStack@{subcasesStack}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{subcasesStack}{subcasesStack}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_ae8fc40aa604889dafcb8a275ac66d56b} 
+std::\+vector$<$\doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}}$>$ doctest::\+\+Console\+Reporter::\+subcases\+Stack}
+
+\Hypertarget{structdoctest_1_1_console_reporter_a360361ac1651b4a39244c11709f7f99d}\index{doctest::ConsoleReporter@{doctest::ConsoleReporter}!tc@{tc}}
+\index{tc@{tc}!doctest::ConsoleReporter@{doctest::ConsoleReporter}}
+\doxysubsubsection{\texorpdfstring{tc}{tc}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_console_reporter_a360361ac1651b4a39244c11709f7f99d} 
+const \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{Test\+Case\+Data}}\texorpdfstring{$\ast$}{*} doctest::\+\+Console\+Reporter::\+tc}
+
+
+
+Объявления и описания членов структур находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+reporters/\+\doxymbox{\hyperlink{console_8h}{console.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+reporters/\+\doxymbox{\hyperlink{console_8cpp}{console.\+cpp}}\end{DoxyCompactItemize}

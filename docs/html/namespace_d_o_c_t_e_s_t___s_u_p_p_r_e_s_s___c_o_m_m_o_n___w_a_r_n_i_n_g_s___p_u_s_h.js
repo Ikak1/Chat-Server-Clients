@@ -1,0 +1,4 @@
+var namespace_d_o_c_t_e_s_t___s_u_p_p_r_e_s_s___c_o_m_m_o_n___w_a_r_n_i_n_g_s___p_u_s_h =
+[
+    [ "XmlWriter", "struct_d_o_c_t_e_s_t___s_u_p_p_r_e_s_s___c_o_m_m_o_n___w_a_r_n_i_n_g_s___p_u_s_h_1_1_xml_writer.html", "struct_d_o_c_t_e_s_t___s_u_p_p_r_e_s_s___c_o_m_m_o_n___w_a_r_n_i_n_g_s___p_u_s_h_1_1_xml_writer" ]
+];

@@ -1,0 +1,111 @@
+\doxysection{console.\+h}
+\hypertarget{console_8h_source}{}\label{console_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/reporters/console.h@{build/\_deps/doctest-\/src/doctest/parts/private/reporters/console.h}}
+\doxymbox{\hyperlink{console_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_CONSOLE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_CONSOLE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{common_8h}{doctest/parts/private/reporters/common.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_NO\_UNPREFIXED\_OPTIONS}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ DOCTEST\_OPTIONS\_PREFIX\_DISPLAY\ DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ DOCTEST\_OPTIONS\_PREFIX\_DISPLAY\ "{}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_whitespace_ad8a9453c77788652dc61cd57131a6a25}{Whitespace}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_whitespace_ab8c62a2e0ddbacf4a5ff6c31ae7a84b5}{nrSpaces}};}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{structdoctest_1_1_whitespace_ad8a9453c77788652dc61cd57131a6a25}{Whitespace}}(\textcolor{keywordtype}{int}\ nr);}
+\DoxyCodeLine{00022\ \};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&\doxymbox{\hyperlink{namespacedoctest_ad5ba3e55b3d6f1cfc2ae36f6d07f9cae}{operator<<}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&out,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_whitespace}{Whitespace}}\ \&ws);}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f}{ConsoleReporter}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0d8dd8995edc6853517afdbc75918e88}{s}};}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a06501f6434d03fba89886a2850b883c1}{hasLoggedCurrentTestStart}};}
+\DoxyCodeLine{00029\ \ \ \ \ std::vector<SubcaseSignature>\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae8fc40aa604889dafcb8a275ac66d56b}{subcasesStack}};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae2cc701a2ed411b9efbbf0b5192a8d46}{currentSubcaseLevel}};}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1}{DOCTEST\_DECLARE\_MUTEX}}(mutex)}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ caching\ pointers/references\ to\ objects\ of\ these\ types\ -\/\ safe\ to\ do}}
+\DoxyCodeLine{00034\ \ \ \ \ const\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a70b4fbde52a5dec9ef6c544c92bd0391}{opt}};}
+\DoxyCodeLine{00035\ \ \ \ \ const\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ *\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a360361ac1651b4a39244c11709f7f99d}{tc}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f}{ConsoleReporter}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&co);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a1985d3ee094002a376947a482340a10f}{ConsoleReporter}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&co,\ \doxymbox{\hyperlink{namespacestd}{std}}::ostream\ \&ostr);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ WHAT\ FOLLOWS\ ARE\ HELPERS\ USED\ BY\ THE\ OVERRIDES\ OF\ THE\ VIRTUAL\ METHODS\ OF\ THE\ INTERFACE}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a05cbd357fab94aef8f39fbcf835bc9f4}{separator\_to\_stream}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ static\ const\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad63f073466b82b715220a1f0d36da7dc}{getSuccessOrFailString}}(\textcolor{keywordtype}{bool}\ success,\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type}{assertType}}::Enum\ at,\ const\ \textcolor{keywordtype}{char}\ *success\_str);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ static\ \doxymbox{\hyperlink{namespacedoctest_1_1_color}{Color}}::Enum\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a087c9b30878c2787c595023af492ce82}{getSuccessOrFailColor}}(\textcolor{keywordtype}{bool}\ success,\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type}{assertType}}::Enum\ at);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad5b6750e613c82f6811438b04b1f4908}{successOrFailColoredStringToStream}}(\textcolor{keywordtype}{bool}\ success,\ \doxymbox{\hyperlink{namespacedoctest_1_1assert_type}{assertType}}::Enum\ at,\ const\ \textcolor{keywordtype}{char}\ *success\_str\ =\ \textcolor{stringliteral}{"{}SUCCESS"{}});}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a81f054f528f7ed2ffba869105b37f075}{log\_contexts}}();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ this\ was\ requested\ to\ be\ made\ virtual\ so\ users\ could\ override\ it}}
+\DoxyCodeLine{00056\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a67b7732b4300dcef55b580f86adf3986}{file\_line\_to\_stream}}(const\ \textcolor{keywordtype}{char}\ *file,\ \textcolor{keywordtype}{int}\ line,\ const\ \textcolor{keywordtype}{char}\ *tail\ =\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a5d7d687e88069da59404c896eee45250}{logTestStart}}();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a413ba2603a4121363f915853a57ec21c}{printVersion}}();}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ad08b55486f2dbbdc7ce3a7c1e72b5eca}{printIntro}}();}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ae5d39a96c5bcafa2bc43b0bdb940c5c2}{printHelp}}();}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aed2fd870456a84238d93d1bdb312c6d2}{printRegisteredReporters}}();}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ WHAT\ FOLLOWS\ ARE\ OVERRIDES\ OF\ THE\ VIRTUAL\ METHODS\ OF\ THE\ REPORTER\ INTERFACE}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a9eb111ce35c75a205d79ef8131279d12}{report\_query}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_query_data}{QueryData}}\ \&in)\ override;}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a7a75c188a9098e4ef871eabbf68c62fc}{test\_run\_start}}()\ override;}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a170f8909b06b9dd250f85467677e003b}{test\_run\_end}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{TestRunStats}}\ \&p)\ override;}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a2b3de7e6ccecb3f1717814d46b698434}{test\_case\_start}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&in)\ override;}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a88e988cea906a8fb4b7386a54be9b970}{test\_case\_reenter}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ override;}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_aedb71e149d5296ce62eb2bbf0b7dce61}{test\_case\_end}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{CurrentTestCaseStats}}\ \&st)\ override;}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0a35a8d289147d90cf6a1d351634a861}{test\_case\_exception}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{TestCaseException}}\ \&e)\ override;}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_adef31814299ed6cf66bf96bfcfee5413}{subcase\_start}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&subc)\ override;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a4d9ae8c4db5ec307dc1b54bcb07dfdf2}{subcase\_end}}()\ override;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_add50d6b11ce1b48f4c38b1b9df3d57a8}{log\_assert}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{AssertData}}\ \&rb)\ override;}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_a0518ef68e22d7ad9414e67d01b1a5dbc}{log\_message}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_message_data}{MessageData}}\ \&mb)\ override;}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter_ac4f2e52d7a24fdacc22ebc79fb795dfe}{test\_case\_skipped}}(const\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ override;}
+\DoxyCodeLine{00095\ \};}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \doxymbox{\hyperlink{namespacedoctest_aa5e7eb889f277f5cb0c104b2662d2a9c}{DOCTEST\_REGISTER\_REPORTER}}(\textcolor{stringliteral}{"{}console"{}},\ 0,\ \doxymbox{\hyperlink{structdoctest_1_1_console_reporter}{ConsoleReporter}});}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_CONSOLE}}
+
+\end{DoxyCode}

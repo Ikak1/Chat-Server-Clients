@@ -1,0 +1,274 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Build systems</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('md_build_2__deps_2doctest-src_2doc_2markdown_2build-systems.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Build systems </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="autotoc_md79"></a></p>
+<p>The latest released version of doctest can be obtained from here: <a href="https://raw.githubusercontent.com/doctest/doctest/master/doctest/doctest.h">https://raw.githubusercontent.com/doctest/doctest/master/doctest/doctest.h</a></p>
+<p>You can substitute <span class="tt">master</span> with <span class="tt">dev</span> or a tag like <span class="tt">v1.4.8</span> for a specific version in the URL above.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+CMake</h2>
+<ul>
+<li><b>doctest</b> is easiest to use as a single file inside your own repository. Then the following minimal example will work:</li>
+</ul>
+<div class="fragment"><div class="line">cmake_minimum_required(VERSION 3.14)</div>
+<div class="line">project(cmake_test VERSION 0.0.1 LANGUAGES CXX)</div>
+<div class="line"> </div>
+<div class="line"># Prepare doctest for other targets to use</div>
+<div class="line">find_package(doctest REQUIRED)</div>
+<div class="line"> </div>
+<div class="line"># Make test executable</div>
+<div class="line">add_executable(tests main.cpp)</div>
+<div class="line">target_compile_features(tests PRIVATE cxx_std_17) # or later version</div>
+<div class="line">target_link_libraries(tests PRIVATE doctest::doctest)</div>
+</div><!-- fragment --><ul>
+<li>You can also use the following CMake snippet to automatically fetch the header from the GitHub repository and use it in your project (set <span class="tt"><a class="el" href="doctest_8h.html#a6402112d77ca243a4052cac07a383d78">DOCTEST_VERSION</a></span> to the desired tag, branch or even commit SHA):</li>
+</ul>
+<div class="fragment"><div class="line">set(DOCTEST_VERSION v2.4.11)</div>
+<div class="line">FetchContent_Declare(doctest</div>
+<div class="line">    URL  https://raw.githubusercontent.com/doctest/doctest/${DOCTEST_VERSION}/doctest/doctest.h</div>
+<div class="line">    DOWNLOAD_NO_EXTRACT TRUE</div>
+<div class="line">)</div>
+<div class="line">FetchContent_MakeAvailable(doctest)</div>
+<div class="line"> </div>
+<div class="line">set(DOCTEST_INCLUDE_DIR ${doctest_SOURCE_DIR})</div>
+<div class="line"> </div>
+<div class="line">...</div>
+<div class="line"> </div>
+<div class="line"># add it globally</div>
+<div class="line">include_directories(${DOCTEST_INCLUDE_DIR})</div>
+<div class="line"> </div>
+<div class="line"># or per target</div>
+<div class="line">target_include_directories(my_target PUBLIC ${DOCTEST_INCLUDE_DIR})</div>
+</div><!-- fragment --><ul>
+<li>If you want CTest integration, you can fetch and use <b>doctest</b> as a CMake sub-project:</li>
+</ul>
+<div class="fragment"><div class="line">include(FetchContent)</div>
+<div class="line">FetchContent_Declare(</div>
+<div class="line">  doctest</div>
+<div class="line">  GIT_REPOSITORY https://github.com/doctest/doctest</div>
+<div class="line">  GIT_TAG v2.4.11 # tag, branch or even commit SHA</div>
+<div class="line">)</div>
+<div class="line">FetchContent_MakeAvailable(doctest)</div>
+<div class="line"> </div>
+<div class="line"># Include doctest_discover_tests(&lt;target&gt;) function</div>
+<div class="line">include(&quot;${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake&quot;)</div>
+<div class="line"> </div>
+<div class="line"># Use doctest in a target</div>
+<div class="line">target_link_libraries(my_target PUBLIC doctest::doctest)</div>
+<div class="line"> </div>
+<div class="line"># Or use it globally</div>
+<div class="line">link_libraries(doctest::doctest)</div>
+</div><!-- fragment --><ul>
+<li>An older CMake integration approach is using <span class="tt">ExternalProject_Add</span>. It is not recommended for new code, but known to work and is kept here for legacy reasons:</li>
+</ul>
+<div class="fragment"><div class="line">include(ExternalProject)</div>
+<div class="line">find_package(Git REQUIRED)</div>
+<div class="line"> </div>
+<div class="line">ExternalProject_Add(</div>
+<div class="line">    doctest</div>
+<div class="line">    PREFIX ${CMAKE_BINARY_DIR}/doctest</div>
+<div class="line">    GIT_REPOSITORY https://github.com/doctest/doctest.git</div>
+<div class="line">    TIMEOUT 10</div>
+<div class="line">    UPDATE_COMMAND ${GIT_EXECUTABLE} pull</div>
+<div class="line">    CONFIGURE_COMMAND &quot;&quot;</div>
+<div class="line">    BUILD_COMMAND &quot;&quot;</div>
+<div class="line">    INSTALL_COMMAND &quot;&quot;</div>
+<div class="line">    LOG_DOWNLOAD ON</div>
+<div class="line">)</div>
+<div class="line"> </div>
+<div class="line"># Expose required variable (DOCTEST_INCLUDE_DIR) to parent scope</div>
+<div class="line">ExternalProject_Get_Property(doctest source_dir)</div>
+<div class="line">set(DOCTEST_INCLUDE_DIR ${source_dir}/doctest CACHE INTERNAL &quot;Path to include folder for doctest&quot;)</div>
+</div><!-- fragment --><p>And later you'll be able to use the doctest include directory like this:</p>
+<div class="fragment"><div class="line"># add it globally</div>
+<div class="line">include_directories(${DOCTEST_INCLUDE_DIR})</div>
+<div class="line"> </div>
+<div class="line"># or per target</div>
+<div class="line">target_include_directories(my_target PUBLIC ${DOCTEST_INCLUDE_DIR})</div>
+</div><!-- fragment --><ul>
+<li>If you have the entire doctest repository available (as a submodule or just as files) you could also include it in your CMake build by using <span class="tt">add_subdirectory(path/to/doctest)</span> and then you could use it like this:</li>
+</ul>
+<div class="fragment"><div class="line">add_executable(my_tests src_1.cpp src_2.cpp ...)</div>
+<div class="line">target_link_libraries(my_tests doctest)</div>
+</div><!-- fragment --><ul>
+<li>The <span class="tt">CMakeLists.txt</span> file of the doctest repository has <span class="tt">install()</span> commands so you could also use <b>doctest</b> as a package.</li>
+<li>To discover tests from an executable and register them in CTest you could use <a href="../../scripts/cmake/doctest.cmake"><span class="tt">doctest_discover_tests(&lt;target&gt;)</span> from scripts/cmake/doctest.cmake</a> - read the comments in the file on how to use it. It works just like <a href="https://github.com/catchorg/Catch2/blob/master/docs/cmake-integration.md#automatic-test-registration">the same functionality in Catch</a>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+Package managers</h2>
+<p><b>doctest</b> is available through the following package managers:</p>
+<ul>
+<li>vcpkg<ul>
+<li>You can download and install doctest using the <a href="https://github.com/Microsoft/vcpkg">vcpkg</a> dependency manager: <span class="tt">sh
+        git clone <a href="https://github.com/Microsoft/vcpkg.git">https://github.com/Microsoft/vcpkg.git</a>
+        cd vcpkg
+        ./bootstrap-vcpkg.sh #.\bootstrap-vcpkg.bat(for windows)
+        ./vcpkg integrate install
+        ./vcpkg install <a class="el" href="namespacedoctest.html">doctest</a>
+      </span> The doctest port in vcpkg is kept up to date by Microsoft team members and community contributors. If the version is out of date, please create an issue or pull request on the <a href="https://github.com/Microsoft/vcpkg">vcpkg repository</a>.</li>
+</ul>
+</li>
+<li>hunter</li>
+<li>conan<ul>
+<li><a href="https://conan.io/center/doctest">https://conan.io/center/doctest</a></li>
+<li><a href="https://github.com/conan-io/conan-center-index/tree/master/recipes/doctest">https://github.com/conan-io/conan-center-index/tree/master/recipes/doctest</a></li>
+</ul>
+</li>
+<li>Homebrew (<span class="tt">brew install <a class="el" href="namespacedoctest.html">doctest</a></span>)</li>
+<li><a href="https://build2.org/">build2</a> and <a href="https://cppget.org/">cppget.org</a><ul>
+<li>You can automatically download and use a specific version of <b>doctest</b> from the stable section of the <a href="https://cppget.org/">cppget.org</a> package repositiory (<a href="https://cppget.org/doctest">cppget.org/doctest</a>) in each of your <a href="https://build2.org">build2</a> projects.</li>
+<li>For that, make sure to add the stable section of the <span class="tt">cppget.org</span> repository to your project's <span class="tt">repositories.manifest</span> file to be able to fetch the package list. <span class="tt">
+        :
+        role: prerequisite
+        location: <a href="https://pkg.cppget.org/1/stable">https://pkg.cppget.org/1/stable</a>
+        #trust: ...
+        </span></li>
+<li>Add the dependency on <b>doctest</b> with your optional specific version constraint to your project's <span class="tt">manifest</span> file to make the package available for import. <span class="tt">
+        depends: <a class="el" href="namespacedoctest.html">doctest</a> ^ 2.4.10
+        </span></li>
+<li>Import <b>doctest</b> and add it to the dependencies of your application in your <span class="tt">buildfile</span>. Please note, it is still a single header-only library and nothing will be linked. Only the path of the header file will be made available to the executable. <span class="tt">
+        import <a class="el" href="namespacedoctest.html">doctest</a> = <a class="el" href="namespacedoctest.html">doctest</a>lib{<a class="el" href="namespacedoctest.html">doctest</a>}
+        exe{my-exe}: {hxx cxx}{**} $<a class="el" href="namespacedoctest.html">doctest</a>
+        </span></li>
+<li>For further information, please refer to <a href="https://build2.org/doc.xhtml">build2 | Documentation</a>, <a href="https://cppget.org/doctest">cppget.org/doctest</a>, or <a href="https://github.com/build2-packaging/doctest">GitHub: build2-packaging/doctest</a> for bug reports.</li>
+</ul>
+</li>
+</ul>
+<hr  />
+<p><a href="readme.md#reference">Home</a></p>
+<p><img src="../../scripts/data/logo/icon_2.svg" alt="" style="pointer-events: none;" class="inline"/></p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

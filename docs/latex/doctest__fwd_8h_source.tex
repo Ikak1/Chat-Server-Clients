@@ -1,0 +1,89 @@
+\doxysection{doctest\+\_\+fwd.\+h}
+\hypertarget{doctest__fwd_8h_source}{}\label{doctest__fwd_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/doctest\_fwd.h@{build/\_deps/doctest-\/src/doctest/parts/doctest\_fwd.h}}
+\doxymbox{\hyperlink{doctest__fwd_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ doctest.h\ -\/\ the\ lightest\ feature-\/rich\ C++\ single-\/header\ testing\ framework\ for\ unit\ tests\ and\ TDD}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ Copyright\ (c)\ 2016-\/2023\ Viktor\ Kirilov}}
+\DoxyCodeLine{00005\ \textcolor{comment}{//}}
+\DoxyCodeLine{00006\ \textcolor{comment}{//\ Distributed\ under\ the\ MIT\ Software\ License}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ See\ accompanying\ file\ LICENSE.txt\ or\ copy\ at}}
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ https://opensource.org/licenses/MIT}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ The\ documentation\ can\ be\ found\ at\ the\ library's\ page:}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ https://github.com/doctest/doctest/blob/master/doc/markdown/readme.md}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ The\ library\ is\ heavily\ influenced\ by\ Catch\ -\/\ https://github.com/catchorg/Catch2}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ which\ uses\ the\ Boost\ Software\ License\ -\/\ Version\ 1.0}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ see\ here\ -\/\ https://github.com/catchorg/Catch2/blob/master/LICENSE.txt}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ The\ concept\ of\ subcases\ (sections\ in\ Catch)\ and\ expression\ decomposition\ are\ from\ there.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ Some\ parts\ of\ the\ code\ are\ taken\ directly:}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ -\/\ stringification\ -\/\ the\ detection\ of\ "{}ostream\&\ operator<<(ostream\&,\ const\ T\&)"{}\ and\ StringMaker<>}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ -\/\ the\ Approx()\ helper\ class\ for\ floating\ point\ comparison}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ -\/\ colors\ in\ the\ console}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ -\/\ breaking\ into\ a\ debugger}}
+\DoxyCodeLine{00027\ \textcolor{comment}{//\ -\/\ signal\ /\ SEH\ handling}}
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ -\/\ timer}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ -\/\ XmlWriter\ class\ -\/\ thanks\ to\ Phil\ Nash\ for\ allowing\ the\ direct\ reuse\ (AKA\ copy/paste)}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ The\ expression\ decomposing\ templates\ are\ taken\ from\ lest\ -\/\ https://github.com/martinmoene/lest}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ which\ uses\ the\ Boost\ Software\ License\ -\/\ Version\ 1.0}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ see\ here\ -\/\ https://github.com/martinmoene/lest/blob/master/LICENSE.txt}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_LIBRARY\_INCLUDED}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ DOCTEST\_LIBRARY\_INCLUDED}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{version_8h}{doctest/parts/public/version.h}}>}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{compiler_8h}{doctest/parts/public/compiler.h}}>}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{warnings_8h}{doctest/parts/public/warnings.h}}>}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{config_8h}{doctest/parts/public/config.h}}>}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}>}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{platform_8h}{doctest/parts/public/platform.h}}>}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{debugger_8h}{doctest/parts/public/debugger.h}}>}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{fwd_8h}{doctest/parts/public/std/fwd.h}}>}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{type__traits_8h}{doctest/parts/public/std/type\_traits.h}}>}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{std_2utility_8h}{doctest/parts/public/std/utility.h}}>}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{string_8h}{doctest/parts/public/string.h}}>}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{contains_8h}{doctest/parts/public/matchers/contains.h}}>}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{approx_8h}{doctest/parts/public/matchers/approx.h}}>}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{is__nan_8h}{doctest/parts/public/matchers/is\_nan.h}}>}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{options_8h}{doctest/parts/public/context/options.h}}>}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{type_8h}{doctest/parts/public/assert/type.h}}>}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{data_8h}{doctest/parts/public/assert/data.h}}>}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{comparator_8h}{doctest/parts/public/assert/comparator.h}}>}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{result_8h}{doctest/parts/public/assert/result.h}}>}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{expression_8h}{doctest/parts/public/assert/expression.h}}>}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{color_8h}{doctest/parts/public/color.h}}>}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{subcase_8h}{doctest/parts/public/subcase.h}}>}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{test__suite_8h}{doctest/parts/public/test\_suite.h}}>}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2test__case_8h}{doctest/parts/public/test\_case.h}}>}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{decorators_8h}{doctest/parts/public/decorators.h}}>}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2exception__translator_8h}{doctest/parts/public/exception\_translator.h}}>}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2context__scope_8h}{doctest/parts/public/context\_scope.h}}>}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{message_8h}{doctest/parts/public/assert/message.h}}>}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{path_8h}{doctest/parts/public/path.h}}>}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2exceptions_8h}{doctest/parts/public/exceptions.h}}>}}
+\DoxyCodeLine{00075\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{context_8h}{doctest/parts/public/context.h}}>}}
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2assert_2handler_8h}{doctest/parts/public/assert/handler.h}}>}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{public_2reporter_8h}{doctest/parts/public/reporter.h}}>}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{generator_8h}{doctest/parts/public/generator.h}}>}}
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#include\ <\doxymbox{\hyperlink{macros_8h}{doctest/parts/public/macros.h}}>}}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_LIBRARY\_INCLUDED}}
+
+\end{DoxyCode}

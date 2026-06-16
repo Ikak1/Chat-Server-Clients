@@ -1,0 +1,46 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+assert/\+result.h}
+\hypertarget{result_8h}{}\label{result_8h}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/result.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/result.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+type.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+comparator.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+data.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+matchers/\+contains.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+string.\+h"{}}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result}{doctest::\+detail::\+\+Result}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_result_builder}{doctest::\+detail::\+\+Result\+Builder}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{result_8h_a004774d0eca7e70aee66a4a80b3aa1c8}{DOCTEST\+\_\+\+FORBIT\+\_\+\+EXPRESSION}}(rt,  op)
+\end{DoxyCompactItemize}
+
+
+\label{result_8h_doc-define-members}
+\Hypertarget{result_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{result_8h_a004774d0eca7e70aee66a4a80b3aa1c8}\index{result.h@{result.h}!DOCTEST\_FORBIT\_EXPRESSION@{DOCTEST\_FORBIT\_EXPRESSION}}
+\index{DOCTEST\_FORBIT\_EXPRESSION@{DOCTEST\_FORBIT\_EXPRESSION}!result.h@{result.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_FORBIT\_EXPRESSION}{DOCTEST\_FORBIT\_EXPRESSION}}
+{\footnotesize\ttfamily \label{result_8h_a004774d0eca7e70aee66a4a80b3aa1c8} 
+\+\#define DOCTEST\+\_\+\+FORBIT\+\_\+\+EXPRESSION(\begin{DoxyParamCaption}\item[{}]{rt}{, }\item[{}]{op}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{rt\ \&\textcolor{keyword}{operator}\ op(\textcolor{keyword}{const}\ R\ \&)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ static\_assert(deferred\_false<R>::value,\ \textcolor{stringliteral}{"{}Expression\ Too\ Complex\ Please\ Rewrite\ As\ Binary\ Comparison!"{}});\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

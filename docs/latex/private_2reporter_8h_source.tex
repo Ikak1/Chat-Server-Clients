@@ -1,0 +1,37 @@
+\doxysection{reporter.\+h}
+\hypertarget{private_2reporter_8h_source}{}\label{private_2reporter_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/reporter.h@{build/\_deps/doctest-\/src/doctest/parts/private/reporter.h}}
+\doxymbox{\hyperlink{private_2reporter_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_REPORTER}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_REPORTER}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{context__state_8h}{doctest/parts/private/context\_state.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ the\ int\ (priority)\ is\ part\ of\ the\ key\ for\ automatic\ sorting\ -\/\ sadly\ one\ can\ register\ a}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ reporter\ with\ a\ duplicate\ name\ and\ a\ different\ priority\ but\ hopefully\ that\ won't\ happen\ often\ :|}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{reporterMap}}\ =\ std::map<std::pair<int,\ String>,\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a6123fb0d74a23d42ea5f09ef324a703b}{detail::reporterCreatorFunc}}>;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{reporterMap}}\ \&\doxymbox{\hyperlink{namespacedoctest_1_1detail_addb05da06b7dedda48664406f8536b11}{getReporters}}()\ noexcept;}
+\DoxyCodeLine{00018\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ada8cd9812eba2987a1e26affbc8dfcd3}{reporterMap}}\ \&\doxymbox{\hyperlink{namespacedoctest_1_1detail_a3a10feff4b92c5102485abace5441086}{getListeners}}()\ noexcept;}
+\DoxyCodeLine{00019\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ DOCTEST\_ITERATE\_THROUGH\_REPORTERS(function,\ ...)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\ \ \ \ for\ (auto\ \&curr\_rep:\ g\_cs-\/>reporters\_currently\_used)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\ \ \ \ curr\_rep-\/>function(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_REPORTER}}
+
+\end{DoxyCode}

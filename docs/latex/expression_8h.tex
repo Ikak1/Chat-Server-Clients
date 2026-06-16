@@ -1,0 +1,64 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+assert/\+expression.h}
+\hypertarget{expression_8h}{}\label{expression_8h}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/expression.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/expression.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+result.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+assert/\+type.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+context/\+options.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+string.\+h"{}}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression__lhs}{doctest::\+detail::\+\+Expression\+\_\+lhs$<$ L $>$}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer}{doctest::\+detail::\+\+Expression\+Decomposer}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{expression_8h_ad668a8259af64e2e74d56358fd57253a}{SFINAE\+\_\+\+OP}}(ret,  op)
+\item 
+\+\#define \doxymbox{\hyperlink{expression_8h_a924a81d1115ba1ad170b51800e46d3cf}{DOCTEST\+\_\+\+DO\+\_\+\+BINARY\+\_\+\+EXPRESSION\+\_\+\+COMPARISON}}(op,  op\+\_\+str,  op\+\_\+macro)
+\end{DoxyCompactItemize}
+
+
+\label{expression_8h_doc-define-members}
+\Hypertarget{expression_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{expression_8h_a924a81d1115ba1ad170b51800e46d3cf}\index{expression.h@{expression.h}!DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON@{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}
+\index{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON@{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}!expression.h@{expression.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}{DOCTEST\_DO\_BINARY\_EXPRESSION\_COMPARISON}}
+{\footnotesize\ttfamily \label{expression_8h_a924a81d1115ba1ad170b51800e46d3cf} 
+\+\#define DOCTEST\+\_\+\+DO\+\_\+\+BINARY\+\_\+\+EXPRESSION\+\_\+\+COMPARISON(\begin{DoxyParamCaption}\item[{}]{op}{, }\item[{}]{op\+\_\+str}{, }\item[{}]{op\+\_\+macro}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{/*\ NOLINTBEGIN(cppcoreguidelines-\/missing-\/std-\/forward)\ */}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a47e9d3609dfcc90b9a630ff33b9524d6}{DOCTEST\_NOINLINE}}\ \doxymbox{\hyperlink{doctest_8h_ad668a8259af64e2e74d56358fd57253a}{SFINAE\_OP}}(Result,\ op)\ \textcolor{keyword}{operator}\ op(R\ \&\&rhs)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{bool}\ res\ =\ op\_macro(\doxymbox{\hyperlink{namespacedoctest_1_1detail_abbc953c3dbd6ccfa4097de9b68529187}{doctest::detail::forward<const\ L>}}(lhs),\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_abbc953c3dbd6ccfa4097de9b68529187}{doctest::detail::forward<R>}}(rhs));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (m\_at\ \&\ assertType::is\_false)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ res\ =\ !res;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (!res\ ||\ \doxymbox{\hyperlink{namespacedoctest_a13c02a469cfc2264d547fc0fc3a55569}{doctest::getContextOptions}}()-\/>success)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Result(res,\ stringifyBinaryExpr(lhs,\ op\_str,\ rhs));\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ Result(res);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{comment}{/*\ NOLINTEND(cppcoreguidelines-\/missing-\/std-\/forward)\ */}}
+
+\end{DoxyCode}
+\Hypertarget{expression_8h_ad668a8259af64e2e74d56358fd57253a}\index{expression.h@{expression.h}!SFINAE\_OP@{SFINAE\_OP}}
+\index{SFINAE\_OP@{SFINAE\_OP}!expression.h@{expression.h}}
+\doxysubsubsection{\texorpdfstring{SFINAE\_OP}{SFINAE\_OP}}
+{\footnotesize\ttfamily \label{expression_8h_ad668a8259af64e2e74d56358fd57253a} 
+\+\#define SFINAE\+\_\+\+OP(\begin{DoxyParamCaption}\item[{}]{ret}{, }\item[{}]{op}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{decltype}((void)(\doxymbox{\hyperlink{namespacedoctest_1_1detail_aa1b8f66e23790ed5d9643075197eaf5f}{doctest::detail::declval<L>}}()\ op\ \doxymbox{\hyperlink{namespacedoctest}{doctest}}::detail::declval<R>()),\ ret\{\})}
+
+\end{DoxyCode}

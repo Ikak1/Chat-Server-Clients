@@ -1,0 +1,60 @@
+\doxysection{traversal.\+h}
+\hypertarget{traversal_8h_source}{}\label{traversal_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/traversal.h@{build/\_deps/doctest-\/src/doctest/parts/private/traversal.h}}
+\doxymbox{\hyperlink{traversal_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_TRAVERSAL}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_TRAVERSAL}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{subcase_8h}{doctest/parts/public/subcase.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_decision_point}{DecisionPoint}}\ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Number\ of\ branches\ available\ at\ this\ depth\ for\ the\ current\ traversal\ path.}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_decision_point_af52ce9c75cfd8e7cea081bcbb3168a8a}{branch\_count}}\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Encountered\ sibling\ subcases\ in\ source\ order\ for\ subcase\ decision\ points.}}
+\DoxyCodeLine{00018\ \ \ \ \ std::vector<SubcaseSignature>\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_decision_point_a72192d4432cda2586029447bff6eb327}{subcases}};}
+\DoxyCodeLine{00019\ \};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state}{TraversalState}}\ \{}
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a826e39673cde25074f7fd2a2637fcc5f}{activeSubcaseDepth}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ m\_activeSubcaseDepth;}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_af66921976738acaabd8973e012197dd3}{resetForTestCase}}();}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_adf62006097135c7f726621ba59d07dc6}{resetForRun}}();}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_ab0d68cd2b905c01ffa58a0aa4ac75693}{advance}}();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a704217cf9adf077f3fb93fbf81e2e0eb}{tryEnterSubcase}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&signature);}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a61172c18ec96fea1084b888d2357af47}{leaveSubcase}}();}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_ac42f55dabda8627372c4b88e58120f8e}{unwindActiveSubcases}}();}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_aa1bc9c0c29b099b63f782072546d1aae}{acquireGeneratorIndex}}(\textcolor{keywordtype}{size\_t}\ count);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ decisionPath\ is\ the\ selected\ traversal\ prefix;\ discoveredDecisionPath\ is\ rebuilt}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ on\ each\ rerun\ to\ describe\ the\ branches\ encountered\ at\ each\ depth.}}
+\DoxyCodeLine{00038\ \ \ \ \ std::vector<DecisionPoint>\ m\_discoveredDecisionPath;}
+\DoxyCodeLine{00039\ \ \ \ \ std::vector<size\_t>\ m\_decisionPath;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ m\_decisionDepth\ =\ 0;}
+\DoxyCodeLine{00041\ \ \ \ \ std::vector<size\_t>\ m\_enteredSubcaseDepths;}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ m\_activeSubcaseDepth\ =\ 0;}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_decision_point}{DecisionPoint}}\ \&ensureDecisionPointAtCurrentDepth();}
+\DoxyCodeLine{00045\ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00048\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_TRAVERSAL}}
+
+\end{DoxyCode}

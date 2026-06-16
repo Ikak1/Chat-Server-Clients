@@ -1,0 +1,174 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+examples/\+all\+\_\+features/\+stringification.cpp}
+\hypertarget{stringification_8cpp}{}\label{stringification_8cpp}\index{build/\_deps/doctest-\/src/examples/all\_features/stringification.cpp@{build/\_deps/doctest-\/src/examples/all\_features/stringification.cpp}}
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+{\ttfamily \+\#include $<$utility$>$}\newline
+{\ttfamily \+\#include "{}header.\+h"{}}\newline
+{\ttfamily \+\#include $<$string$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$list$>$}\newline
+{\ttfamily \+\#include $<$sstream$>$}\newline
+{\ttfamily \+\#include $<$limits$>$}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{struct_n_1_1_a}{N::\+A}}
+\item 
+struct \doxymbox{\hyperlink{struct_n_1_1_b}{N::\+B}}
+\item 
+struct \doxymbox{\hyperlink{struct_n_1_1_c}{N::\+C}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_string_maker_3_01std_1_1list_3_01_t_01_4_01_4}{doctest::\+\+String\+Maker$<$ std::\+list$<$ T $>$ $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_my_type}{My\+Type$<$ T, K $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_my_type_inherited}{My\+Type\+Inherited$<$ T $>$}}
+\item 
+struct \doxymbox{\hyperlink{struct_bar_1_1_foo}{Bar::\+\+Foo}}
+\item 
+struct \doxymbox{\hyperlink{struct_bar_1_1_my_other_type}{Bar::\+\+My\+Other\+Type}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespace_n}{N}}
+\item 
+namespace \doxymbox{\hyperlink{namespacestd}{std}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespace_bar}{Bar}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{stringification_8cpp_a2acdc4aa0f128c9b2788707db3e6935e}{MOVE}}~std::\+move
+\item 
+\+\#define \doxymbox{\hyperlink{stringification_8cpp_abeaeba4cdc724ae205a847a2ebfda0d2}{CHECK\+\_\+\+NOT\+\_\+\+DEFAULT\+\_\+\+STR}}(var)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Перечисления}
+\begin{DoxyCompactItemize}
+\item 
+enum class \doxymbox{\hyperlink{stringification_8cpp_aa621f6f849ec2327dabfc4392fd59a70}{Foo}} 
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_ab7f7193b4d4c7d9637654176043d3fe6}{TEST\+\_\+\+CASE}} ("{}operator$<$$<$"{})
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_ac8a97062cf1ee8926569324eadb93ac4}{TEST\+\_\+\+CASE}} ("{}no headers"{})
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \& \doxymbox{\hyperlink{namespacestd_a4f759b8f7d019aba865c741ed5df68dc}{std::\+operator$<$$<$}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \&stream, const vector$<$ T $>$ \&in)
+\item 
+{\footnotesize template$<$typename T, typename K$>$ }\\bool \doxymbox{\hyperlink{stringification_8cpp_a1f781ff7a0bf5be5472c21f819671121}{operator==}} (const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&lhs, const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&rhs)
+\item 
+{\footnotesize template$<$typename T, typename K$>$ }\\\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& \doxymbox{\hyperlink{stringification_8cpp_a9e947501f968e72964f20080e5099723}{operator$<$$<$}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&stream, const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&in)
+\item 
+\doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::\+\+String}} \doxymbox{\hyperlink{namespace_bar_afaaac24a49a90d14978aceb5d1212451}{Bar::\+to\+String}} (const \doxymbox{\hyperlink{struct_bar_1_1_foo}{Foo}} \&)
+\item 
+{\footnotesize template$<$class OStream$>$ }\\OStream \& \doxymbox{\hyperlink{namespace_bar_a69b6b7aa4d2fa9bf7f2f368f079e46e8}{Bar::\+operator$<$$<$}} (OStream \&stream, const \doxymbox{\hyperlink{struct_bar_1_1_my_other_type}{My\+Other\+Type}} \&in)
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_ac49781eb2fe15b0a1820ba0e3ef1558e}{REGISTER\+\_\+\+EXCEPTION\+\_\+\+TRANSLATOR}} (\doxymbox{\hyperlink{struct_my_type_inherited}{My\+Type\+Inherited}}$<$ int $>$ \&ex)
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_a26a9fbf928bf7887fb023d7f7ca1e5d5}{TEST\+\_\+\+CASE}} ("{}all asserts should fail and show how the objects get stringified"{})
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_a59e8cda39bc152624b5ef0099060d9f6}{TEST\+\_\+\+CASE}} ("{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that registers an exception translator for int and then throws one"{})
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_a570b5ac76d01ac55c9c255d67f3defe8}{TEST\+\_\+\+CASE}} ("{}pointer comparisons"{})
+\item 
+\doxymbox{\hyperlink{stringification_8cpp_a87313e3745c4de13fed5fe76546dd04d}{TEST\+\_\+\+CASE}} ("{}enum with operator$<$$<$"{})
+\end{DoxyCompactItemize}
+
+
+\label{stringification_8cpp_doc-define-members}
+\Hypertarget{stringification_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{stringification_8cpp_abeaeba4cdc724ae205a847a2ebfda0d2}\index{stringification.cpp@{stringification.cpp}!CHECK\_NOT\_DEFAULT\_STR@{CHECK\_NOT\_DEFAULT\_STR}}
+\index{CHECK\_NOT\_DEFAULT\_STR@{CHECK\_NOT\_DEFAULT\_STR}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{CHECK\_NOT\_DEFAULT\_STR}{CHECK\_NOT\_DEFAULT\_STR}}
+{\footnotesize\ttfamily \label{stringification_8cpp_abeaeba4cdc724ae205a847a2ebfda0d2} 
+\+\#define CHECK\+\_\+\+NOT\+\_\+\+DEFAULT\+\_\+\+STR(\begin{DoxyParamCaption}\item[{}]{var}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a836cca6b6ed3a1706353f6d1bca0935f}{CHECK}}(toString(var)\ !=\ \textcolor{stringliteral}{"{}\{?\}"{}})}
+
+\end{DoxyCode}
+\Hypertarget{stringification_8cpp_a2acdc4aa0f128c9b2788707db3e6935e}\index{stringification.cpp@{stringification.cpp}!MOVE@{MOVE}}
+\index{MOVE@{MOVE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{MOVE}{MOVE}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a2acdc4aa0f128c9b2788707db3e6935e} 
+\+\#define MOVE~std::\+move}
+
+
+
+\label{stringification_8cpp_doc-enum-members}
+\Hypertarget{stringification_8cpp_doc-enum-members}
+\doxysubsection{Перечисления}
+\Hypertarget{stringification_8cpp_aa621f6f849ec2327dabfc4392fd59a70}\index{stringification.cpp@{stringification.cpp}!Foo@{Foo}}
+\index{Foo@{Foo}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{Foo}{Foo}}
+{\footnotesize\ttfamily \label{stringification_8cpp_aa621f6f849ec2327dabfc4392fd59a70} 
+enum class \doxymbox{\hyperlink{stringification_8cpp_aa621f6f849ec2327dabfc4392fd59a70}{Foo}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+\label{stringification_8cpp_doc-func-members}
+\Hypertarget{stringification_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{stringification_8cpp_a9e947501f968e72964f20080e5099723}\index{stringification.cpp@{stringification.cpp}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a9e947501f968e72964f20080e5099723} 
+template$<$typename T, typename K$>$ \\
+\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \& operator$<$$<$ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}} \&}]{stream}{, }\item[{const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&}]{in}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_a1f781ff7a0bf5be5472c21f819671121}\index{stringification.cpp@{stringification.cpp}!operator==@{operator==}}
+\index{operator==@{operator==}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a1f781ff7a0bf5be5472c21f819671121} 
+template$<$typename T, typename K$>$ \\
+bool operator== (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&}]{lhs}{, }\item[{const \doxymbox{\hyperlink{struct_my_type}{My\+Type}}$<$ T, K $>$ \&}]{rhs}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_ac49781eb2fe15b0a1820ba0e3ef1558e}\index{stringification.cpp@{stringification.cpp}!REGISTER\_EXCEPTION\_TRANSLATOR@{REGISTER\_EXCEPTION\_TRANSLATOR}}
+\index{REGISTER\_EXCEPTION\_TRANSLATOR@{REGISTER\_EXCEPTION\_TRANSLATOR}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{REGISTER\_EXCEPTION\_TRANSLATOR()}{REGISTER\_EXCEPTION\_TRANSLATOR()}}
+{\footnotesize\ttfamily \label{stringification_8cpp_ac49781eb2fe15b0a1820ba0e3ef1558e} 
+REGISTER\+\_\+\+EXCEPTION\+\_\+\+TRANSLATOR (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{struct_my_type_inherited}{My\+Type\+Inherited}}$<$ int $>$ \&}]{ex}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_a59e8cda39bc152624b5ef0099060d9f6}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a59e8cda39bc152624b5ef0099060d9f6} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}a \doxymbox{\hyperlink{how__subcases__work_8cpp_ae1a3968e7947464bee7714f6d43b7002}{test}} case that registers an exception translator for int and then throws one"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_a26a9fbf928bf7887fb023d7f7ca1e5d5}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a26a9fbf928bf7887fb023d7f7ca1e5d5} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}all asserts should fail and show how the objects get stringified"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_a87313e3745c4de13fed5fe76546dd04d}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a87313e3745c4de13fed5fe76546dd04d} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}enum with operator$<$$<$"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_ac8a97062cf1ee8926569324eadb93ac4}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_ac8a97062cf1ee8926569324eadb93ac4} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}no headers"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_ab7f7193b4d4c7d9637654176043d3fe6}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_ab7f7193b4d4c7d9637654176043d3fe6} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}operator$<$$<$"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{stringification_8cpp_a570b5ac76d01ac55c9c255d67f3defe8}\index{stringification.cpp@{stringification.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!stringification.cpp@{stringification.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
+{\footnotesize\ttfamily \label{stringification_8cpp_a570b5ac76d01ac55c9c255d67f3defe8} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}pointer comparisons"{}}]{}{}\end{DoxyParamCaption})}
+

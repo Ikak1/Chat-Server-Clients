@@ -1,0 +1,497 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/doctest/parts/public/warnings.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('warnings_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл warnings.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="compiler_8h_source.html">doctest/parts/public/compiler.h</a>&quot;</code><br />
+</div>
+<p><a href="warnings_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a628491cf2971a026350d5401986bf6d3" id="r_a628491cf2971a026350d5401986bf6d3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a628491cf2971a026350d5401986bf6d3">DOCTEST_CLANG_SUPPRESS_WARNING_PUSH</a></td></tr>
+<tr class="memitem:abfc21b2dc3aad9632b9e2689f468646c" id="r_abfc21b2dc3aad9632b9e2689f468646c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abfc21b2dc3aad9632b9e2689f468646c">DOCTEST_CLANG_SUPPRESS_WARNING</a>(w)</td></tr>
+<tr class="memitem:a569dfd3f8dfae352f35e8f62aadbdbc4" id="r_a569dfd3f8dfae352f35e8f62aadbdbc4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a569dfd3f8dfae352f35e8f62aadbdbc4">DOCTEST_CLANG_SUPPRESS_WARNING_POP</a></td></tr>
+<tr class="memitem:aeffeb8afb2053d165c856f4ee520b62b" id="r_aeffeb8afb2053d165c856f4ee520b62b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aeffeb8afb2053d165c856f4ee520b62b">DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH</a>(w)</td></tr>
+<tr class="memitem:a8015d10af2883db80a955ce0d523886d" id="r_a8015d10af2883db80a955ce0d523886d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8015d10af2883db80a955ce0d523886d">DOCTEST_GCC_SUPPRESS_WARNING_PUSH</a></td></tr>
+<tr class="memitem:a361747fc17fa1c6609c3cc939b4fc983" id="r_a361747fc17fa1c6609c3cc939b4fc983"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a361747fc17fa1c6609c3cc939b4fc983">DOCTEST_GCC_SUPPRESS_WARNING</a>(w)</td></tr>
+<tr class="memitem:a656f7b58766e5e82f1799da962ebc17c" id="r_a656f7b58766e5e82f1799da962ebc17c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a656f7b58766e5e82f1799da962ebc17c">DOCTEST_GCC_SUPPRESS_WARNING_POP</a></td></tr>
+<tr class="memitem:a93a351e10b8ce997502f34e89a755b6e" id="r_a93a351e10b8ce997502f34e89a755b6e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a93a351e10b8ce997502f34e89a755b6e">DOCTEST_GCC_SUPPRESS_WARNING_WITH_PUSH</a>(w)</td></tr>
+<tr class="memitem:aec6d713a9dde361b8e68afe78c5bf3cf" id="r_aec6d713a9dde361b8e68afe78c5bf3cf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aec6d713a9dde361b8e68afe78c5bf3cf">DOCTEST_MSVC_SUPPRESS_WARNING_PUSH</a></td></tr>
+<tr class="memitem:ac5c55a5916aeff43fc7c2b61a41bcd88" id="r_ac5c55a5916aeff43fc7c2b61a41bcd88"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac5c55a5916aeff43fc7c2b61a41bcd88">DOCTEST_MSVC_SUPPRESS_WARNING</a>(w)</td></tr>
+<tr class="memitem:a540e6314c4b71317f3459f0117e14bc8" id="r_a540e6314c4b71317f3459f0117e14bc8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a></td></tr>
+<tr class="memitem:a2199aafb8016ab6daca23c2cc6170428" id="r_a2199aafb8016ab6daca23c2cc6170428"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2199aafb8016ab6daca23c2cc6170428">DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH</a>(w)</td></tr>
+<tr class="memitem:aaa68efffb0caa0ca168f1caecaba0f55" id="r_aaa68efffb0caa0ca168f1caecaba0f55"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aaa68efffb0caa0ca168f1caecaba0f55">DOCTEST_SUPPRESS_COMMON_WARNINGS_PUSH</a></td></tr>
+<tr class="memitem:a2484e01b68cc6e0fd707064a36b4be14" id="r_a2484e01b68cc6e0fd707064a36b4be14"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2484e01b68cc6e0fd707064a36b4be14">DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</a></td></tr>
+<tr class="memitem:af92650e5f38f81445375a992252c4640" id="r_af92650e5f38f81445375a992252c4640"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af92650e5f38f81445375a992252c4640">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</a></td></tr>
+<tr class="memitem:a6dc2d5f1a9c42727f102d6b3483265c8" id="r_a6dc2d5f1a9c42727f102d6b3483265c8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6dc2d5f1a9c42727f102d6b3483265c8">DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP</a>&#160;&#160;&#160;<a class="el" href="#a2484e01b68cc6e0fd707064a36b4be14">DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</a></td></tr>
+<tr class="memitem:af9432e70db61ee2dbd42de1961c72773" id="r_af9432e70db61ee2dbd42de1961c72773"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af9432e70db61ee2dbd42de1961c72773">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</a></td></tr>
+<tr class="memitem:a7da10be455e05a5714e809d54d57fee7" id="r_a7da10be455e05a5714e809d54d57fee7"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7da10be455e05a5714e809d54d57fee7">DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP</a>&#160;&#160;&#160;<a class="el" href="#a2484e01b68cc6e0fd707064a36b4be14">DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</a></td></tr>
+<tr class="memitem:ad3e5c37dc8bd7b0f9346c99c6aab2d1d" id="r_ad3e5c37dc8bd7b0f9346c99c6aab2d1d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad3e5c37dc8bd7b0f9346c99c6aab2d1d">DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_BEGIN</a></td></tr>
+<tr class="memitem:acca96650713994a51c3deb8e4bdec43d" id="r_acca96650713994a51c3deb8e4bdec43d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acca96650713994a51c3deb8e4bdec43d">DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END</a>&#160;&#160;&#160;<a class="el" href="#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Макросы</h2>
+<a id="abfc21b2dc3aad9632b9e2689f468646c" name="abfc21b2dc3aad9632b9e2689f468646c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfc21b2dc3aad9632b9e2689f468646c">&#9670;&#160;</a></span>DOCTEST_CLANG_SUPPRESS_WARNING</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CLANG_SUPPRESS_WARNING</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a569dfd3f8dfae352f35e8f62aadbdbc4" name="a569dfd3f8dfae352f35e8f62aadbdbc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a569dfd3f8dfae352f35e8f62aadbdbc4">&#9670;&#160;</a></span>DOCTEST_CLANG_SUPPRESS_WARNING_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CLANG_SUPPRESS_WARNING_POP</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a628491cf2971a026350d5401986bf6d3" name="a628491cf2971a026350d5401986bf6d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a628491cf2971a026350d5401986bf6d3">&#9670;&#160;</a></span>DOCTEST_CLANG_SUPPRESS_WARNING_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CLANG_SUPPRESS_WARNING_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeffeb8afb2053d165c856f4ee520b62b" name="aeffeb8afb2053d165c856f4ee520b62b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeffeb8afb2053d165c856f4ee520b62b">&#9670;&#160;</a></span>DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CLANG_SUPPRESS_WARNING_WITH_PUSH</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a361747fc17fa1c6609c3cc939b4fc983" name="a361747fc17fa1c6609c3cc939b4fc983"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a361747fc17fa1c6609c3cc939b4fc983">&#9670;&#160;</a></span>DOCTEST_GCC_SUPPRESS_WARNING</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_GCC_SUPPRESS_WARNING</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a656f7b58766e5e82f1799da962ebc17c" name="a656f7b58766e5e82f1799da962ebc17c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a656f7b58766e5e82f1799da962ebc17c">&#9670;&#160;</a></span>DOCTEST_GCC_SUPPRESS_WARNING_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_GCC_SUPPRESS_WARNING_POP</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8015d10af2883db80a955ce0d523886d" name="a8015d10af2883db80a955ce0d523886d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8015d10af2883db80a955ce0d523886d">&#9670;&#160;</a></span>DOCTEST_GCC_SUPPRESS_WARNING_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_GCC_SUPPRESS_WARNING_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a93a351e10b8ce997502f34e89a755b6e" name="a93a351e10b8ce997502f34e89a755b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93a351e10b8ce997502f34e89a755b6e">&#9670;&#160;</a></span>DOCTEST_GCC_SUPPRESS_WARNING_WITH_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_GCC_SUPPRESS_WARNING_WITH_PUSH</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad3e5c37dc8bd7b0f9346c99c6aab2d1d" name="ad3e5c37dc8bd7b0f9346c99c6aab2d1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3e5c37dc8bd7b0f9346c99c6aab2d1d">&#9670;&#160;</a></span>DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_BEGIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_BEGIN</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">DOCTEST_MSVC_SUPPRESS_WARNING_PUSH                                                                                 \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4548) <span class="comment">/* before comma no effect; expected side - effect */</span>                           \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4265) <span class="comment">/* virtual functions, but destructor is not virtual */</span>                         \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4986) <span class="comment">/* exception specification does not match previous */</span>                          \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4350) <span class="comment">/* &#39;member1&#39; called instead of &#39;member2&#39; */</span>                                    \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4668) <span class="comment">/* not defined as a preprocessor macro */</span>                                      \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4365) <span class="comment">/* signed/unsigned mismatch */</span>                                                 \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4774) <span class="comment">/* format string not a string literal */</span>                                       \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4820) <span class="comment">/* padding */</span>                                                                  \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4625) <span class="comment">/* copy constructor was implicitly deleted */</span>                                  \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4626) <span class="comment">/* assignment operator was implicitly deleted */</span>                               \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5027) <span class="comment">/* move assignment operator implicitly deleted */</span>                              \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5026) <span class="comment">/* move constructor was implicitly deleted */</span>                                  \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4623) <span class="comment">/* default constructor was implicitly deleted */</span>                               \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5039) <span class="comment">/* pointer to pot. throwing function passed to extern C */</span>                     \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5045) <span class="comment">/* Spectre mitigation for memory load */</span>                                       \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5105) <span class="comment">/* macro producing &#39;defined&#39; has undefined behavior */</span>                         \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4738) <span class="comment">/* storing float result in memory, loss of performance */</span>                      \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(5262) <span class="comment">/* implicit fall-through */</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="acca96650713994a51c3deb8e4bdec43d" name="acca96650713994a51c3deb8e4bdec43d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acca96650713994a51c3deb8e4bdec43d">&#9670;&#160;</a></span>DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END&#160;&#160;&#160;<a class="el" href="#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac5c55a5916aeff43fc7c2b61a41bcd88" name="ac5c55a5916aeff43fc7c2b61a41bcd88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5c55a5916aeff43fc7c2b61a41bcd88">&#9670;&#160;</a></span>DOCTEST_MSVC_SUPPRESS_WARNING</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MSVC_SUPPRESS_WARNING</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a540e6314c4b71317f3459f0117e14bc8" name="a540e6314c4b71317f3459f0117e14bc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a540e6314c4b71317f3459f0117e14bc8">&#9670;&#160;</a></span>DOCTEST_MSVC_SUPPRESS_WARNING_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MSVC_SUPPRESS_WARNING_POP</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aec6d713a9dde361b8e68afe78c5bf3cf" name="aec6d713a9dde361b8e68afe78c5bf3cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec6d713a9dde361b8e68afe78c5bf3cf">&#9670;&#160;</a></span>DOCTEST_MSVC_SUPPRESS_WARNING_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MSVC_SUPPRESS_WARNING_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2199aafb8016ab6daca23c2cc6170428" name="a2199aafb8016ab6daca23c2cc6170428"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2199aafb8016ab6daca23c2cc6170428">&#9670;&#160;</a></span>DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_MSVC_SUPPRESS_WARNING_WITH_PUSH</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>w</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2484e01b68cc6e0fd707064a36b4be14" name="a2484e01b68cc6e0fd707064a36b4be14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2484e01b68cc6e0fd707064a36b4be14">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">DOCTEST_CLANG_SUPPRESS_WARNING_POP                                                                                 \</div>
+<div class="line">DOCTEST_GCC_SUPPRESS_WARNING_POP                                                                                   \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING_POP</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="aaa68efffb0caa0ca168f1caecaba0f55" name="aaa68efffb0caa0ca168f1caecaba0f55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa68efffb0caa0ca168f1caecaba0f55">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_COMMON_WARNINGS_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_COMMON_WARNINGS_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7da10be455e05a5714e809d54d57fee7" name="a7da10be455e05a5714e809d54d57fee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7da10be455e05a5714e809d54d57fee7">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_PRIVATE_WARNINGS_POP&#160;&#160;&#160;<a class="el" href="#a2484e01b68cc6e0fd707064a36b4be14">DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af9432e70db61ee2dbd42de1961c72773" name="af9432e70db61ee2dbd42de1961c72773"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9432e70db61ee2dbd42de1961c72773">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_PRIVATE_WARNINGS_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6dc2d5f1a9c42727f102d6b3483265c8" name="a6dc2d5f1a9c42727f102d6b3483265c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dc2d5f1a9c42727f102d6b3483265c8">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_PUBLIC_WARNINGS_POP&#160;&#160;&#160;<a class="el" href="#a2484e01b68cc6e0fd707064a36b4be14">DOCTEST_SUPPRESS_COMMON_WARNINGS_POP</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af92650e5f38f81445375a992252c4640" name="af92650e5f38f81445375a992252c4640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af92650e5f38f81445375a992252c4640">&#9670;&#160;</a></span>DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_SUPPRESS_PUBLIC_WARNINGS_PUSH</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Макроопределение:</b><div class="fragment"><div class="line">DOCTEST_SUPPRESS_COMMON_WARNINGS_PUSH                                                                              \</div>
+<div class="line">                                                                                                                   \</div>
+<div class="line">DOCTEST_CLANG_SUPPRESS_WARNING(<span class="stringliteral">&quot;-Wnon-virtual-dtor&quot;</span>)                                                               \</div>
+<div class="line">DOCTEST_CLANG_SUPPRESS_WARNING(<span class="stringliteral">&quot;-Wdeprecated&quot;</span>)                                                                     \</div>
+<div class="line">                                                                                                                   \</div>
+<div class="line">DOCTEST_GCC_SUPPRESS_WARNING(<span class="stringliteral">&quot;-Wctor-dtor-privacy&quot;</span>)                                                                \</div>
+<div class="line">DOCTEST_GCC_SUPPRESS_WARNING(<span class="stringliteral">&quot;-Wnon-virtual-dtor&quot;</span>)                                                                 \</div>
+<div class="line">DOCTEST_GCC_SUPPRESS_WARNING(<span class="stringliteral">&quot;-Wsign-promo&quot;</span>)                                                                       \</div>
+<div class="line">                                                                                                                   \</div>
+<div class="line">DOCTEST_MSVC_SUPPRESS_WARNING(4623) <span class="comment">/* default constructor was implicitly deleted */</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_6bfdab46f014b848d1179c5936885fe7.html">public</a></li><li class="navelem"><a href="warnings_8h.html">warnings.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

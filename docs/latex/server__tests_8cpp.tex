@@ -1,0 +1,239 @@
+\doxysection{Файл tests/\+server\+\_\+tests.cpp}
+\hypertarget{server__tests_8cpp}{}\label{server__tests_8cpp}\index{tests/server\_tests.cpp@{tests/server\_tests.cpp}}
+{\ttfamily \+\#include "{}doctest/\+doctest.\+h"{}}\newline
+{\ttfamily \+\#include "{}server.\+h"{}}\newline
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$fstream$>$}\newline
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{server__tests_8cpp_a623b8690a262536536a43eab2d7df03d}{DOCTEST\+\_\+\+CONFIG\+\_\+\+IMPLEMENT\+\_\+\+WITH\+\_\+\+MAIN}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{server__tests_8cpp_a755ee993c2d4e9d422c37990b15afa37}{reset\+State}} ()
+\item 
+void \doxymbox{\hyperlink{server__tests_8cpp_ab03a762bd4ab1f39e2cb7d3a1fa3067f}{make\+Pair}} (int fds\+[2]\+)
+\item 
+\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \doxymbox{\hyperlink{server__tests_8cpp_ad780d81f271185f189e468a67cff5b2e}{read\+From}} (int fd)
+\item 
+void \doxymbox{\hyperlink{server__tests_8cpp_a2e92bb3f47fa6ba6f16c1e141e2c9b5a}{open\+Test\+Log}} ()
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_af55e2e99d5ada82146cb8d0492a3e317}{TEST\+\_\+\+CASE}} ("{}сurrent\+Time"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_acece6b77595b454db6ac3e17690ff9e1}{TEST\+\_\+\+CASE}} ("{}find\+Fd\+By\+Nickname -\/ сущ польз"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a9ee192c5a28536b5aa4787308dc4f85b}{TEST\+\_\+\+CASE}} ("{}find\+Fd\+By\+Nickname -\/ не сущ"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ac6e784d53230ceb68150178d84571568}{TEST\+\_\+\+CASE}} ("{}find\+Fd\+By\+Nickname -\/ пустой список клиентов"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a6390ac6640c9737a08b552f59c659865}{TEST\+\_\+\+CASE}} ("{}write\+Log -\/ файл не открыт"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a89384dee266d5e79b8f77110226b1f39}{TEST\+\_\+\+CASE}} ("{}write\+Log -\/ файл открыт"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ad192236146d2c8573b24a91203aee2fe}{TEST\+\_\+\+CASE}} ("{}send\+To -\/ нет сущ пользователь"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a767df91dbcb80f31b1386f4acdf7c208}{TEST\+\_\+\+CASE}} ("{}send\+To -\/ успешная отправка"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ac2c840d08a10fbd0e6bc7cbb4dd18b96}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+pm без аргументов"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_afbb84614dbeb5589d421ca2807ee72dd}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+pm не сущ пользователь"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a721713e5e0e11b32fd5f602a4a585143}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+pm успешная отправка"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a3eac5ac5bf1078e7061d35ea9ea2d69c}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+rename без ника"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ac6219136e611d465020691bad79b2c32}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+rename занят ник"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_acf33c727f9b28c42bb631fed733b684d}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+rename успешная смена"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_afcd4921ed910cb89042f1a14de662475}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ неизвестная команда"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_aaf84c761299e1ace958a1f3728867724}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+help успешная отправка"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ab22432c7d7458ec347b747cfb5ccac9b}{TEST\+\_\+\+CASE}} ("{}handle\+Command -\/ /\+list показывает онлайн список"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_ab46570d08ca184d812f5a385fcf21cff}{TEST\+\_\+\+CASE}} ("{}broadcast -\/ шлёт всем кроме отправителя"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a7767b2f6785dc70f529418d2b371a2c6}{TEST\+\_\+\+CASE}} ("{}broadcast -\/ неправильный клиент"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a6d91ca527ea1d993d84d3766434c96b9}{TEST\+\_\+\+CASE}} ("{}broadcast -\/ лог закрыт"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a3a0e77c3804881651a078b083ab863c6}{TEST\+\_\+\+CASE}} ("{}broadcast\+All -\/ шлёт всем"{})
+\item 
+\doxymbox{\hyperlink{server__tests_8cpp_a63d94b785c25786eb9a4c76048a24153}{TEST\+\_\+\+CASE}} ("{}broadcast\+All -\/ лог закрыт"{})
+\end{DoxyCompactItemize}
+
+
+\label{server__tests_8cpp_doc-define-members}
+\Hypertarget{server__tests_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{server__tests_8cpp_a623b8690a262536536a43eab2d7df03d}\index{server\_tests.cpp@{server\_tests.cpp}!DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN@{DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN}}
+\index{DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN@{DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN}{DOCTEST\_CONFIG\_IMPLEMENT\_WITH\_MAIN}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a623b8690a262536536a43eab2d7df03d} 
+\+\#define DOCTEST\+\_\+\+CONFIG\+\_\+\+IMPLEMENT\+\_\+\+WITH\+\_\+\+MAIN}
+
+
+
+\label{server__tests_8cpp_doc-func-members}
+\Hypertarget{server__tests_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{server__tests_8cpp_ab03a762bd4ab1f39e2cb7d3a1fa3067f}\index{server\_tests.cpp@{server\_tests.cpp}!makePair@{makePair}}
+\index{makePair@{makePair}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{makePair()}{makePair()}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ab03a762bd4ab1f39e2cb7d3a1fa3067f} 
+void make\+Pair (\begin{DoxyParamCaption}\item[{int}]{fds}{\+[2]\+}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a2e92bb3f47fa6ba6f16c1e141e2c9b5a}\index{server\_tests.cpp@{server\_tests.cpp}!openTestLog@{openTestLog}}
+\index{openTestLog@{openTestLog}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{openTestLog()}{openTestLog()}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a2e92bb3f47fa6ba6f16c1e141e2c9b5a} 
+void open\+Test\+Log (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ad780d81f271185f189e468a67cff5b2e}\index{server\_tests.cpp@{server\_tests.cpp}!readFrom@{readFrom}}
+\index{readFrom@{readFrom}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{readFrom()}{readFrom()}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ad780d81f271185f189e468a67cff5b2e} 
+\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} read\+From (\begin{DoxyParamCaption}\item[{int}]{fd}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a755ee993c2d4e9d422c37990b15afa37}\index{server\_tests.cpp@{server\_tests.cpp}!resetState@{resetState}}
+\index{resetState@{resetState}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{resetState()}{resetState()}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a755ee993c2d4e9d422c37990b15afa37} 
+void reset\+State (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_af55e2e99d5ada82146cb8d0492a3e317}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [1/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_af55e2e99d5ada82146cb8d0492a3e317} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}сurrent\+Time"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a6d91ca527ea1d993d84d3766434c96b9}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [2/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a6d91ca527ea1d993d84d3766434c96b9} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}broadcast -\/ лог закрыт"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a7767b2f6785dc70f529418d2b371a2c6}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [3/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a7767b2f6785dc70f529418d2b371a2c6} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}broadcast -\/ неправильный клиент"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ab46570d08ca184d812f5a385fcf21cff}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [4/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ab46570d08ca184d812f5a385fcf21cff} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}broadcast -\/ шлёт всем кроме отправителя"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a63d94b785c25786eb9a4c76048a24153}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [5/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a63d94b785c25786eb9a4c76048a24153} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}broadcast\+All -\/ лог закрыт"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a3a0e77c3804881651a078b083ab863c6}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [6/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a3a0e77c3804881651a078b083ab863c6} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}broadcast\+All -\/ шлёт всем"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a9ee192c5a28536b5aa4787308dc4f85b}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [7/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a9ee192c5a28536b5aa4787308dc4f85b} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}find\+Fd\+By\+Nickname -\/ не сущ"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ac6e784d53230ceb68150178d84571568}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [8/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ac6e784d53230ceb68150178d84571568} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}find\+Fd\+By\+Nickname -\/ пустой список клиентов"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_acece6b77595b454db6ac3e17690ff9e1}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [9/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_acece6b77595b454db6ac3e17690ff9e1} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}find\+Fd\+By\+Nickname -\/ сущ польз"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_afcd4921ed910cb89042f1a14de662475}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [10/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_afcd4921ed910cb89042f1a14de662475} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ неизвестная команда"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_aaf84c761299e1ace958a1f3728867724}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [11/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_aaf84c761299e1ace958a1f3728867724} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+help успешная отправка"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ab22432c7d7458ec347b747cfb5ccac9b}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [12/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ab22432c7d7458ec347b747cfb5ccac9b} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+list показывает онлайн список"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ac2c840d08a10fbd0e6bc7cbb4dd18b96}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [13/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ac2c840d08a10fbd0e6bc7cbb4dd18b96} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+pm без аргументов"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_afbb84614dbeb5589d421ca2807ee72dd}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [14/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_afbb84614dbeb5589d421ca2807ee72dd} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+pm не сущ пользователь"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a721713e5e0e11b32fd5f602a4a585143}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [15/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a721713e5e0e11b32fd5f602a4a585143} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+pm успешная отправка"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a3eac5ac5bf1078e7061d35ea9ea2d69c}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [16/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a3eac5ac5bf1078e7061d35ea9ea2d69c} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+rename без ника"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ac6219136e611d465020691bad79b2c32}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [17/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ac6219136e611d465020691bad79b2c32} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+rename занят ник"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_acf33c727f9b28c42bb631fed733b684d}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [18/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_acf33c727f9b28c42bb631fed733b684d} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}handle\+Command -\/ /\+rename успешная смена"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_ad192236146d2c8573b24a91203aee2fe}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [19/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_ad192236146d2c8573b24a91203aee2fe} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}send\+To -\/ нет сущ пользователь"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a767df91dbcb80f31b1386f4acdf7c208}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [20/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a767df91dbcb80f31b1386f4acdf7c208} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}send\+To -\/ успешная отправка"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a6390ac6640c9737a08b552f59c659865}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [21/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a6390ac6640c9737a08b552f59c659865} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}write\+Log -\/ файл не открыт"{}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{server__tests_8cpp_a89384dee266d5e79b8f77110226b1f39}\index{server\_tests.cpp@{server\_tests.cpp}!TEST\_CASE@{TEST\_CASE}}
+\index{TEST\_CASE@{TEST\_CASE}!server\_tests.cpp@{server\_tests.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_CASE()}{TEST\_CASE()}\hspace{0.1cm}{\footnotesize\ttfamily [22/22]}}
+{\footnotesize\ttfamily \label{server__tests_8cpp_a89384dee266d5e79b8f77110226b1f39} 
+TEST\+\_\+\+CASE (\begin{DoxyParamCaption}\item[{"{}write\+Log -\/ файл открыт"{}}]{}{}\end{DoxyParamCaption})}
+

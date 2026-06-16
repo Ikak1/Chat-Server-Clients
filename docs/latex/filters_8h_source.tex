@@ -1,0 +1,33 @@
+\doxysection{filters.\+h}
+\hypertarget{filters_8h_source}{}\label{filters_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/filters.h@{build/\_deps/doctest-\/src/doctest/parts/private/filters.h}}
+\doxymbox{\hyperlink{filters_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_FILTERS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_FILTERS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ matching\ of\ a\ string\ against\ a\ wildcard\ mask\ (case\ sensitivity\ configurable)\ taken\ from}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ https://www.codeproject.com/Articles/1088/Wildcard-\/string-\/compare-\/globbing}}
+\DoxyCodeLine{00015\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_aad5a33d0b272af3989076d232cbe4e1c}{wildcmp}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *str,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *wild,\ \textcolor{keywordtype}{bool}\ caseSensitive);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ checks\ if\ the\ name\ matches\ any\ of\ the\ filters\ (and\ can\ be\ configured\ what\ to\ do\ when\ empty)}}
+\DoxyCodeLine{00018\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_ad26ab61a38034fc76471d279f8c599db}{matchesAny}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keyword}{const}\ std::vector<String>\ \&filters,\ \textcolor{keywordtype}{bool}\ matchEmpty,\ \textcolor{keywordtype}{bool}\ caseSensitive);}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00021\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_FILTERS}}
+
+\end{DoxyCode}

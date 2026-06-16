@@ -1,0 +1,19 @@
+\doxysection{client.\+h}
+\hypertarget{client_8h_source}{}\label{client_8h_source}\index{client/include/client.h@{client/include/client.h}}
+\doxymbox{\hyperlink{client_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CLIENT\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CLIENT\_H}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00012\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a11717c934f77ad5167dac5d28562d85a}{PORT}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ std::string\ \doxymbox{\hyperlink{client_8h_a8020ab8a401927e9dee707e5336e4d0c}{SERVER\_IP}};\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{extern}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{server_8h_a91f806c1bc7c1f4f402a627773840252}{BUFFER\_SIZE}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{extern}\ std::atomic<bool>\ \doxymbox{\hyperlink{client_8h_af53701aded99286de42137bffab9561a}{running}};\ \ \ }
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00023\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{client_8h_a68b726d0538e7e1465650c090b2fa27d}{sendToServer}}(\textcolor{keywordtype}{int}\ sockFd,\ \textcolor{keyword}{const}\ std::string\ \&message);}
+\DoxyCodeLine{00032\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{client_8h_aa4ebefebc0993b93fe33ebdc907fe90e}{receiveThread}}(\textcolor{keywordtype}{int}\ sockFd);}
+\DoxyCodeLine{00041\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{client_8h_a8c17f7c5a7f8adb163b462a12c962a82}{sendThread}}(\textcolor{keywordtype}{int}\ sockFd);}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

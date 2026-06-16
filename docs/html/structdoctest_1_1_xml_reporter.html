@@ -1,0 +1,629 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Структура doctest::XmlReporter</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structdoctest_1_1_xml_reporter.html','','structdoctest_1_1_xml_reporter-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Структура doctest::XmlReporter</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="reporters_2xml_8h_source.html">xml.h</a>&gt;</code></p>
+<div class="dynheader">
+Граф наследования:doctest::XmlReporter:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="structdoctest_1_1_xml_reporter.png" usemap="#doctest_3A_3AXmlReporter_map" alt=""/>
+  <map id="doctest_3A_3AXmlReporter_map" name="doctest_3A_3AXmlReporter_map">
+<area href="structdoctest_1_1_i_reporter.html" alt="doctest::IReporter" shape="rect" coords="0,0,128,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ac1091268f56af3dd73db7317bf33b82b" id="r_ac1091268f56af3dd73db7317bf33b82b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac1091268f56af3dd73db7317bf33b82b">XmlReporter</a> (const <a class="el" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;co)</td></tr>
+<tr class="memitem:a048570ed4551935abee5ab4f94de8e72" id="r_a048570ed4551935abee5ab4f94de8e72"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a048570ed4551935abee5ab4f94de8e72">log_contexts</a> ()</td></tr>
+<tr class="memitem:a65b1dd7ccbf2426d98306287a80b4fdb" id="r_a65b1dd7ccbf2426d98306287a80b4fdb"><td class="memItemLeft">unsigned&#160;</td><td class="memItemRight"><a class="el" href="#a65b1dd7ccbf2426d98306287a80b4fdb">line</a> (unsigned l) const</td></tr>
+<tr class="memitem:abcb05399644dcf731c6f82d725f350d6" id="r_abcb05399644dcf731c6f82d725f350d6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abcb05399644dcf731c6f82d725f350d6">test_case_start_impl</a> (const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;in)</td></tr>
+<tr class="memitem:af5697338166106e49f2f3cafb63b044a" id="r_af5697338166106e49f2f3cafb63b044a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af5697338166106e49f2f3cafb63b044a">report_query</a> (const <a class="el" href="structdoctest_1_1_query_data.html">QueryData</a> &amp;in) override</td></tr>
+<tr class="memitem:a05529a51cce3f61a3adc034e0edabdf4" id="r_a05529a51cce3f61a3adc034e0edabdf4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05529a51cce3f61a3adc034e0edabdf4">test_run_start</a> () override</td></tr>
+<tr class="memitem:a7957672c9de784ec454a3c817fc1a7d5" id="r_a7957672c9de784ec454a3c817fc1a7d5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7957672c9de784ec454a3c817fc1a7d5">test_run_end</a> (const <a class="el" href="structdoctest_1_1_test_run_stats.html">TestRunStats</a> &amp;p) override</td></tr>
+<tr class="memitem:a761c67afc8bbb4e5a2c90b017c694dde" id="r_a761c67afc8bbb4e5a2c90b017c694dde"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a761c67afc8bbb4e5a2c90b017c694dde">test_case_start</a> (const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;in) override</td></tr>
+<tr class="memitem:adedc4ba40633527a40f385f98d1650ca" id="r_adedc4ba40633527a40f385f98d1650ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adedc4ba40633527a40f385f98d1650ca">test_case_reenter</a> (const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;) override</td></tr>
+<tr class="memitem:a62bad279c1e0d9ad73e4c54b8fe75ec1" id="r_a62bad279c1e0d9ad73e4c54b8fe75ec1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a62bad279c1e0d9ad73e4c54b8fe75ec1">test_case_end</a> (const <a class="el" href="structdoctest_1_1_current_test_case_stats.html">CurrentTestCaseStats</a> &amp;st) override</td></tr>
+<tr class="memitem:a353fa4f0f53f482944ca5dc78a1850d4" id="r_a353fa4f0f53f482944ca5dc78a1850d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a353fa4f0f53f482944ca5dc78a1850d4">test_case_exception</a> (const <a class="el" href="structdoctest_1_1_test_case_exception.html">TestCaseException</a> &amp;e) override</td></tr>
+<tr class="memitem:a3ea2be81d634c758b2cb98ea464cb6a3" id="r_a3ea2be81d634c758b2cb98ea464cb6a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ea2be81d634c758b2cb98ea464cb6a3">subcase_start</a> (const <a class="el" href="struct_subcase_signature.html">SubcaseSignature</a> &amp;in) override</td></tr>
+<tr class="memitem:afcd6b10bde25563810a96fa9a9898166" id="r_afcd6b10bde25563810a96fa9a9898166"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afcd6b10bde25563810a96fa9a9898166">subcase_end</a> () override</td></tr>
+<tr class="memitem:ad5baed6884c57c83ba3974e65718012d" id="r_ad5baed6884c57c83ba3974e65718012d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad5baed6884c57c83ba3974e65718012d">log_assert</a> (const <a class="el" href="structdoctest_1_1_assert_data.html">AssertData</a> &amp;rb) override</td></tr>
+<tr class="memitem:a7e8cf79f7f7bdfe0cd133e5954b7252d" id="r_a7e8cf79f7f7bdfe0cd133e5954b7252d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7e8cf79f7f7bdfe0cd133e5954b7252d">log_message</a> (const <a class="el" href="structdoctest_1_1_message_data.html">MessageData</a> &amp;mb) override</td></tr>
+<tr class="memitem:acec1093cc128aece8cf1a741bcc39f98" id="r_acec1093cc128aece8cf1a741bcc39f98"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#acec1093cc128aece8cf1a741bcc39f98">test_case_skipped</a> (const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;in) override</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Открытые атрибуты</h2></td></tr>
+<tr class="memitem:a250f53e89fd138f3ee0e7ac8041fd5d9" id="r_a250f53e89fd138f3ee0e7ac8041fd5d9"><td class="memItemLeft"><a class="el" href="classdoctest_1_1detail_1_1_xml_writer.html">detail::XmlWriter</a>&#160;</td><td class="memItemRight"><a class="el" href="#a250f53e89fd138f3ee0e7ac8041fd5d9">xml</a></td></tr>
+<tr class="memitem:a56fe1cd01533f777fe4e27e4644af02e" id="r_a56fe1cd01533f777fe4e27e4644af02e"><td class="memItemLeft">const <a class="el" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a56fe1cd01533f777fe4e27e4644af02e">opt</a></td></tr>
+<tr class="memitem:a394896ba4609168e6a401664010b207c" id="r_a394896ba4609168e6a401664010b207c"><td class="memItemLeft">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a394896ba4609168e6a401664010b207c">tc</a> = nullptr</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Дополнительные унаследованные члены</h2></td></tr>
+<tr class="inherit_header pub_static_methods_structdoctest_1_1_i_reporter"><td colspan="2">Открытые статические члены унаследованные от <a class="el" href="structdoctest_1_1_i_reporter.html">doctest::IReporter</a></td></tr>
+<tr class="memitem:aafc10945b736a76a93282050d9d0ff55 pub_static_methods_structdoctest_1_1_i_reporter" id="r_aafc10945b736a76a93282050d9d0ff55"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#aafc10945b736a76a93282050d9d0ff55">get_num_active_contexts</a> ()</td></tr>
+<tr class="memitem:af535d2f4e0bcacbcc87e35994dd97586 pub_static_methods_structdoctest_1_1_i_reporter" id="r_af535d2f4e0bcacbcc87e35994dd97586"><td class="memItemLeft">static const <a class="el" href="structdoctest_1_1_i_context_scope.html">IContextScope</a> *const *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#af535d2f4e0bcacbcc87e35994dd97586">get_active_contexts</a> ()</td></tr>
+<tr class="memitem:af4c8e8eadf0954c8f8f28cc8d77a7882 pub_static_methods_structdoctest_1_1_i_reporter" id="r_af4c8e8eadf0954c8f8f28cc8d77a7882"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#af4c8e8eadf0954c8f8f28cc8d77a7882">get_num_stringified_contexts</a> ()</td></tr>
+<tr class="memitem:ab71f787b3d18e5d6108f7c380dadd304 pub_static_methods_structdoctest_1_1_i_reporter" id="r_ab71f787b3d18e5d6108f7c380dadd304"><td class="memItemLeft">static const <a class="el" href="class_string.html">String</a> *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#ab71f787b3d18e5d6108f7c380dadd304">get_stringified_contexts</a> ()</td></tr>
+<tr class="memitem:a7d520de46d9104c0eeb02375fabad32d pub_static_methods_structdoctest_1_1_i_reporter" id="r_a7d520de46d9104c0eeb02375fabad32d"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#a7d520de46d9104c0eeb02375fabad32d">get_num_active_contexts</a> ()</td></tr>
+<tr class="memitem:ad34f2f1954ff43b6e8fe2dc595cec53a pub_static_methods_structdoctest_1_1_i_reporter" id="r_ad34f2f1954ff43b6e8fe2dc595cec53a"><td class="memItemLeft">static const <a class="el" href="structdoctest_1_1_i_context_scope.html">IContextScope</a> *const *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#ad34f2f1954ff43b6e8fe2dc595cec53a">get_active_contexts</a> ()</td></tr>
+<tr class="memitem:ac8b96fef046edc609a3374a61b84797d pub_static_methods_structdoctest_1_1_i_reporter" id="r_ac8b96fef046edc609a3374a61b84797d"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#ac8b96fef046edc609a3374a61b84797d">get_num_stringified_contexts</a> ()</td></tr>
+<tr class="memitem:a6db31e528efe08c9bc9b4037a2143c3a pub_static_methods_structdoctest_1_1_i_reporter" id="r_a6db31e528efe08c9bc9b4037a2143c3a"><td class="memItemLeft">static const <a class="el" href="class_string.html">String</a> *&#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html#a6db31e528efe08c9bc9b4037a2143c3a">get_stringified_contexts</a> ()</td></tr>
+</table>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ac1091268f56af3dd73db7317bf33b82b" name="ac1091268f56af3dd73db7317bf33b82b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1091268f56af3dd73db7317bf33b82b">&#9670;&#160;</a></span>XmlReporter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">doctest::XmlReporter::XmlReporter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>co</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a65b1dd7ccbf2426d98306287a80b4fdb" name="a65b1dd7ccbf2426d98306287a80b4fdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65b1dd7ccbf2426d98306287a80b4fdb">&#9670;&#160;</a></span>line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned doctest::XmlReporter::line </td>
+          <td>(</td>
+          <td class="paramtype">unsigned</td>          <td class="paramname"><span class="paramname"><em>l</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad5baed6884c57c83ba3974e65718012d" name="ad5baed6884c57c83ba3974e65718012d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5baed6884c57c83ba3974e65718012d">&#9670;&#160;</a></span>log_assert()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::log_assert </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_assert_data.html">AssertData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>rb</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a5bb54923eab233bb02f2fcfc178fa12a">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a048570ed4551935abee5ab4f94de8e72" name="a048570ed4551935abee5ab4f94de8e72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a048570ed4551935abee5ab4f94de8e72">&#9670;&#160;</a></span>log_contexts()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::log_contexts </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7e8cf79f7f7bdfe0cd133e5954b7252d" name="a7e8cf79f7f7bdfe0cd133e5954b7252d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e8cf79f7f7bdfe0cd133e5954b7252d">&#9670;&#160;</a></span>log_message()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::log_message </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_message_data.html">MessageData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>mb</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a2b2cb4f15aa7417d4903a0edc3147018">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="af5697338166106e49f2f3cafb63b044a" name="af5697338166106e49f2f3cafb63b044a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5697338166106e49f2f3cafb63b044a">&#9670;&#160;</a></span>report_query()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::report_query </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_query_data.html">QueryData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#ae7e30d1c2cd332094c66d39bf3a85e52">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="afcd6b10bde25563810a96fa9a9898166" name="afcd6b10bde25563810a96fa9a9898166"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcd6b10bde25563810a96fa9a9898166">&#9670;&#160;</a></span>subcase_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::subcase_end </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a05196dd1a5f7e40e8c734cd2a37d4e1e">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a3ea2be81d634c758b2cb98ea464cb6a3" name="a3ea2be81d634c758b2cb98ea464cb6a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ea2be81d634c758b2cb98ea464cb6a3">&#9670;&#160;</a></span>subcase_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::subcase_start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="struct_subcase_signature.html">SubcaseSignature</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a03ef82d6fb9afe8b0e3bbe24f28dd268">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a62bad279c1e0d9ad73e4c54b8fe75ec1" name="a62bad279c1e0d9ad73e4c54b8fe75ec1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62bad279c1e0d9ad73e4c54b8fe75ec1">&#9670;&#160;</a></span>test_case_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_end </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_current_test_case_stats.html">CurrentTestCaseStats</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>st</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a43f8f19681dd5d42218ecb4fd935cda7">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a353fa4f0f53f482944ca5dc78a1850d4" name="a353fa4f0f53f482944ca5dc78a1850d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a353fa4f0f53f482944ca5dc78a1850d4">&#9670;&#160;</a></span>test_case_exception()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_exception </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_case_exception.html">TestCaseException</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>e</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a40b0cdf1ad59dabc736e35fde63d516f">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="adedc4ba40633527a40f385f98d1650ca" name="adedc4ba40633527a40f385f98d1650ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adedc4ba40633527a40f385f98d1650ca">&#9670;&#160;</a></span>test_case_reenter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_reenter </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a46c2fe41e5fa3d6930a3cb26d81ed764">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="acec1093cc128aece8cf1a741bcc39f98" name="acec1093cc128aece8cf1a741bcc39f98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acec1093cc128aece8cf1a741bcc39f98">&#9670;&#160;</a></span>test_case_skipped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_skipped </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#ab4ecfea9cd9582aad4a5e90e0c8ba45d">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a761c67afc8bbb4e5a2c90b017c694dde" name="a761c67afc8bbb4e5a2c90b017c694dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a761c67afc8bbb4e5a2c90b017c694dde">&#9670;&#160;</a></span>test_case_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_start </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#afa107df2d0230607e2f86f1876f48526">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="abcb05399644dcf731c6f82d725f350d6" name="abcb05399644dcf731c6f82d725f350d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcb05399644dcf731c6f82d725f350d6">&#9670;&#160;</a></span>test_case_start_impl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_case_start_impl </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>in</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7957672c9de784ec454a3c817fc1a7d5" name="a7957672c9de784ec454a3c817fc1a7d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7957672c9de784ec454a3c817fc1a7d5">&#9670;&#160;</a></span>test_run_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_run_end </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structdoctest_1_1_test_run_stats.html">TestRunStats</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a610495b7caa29e36b5ea62bff62952ed">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a id="a05529a51cce3f61a3adc034e0edabdf4" name="a05529a51cce3f61a3adc034e0edabdf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05529a51cce3f61a3adc034e0edabdf4">&#9670;&#160;</a></span>test_run_start()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void doctest::XmlReporter::test_run_start </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Замещает <a class="el" href="structdoctest_1_1_i_reporter.html#a7f4a4b654726d4b266c91cc0e1569f96">doctest::IReporter</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a56fe1cd01533f777fe4e27e4644af02e" name="a56fe1cd01533f777fe4e27e4644af02e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56fe1cd01533f777fe4e27e4644af02e">&#9670;&#160;</a></span>opt</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structdoctest_1_1_context_options.html">ContextOptions</a>&amp; doctest::XmlReporter::opt</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a394896ba4609168e6a401664010b207c" name="a394896ba4609168e6a401664010b207c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a394896ba4609168e6a401664010b207c">&#9670;&#160;</a></span>tc</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="structdoctest_1_1_test_case_data.html">TestCaseData</a>* doctest::XmlReporter::tc = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a250f53e89fd138f3ee0e7ac8041fd5d9" name="a250f53e89fd138f3ee0e7ac8041fd5d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a250f53e89fd138f3ee0e7ac8041fd5d9">&#9670;&#160;</a></span>xml</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classdoctest_1_1detail_1_1_xml_writer.html">detail::XmlWriter</a> doctest::XmlReporter::xml</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<hr/>Объявления и описания членов структур находятся в файлах:<ul>
+<li>build/_deps/doctest-src/doctest/parts/private/reporters/<a class="el" href="reporters_2xml_8h_source.html">xml.h</a></li>
+<li>build/_deps/doctest-src/doctest/parts/private/reporters/<a class="el" href="reporters_2xml_8cpp.html">xml.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacedoctest.html">doctest</a></li><li class="navelem"><a href="structdoctest_1_1_xml_reporter.html">XmlReporter</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

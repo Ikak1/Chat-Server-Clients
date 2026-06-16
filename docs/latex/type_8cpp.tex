@@ -1,0 +1,52 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+assert/\+type.cpp}
+\hypertarget{type_8cpp}{}\label{type_8cpp}\index{build/\_deps/doctest-\/src/doctest/parts/private/assert/type.cpp@{build/\_deps/doctest-\/src/doctest/parts/private/assert/type.cpp}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+prelude.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+exceptions.\+h"{}}\newline
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{type_8cpp_aba42908621508523ec252501abc0cc3d}{DOCTEST\+\_\+\+GENERATE\+\_\+\+ASSERT\+\_\+\+TYPE\+\_\+\+CASE}}(assert\+\_\+type)
+\item 
+\+\#define \doxymbox{\hyperlink{type_8cpp_a810c50e9c5ae12c01eb1827d18c8c5d3}{DOCTEST\+\_\+\+GENERATE\+\_\+\+ASSERT\+\_\+\+TYPE\+\_\+\+CASES}}(assert\+\_\+type)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacedoctest_a44bf1260a82383247d446170810493cf}{doctest::\+assert\+String}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at)
+\item 
+\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\+\_\+\+INTERFACE}} const char \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{namespacedoctest_a3fcfa9f7f479ad1b46d142e210c8ca75}{doctest::\+failure\+String}} (\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3}{assert\+Type::\+\+Enum}} at)
+\end{DoxyCompactItemize}
+
+
+\label{type_8cpp_doc-define-members}
+\Hypertarget{type_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{type_8cpp_aba42908621508523ec252501abc0cc3d}\index{type.cpp@{type.cpp}!DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE@{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE}}
+\index{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE@{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE}!type.cpp@{type.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE}{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE}}
+{\footnotesize\ttfamily \label{type_8cpp_aba42908621508523ec252501abc0cc3d} 
+\+\#define DOCTEST\+\_\+\+GENERATE\+\_\+\+ASSERT\+\_\+\+TYPE\+\_\+\+CASE(\begin{DoxyParamCaption}\item[{}]{assert\+\_\+type}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{case}\ assertType::DT\_\#\#assert\_type:\ \textcolor{keywordflow}{return}\ \#assert\_type}
+
+\end{DoxyCode}
+\Hypertarget{type_8cpp_a810c50e9c5ae12c01eb1827d18c8c5d3}\index{type.cpp@{type.cpp}!DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES@{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES}}
+\index{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES@{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES}!type.cpp@{type.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES}{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASES}}
+{\footnotesize\ttfamily \label{type_8cpp_a810c50e9c5ae12c01eb1827d18c8c5d3} 
+\+\#define DOCTEST\+\_\+\+GENERATE\+\_\+\+ASSERT\+\_\+\+TYPE\+\_\+\+CASES(\begin{DoxyParamCaption}\item[{}]{assert\+\_\+type}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{type_8cpp_aba42908621508523ec252501abc0cc3d}{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE}}(WARN\_\#\#assert\_type);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE(CHECK\_\#\#assert\_type);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{DOCTEST\_GENERATE\_ASSERT\_TYPE\_CASE(REQUIRE\_\#\#assert\_type)}
+
+\end{DoxyCode}

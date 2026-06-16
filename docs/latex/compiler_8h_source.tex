@@ -1,0 +1,55 @@
+\doxysection{compiler.\+h}
+\hypertarget{compiler_8h_source}{}\label{compiler_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/compiler.h@{build/\_deps/doctest-\/src/doctest/parts/public/compiler.h}}
+\doxymbox{\hyperlink{compiler_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ IWYU\ pragma:\ private,\ include\ "{}public/config.h"{}}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ ==\ COMPILER\ VERSION\ =============================================================================}}
+\DoxyCodeLine{00004\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_COMPILER}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_COMPILER}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ ideas\ for\ the\ version\ stuff\ are\ taken\ from\ here:\ https://github.com/cxxstuff/cxx\_detect}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#ifdef\ \_MSC\_VER}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ DOCTEST\_CPLUSPLUS\ \_MSVC\_LANG}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ DOCTEST\_CPLUSPLUS\ \_\_cplusplus}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ DOCTEST\_COMPILER(MAJOR,\ MINOR,\ PATCH)\ ((MAJOR)\ *\ 10000000\ +\ (MINOR)\ *\ 100000\ +\ (PATCH))}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ GCC/Clang\ and\ GCC/MSVC\ are\ mutually\ exclusive,\ but\ Clang/MSVC\ are\ not\ because\ of\ clang-\/cl...}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ defined(\_MSC\_FULL\_VER)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#if\ \_MSC\_VER\ ==\ \_MSC\_FULL\_VER\ /\ 10000}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ DOCTEST\_MSVC\ DOCTEST\_COMPILER(\_MSC\_VER\ /\ 100,\ \_MSC\_VER\ \%\ 100,\ \_MSC\_FULL\_VER\ \%\ 10000)}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ DOCTEST\_MSVC\ DOCTEST\_COMPILER(\_MSC\_VER\ /\ 100,\ (\_MSC\_FULL\_VER\ /\ 100000)\ \%\ 100,\ \_MSC\_FULL\_VER\ \%\ 100000)}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MSVC}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#if\ defined(\_\_clang\_\_)\ \&\&\ defined(\_\_clang\_minor\_\_)\ \&\&\ defined(\_\_clang\_patchlevel\_\_)}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ DOCTEST\_CLANG\ DOCTEST\_COMPILER(\_\_clang\_major\_\_,\ \_\_clang\_minor\_\_,\ \_\_clang\_patchlevel\_\_)}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#elif\ defined(\_\_GNUC\_\_)\ \&\&\ defined(\_\_GNUC\_MINOR\_\_)\ \&\&\ defined(\_\_GNUC\_PATCHLEVEL\_\_)\ \&\&\ !defined(\_\_INTEL\_COMPILER)}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ DOCTEST\_GCC\ DOCTEST\_COMPILER(\_\_GNUC\_\_,\ \_\_GNUC\_MINOR\_\_,\ \_\_GNUC\_PATCHLEVEL\_\_)}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GCC}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#if\ defined(\_\_INTEL\_COMPILER)}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ DOCTEST\_ICC\ DOCTEST\_COMPILER(\_\_INTEL\_COMPILER\ /\ 100,\ \_\_INTEL\_COMPILER\ \%\ 100,\ 0)}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ ICC}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ DOCTEST\_MSVC\ 0}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_MSVC}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CLANG}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ DOCTEST\_CLANG\ 0}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CLANG}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_GCC}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ DOCTEST\_GCC\ 0}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_GCC}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_ICC}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#define\ DOCTEST\_ICC\ 0}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_ICC}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_COMPILER}}
+
+\end{DoxyCode}

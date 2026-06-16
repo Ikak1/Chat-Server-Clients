@@ -1,0 +1,636 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл tests/server_tests.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('server__tests_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл server_tests.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="doctest_8h_source.html">doctest/doctest.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="server_8h_source.html">server.h</a>&quot;</code><br />
+<code>#include &lt;sys/socket.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &lt;fstream&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+Макросы</h2></td></tr>
+<tr class="memitem:a623b8690a262536536a43eab2d7df03d" id="r_a623b8690a262536536a43eab2d7df03d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a623b8690a262536536a43eab2d7df03d">DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a755ee993c2d4e9d422c37990b15afa37" id="r_a755ee993c2d4e9d422c37990b15afa37"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a755ee993c2d4e9d422c37990b15afa37">resetState</a> ()</td></tr>
+<tr class="memitem:ab03a762bd4ab1f39e2cb7d3a1fa3067f" id="r_ab03a762bd4ab1f39e2cb7d3a1fa3067f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab03a762bd4ab1f39e2cb7d3a1fa3067f">makePair</a> (int fds[2])</td></tr>
+<tr class="memitem:ad780d81f271185f189e468a67cff5b2e" id="r_ad780d81f271185f189e468a67cff5b2e"><td class="memItemLeft"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad780d81f271185f189e468a67cff5b2e">readFrom</a> (int fd)</td></tr>
+<tr class="memitem:a2e92bb3f47fa6ba6f16c1e141e2c9b5a" id="r_a2e92bb3f47fa6ba6f16c1e141e2c9b5a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2e92bb3f47fa6ba6f16c1e141e2c9b5a">openTestLog</a> ()</td></tr>
+<tr class="memitem:af55e2e99d5ada82146cb8d0492a3e317" id="r_af55e2e99d5ada82146cb8d0492a3e317"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af55e2e99d5ada82146cb8d0492a3e317">TEST_CASE</a> (&quot;сurrentTime&quot;)</td></tr>
+<tr class="memitem:acece6b77595b454db6ac3e17690ff9e1" id="r_acece6b77595b454db6ac3e17690ff9e1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acece6b77595b454db6ac3e17690ff9e1">TEST_CASE</a> (&quot;findFdByNickname - сущ польз&quot;)</td></tr>
+<tr class="memitem:a9ee192c5a28536b5aa4787308dc4f85b" id="r_a9ee192c5a28536b5aa4787308dc4f85b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9ee192c5a28536b5aa4787308dc4f85b">TEST_CASE</a> (&quot;findFdByNickname - не сущ&quot;)</td></tr>
+<tr class="memitem:ac6e784d53230ceb68150178d84571568" id="r_ac6e784d53230ceb68150178d84571568"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac6e784d53230ceb68150178d84571568">TEST_CASE</a> (&quot;findFdByNickname - пустой список клиентов&quot;)</td></tr>
+<tr class="memitem:a6390ac6640c9737a08b552f59c659865" id="r_a6390ac6640c9737a08b552f59c659865"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6390ac6640c9737a08b552f59c659865">TEST_CASE</a> (&quot;writeLog - файл не открыт&quot;)</td></tr>
+<tr class="memitem:a89384dee266d5e79b8f77110226b1f39" id="r_a89384dee266d5e79b8f77110226b1f39"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a89384dee266d5e79b8f77110226b1f39">TEST_CASE</a> (&quot;writeLog - файл открыт&quot;)</td></tr>
+<tr class="memitem:ad192236146d2c8573b24a91203aee2fe" id="r_ad192236146d2c8573b24a91203aee2fe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad192236146d2c8573b24a91203aee2fe">TEST_CASE</a> (&quot;sendTo - нет сущ пользователь&quot;)</td></tr>
+<tr class="memitem:a767df91dbcb80f31b1386f4acdf7c208" id="r_a767df91dbcb80f31b1386f4acdf7c208"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a767df91dbcb80f31b1386f4acdf7c208">TEST_CASE</a> (&quot;sendTo - успешная отправка&quot;)</td></tr>
+<tr class="memitem:ac2c840d08a10fbd0e6bc7cbb4dd18b96" id="r_ac2c840d08a10fbd0e6bc7cbb4dd18b96"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac2c840d08a10fbd0e6bc7cbb4dd18b96">TEST_CASE</a> (&quot;handleCommand - /pm без аргументов&quot;)</td></tr>
+<tr class="memitem:afbb84614dbeb5589d421ca2807ee72dd" id="r_afbb84614dbeb5589d421ca2807ee72dd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afbb84614dbeb5589d421ca2807ee72dd">TEST_CASE</a> (&quot;handleCommand - /pm не сущ пользователь&quot;)</td></tr>
+<tr class="memitem:a721713e5e0e11b32fd5f602a4a585143" id="r_a721713e5e0e11b32fd5f602a4a585143"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a721713e5e0e11b32fd5f602a4a585143">TEST_CASE</a> (&quot;handleCommand - /pm успешная отправка&quot;)</td></tr>
+<tr class="memitem:a3eac5ac5bf1078e7061d35ea9ea2d69c" id="r_a3eac5ac5bf1078e7061d35ea9ea2d69c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3eac5ac5bf1078e7061d35ea9ea2d69c">TEST_CASE</a> (&quot;handleCommand - /rename без ника&quot;)</td></tr>
+<tr class="memitem:ac6219136e611d465020691bad79b2c32" id="r_ac6219136e611d465020691bad79b2c32"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac6219136e611d465020691bad79b2c32">TEST_CASE</a> (&quot;handleCommand - /rename занят ник&quot;)</td></tr>
+<tr class="memitem:acf33c727f9b28c42bb631fed733b684d" id="r_acf33c727f9b28c42bb631fed733b684d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acf33c727f9b28c42bb631fed733b684d">TEST_CASE</a> (&quot;handleCommand - /rename успешная смена&quot;)</td></tr>
+<tr class="memitem:afcd4921ed910cb89042f1a14de662475" id="r_afcd4921ed910cb89042f1a14de662475"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afcd4921ed910cb89042f1a14de662475">TEST_CASE</a> (&quot;handleCommand - неизвестная команда&quot;)</td></tr>
+<tr class="memitem:aaf84c761299e1ace958a1f3728867724" id="r_aaf84c761299e1ace958a1f3728867724"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaf84c761299e1ace958a1f3728867724">TEST_CASE</a> (&quot;handleCommand - /help успешная отправка&quot;)</td></tr>
+<tr class="memitem:ab22432c7d7458ec347b747cfb5ccac9b" id="r_ab22432c7d7458ec347b747cfb5ccac9b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab22432c7d7458ec347b747cfb5ccac9b">TEST_CASE</a> (&quot;handleCommand - /list показывает онлайн список&quot;)</td></tr>
+<tr class="memitem:ab46570d08ca184d812f5a385fcf21cff" id="r_ab46570d08ca184d812f5a385fcf21cff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab46570d08ca184d812f5a385fcf21cff">TEST_CASE</a> (&quot;broadcast - шлёт всем кроме отправителя&quot;)</td></tr>
+<tr class="memitem:a7767b2f6785dc70f529418d2b371a2c6" id="r_a7767b2f6785dc70f529418d2b371a2c6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7767b2f6785dc70f529418d2b371a2c6">TEST_CASE</a> (&quot;broadcast - неправильный клиент&quot;)</td></tr>
+<tr class="memitem:a6d91ca527ea1d993d84d3766434c96b9" id="r_a6d91ca527ea1d993d84d3766434c96b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6d91ca527ea1d993d84d3766434c96b9">TEST_CASE</a> (&quot;broadcast - лог закрыт&quot;)</td></tr>
+<tr class="memitem:a3a0e77c3804881651a078b083ab863c6" id="r_a3a0e77c3804881651a078b083ab863c6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3a0e77c3804881651a078b083ab863c6">TEST_CASE</a> (&quot;broadcastAll - шлёт всем&quot;)</td></tr>
+<tr class="memitem:a63d94b785c25786eb9a4c76048a24153" id="r_a63d94b785c25786eb9a4c76048a24153"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a63d94b785c25786eb9a4c76048a24153">TEST_CASE</a> (&quot;broadcastAll - лог закрыт&quot;)</td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Макросы</h2>
+<a id="a623b8690a262536536a43eab2d7df03d" name="a623b8690a262536536a43eab2d7df03d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a623b8690a262536536a43eab2d7df03d">&#9670;&#160;</a></span>DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="ab03a762bd4ab1f39e2cb7d3a1fa3067f" name="ab03a762bd4ab1f39e2cb7d3a1fa3067f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab03a762bd4ab1f39e2cb7d3a1fa3067f">&#9670;&#160;</a></span>makePair()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void makePair </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fds</em></span>[2]</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2e92bb3f47fa6ba6f16c1e141e2c9b5a" name="a2e92bb3f47fa6ba6f16c1e141e2c9b5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e92bb3f47fa6ba6f16c1e141e2c9b5a">&#9670;&#160;</a></span>openTestLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void openTestLog </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad780d81f271185f189e468a67cff5b2e" name="ad780d81f271185f189e468a67cff5b2e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad780d81f271185f189e468a67cff5b2e">&#9670;&#160;</a></span>readFrom()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacestd.html#af182ebdbfb7c2efe51f4ef6cf59862b5">std::string</a> readFrom </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fd</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a755ee993c2d4e9d422c37990b15afa37" name="a755ee993c2d4e9d422c37990b15afa37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a755ee993c2d4e9d422c37990b15afa37">&#9670;&#160;</a></span>resetState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void resetState </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af55e2e99d5ada82146cb8d0492a3e317" name="af55e2e99d5ada82146cb8d0492a3e317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af55e2e99d5ada82146cb8d0492a3e317">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[1/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;сurrentTime&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6d91ca527ea1d993d84d3766434c96b9" name="a6d91ca527ea1d993d84d3766434c96b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d91ca527ea1d993d84d3766434c96b9">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[2/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;broadcast - лог закрыт&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7767b2f6785dc70f529418d2b371a2c6" name="a7767b2f6785dc70f529418d2b371a2c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7767b2f6785dc70f529418d2b371a2c6">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[3/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;broadcast - неправильный клиент&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab46570d08ca184d812f5a385fcf21cff" name="ab46570d08ca184d812f5a385fcf21cff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab46570d08ca184d812f5a385fcf21cff">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[4/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;broadcast - шлёт всем кроме отправителя&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a63d94b785c25786eb9a4c76048a24153" name="a63d94b785c25786eb9a4c76048a24153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63d94b785c25786eb9a4c76048a24153">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[5/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;broadcastAll - лог закрыт&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3a0e77c3804881651a078b083ab863c6" name="a3a0e77c3804881651a078b083ab863c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a0e77c3804881651a078b083ab863c6">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[6/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;broadcastAll - шлёт всем&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9ee192c5a28536b5aa4787308dc4f85b" name="a9ee192c5a28536b5aa4787308dc4f85b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ee192c5a28536b5aa4787308dc4f85b">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[7/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;findFdByNickname - не сущ&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6e784d53230ceb68150178d84571568" name="ac6e784d53230ceb68150178d84571568"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e784d53230ceb68150178d84571568">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[8/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;findFdByNickname - пустой список клиентов&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acece6b77595b454db6ac3e17690ff9e1" name="acece6b77595b454db6ac3e17690ff9e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acece6b77595b454db6ac3e17690ff9e1">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[9/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;findFdByNickname - сущ польз&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afcd4921ed910cb89042f1a14de662475" name="afcd4921ed910cb89042f1a14de662475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcd4921ed910cb89042f1a14de662475">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[10/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - неизвестная команда&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaf84c761299e1ace958a1f3728867724" name="aaf84c761299e1ace958a1f3728867724"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf84c761299e1ace958a1f3728867724">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[11/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /help успешная отправка&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab22432c7d7458ec347b747cfb5ccac9b" name="ab22432c7d7458ec347b747cfb5ccac9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab22432c7d7458ec347b747cfb5ccac9b">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[12/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /list показывает онлайн список&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac2c840d08a10fbd0e6bc7cbb4dd18b96" name="ac2c840d08a10fbd0e6bc7cbb4dd18b96"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2c840d08a10fbd0e6bc7cbb4dd18b96">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[13/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /pm без аргументов&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afbb84614dbeb5589d421ca2807ee72dd" name="afbb84614dbeb5589d421ca2807ee72dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbb84614dbeb5589d421ca2807ee72dd">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[14/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /pm не сущ пользователь&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a721713e5e0e11b32fd5f602a4a585143" name="a721713e5e0e11b32fd5f602a4a585143"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a721713e5e0e11b32fd5f602a4a585143">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[15/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /pm успешная отправка&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3eac5ac5bf1078e7061d35ea9ea2d69c" name="a3eac5ac5bf1078e7061d35ea9ea2d69c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eac5ac5bf1078e7061d35ea9ea2d69c">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[16/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /rename без ника&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6219136e611d465020691bad79b2c32" name="ac6219136e611d465020691bad79b2c32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6219136e611d465020691bad79b2c32">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[17/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /rename занят ник&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf33c727f9b28c42bb631fed733b684d" name="acf33c727f9b28c42bb631fed733b684d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf33c727f9b28c42bb631fed733b684d">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[18/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;handleCommand - /rename успешная смена&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad192236146d2c8573b24a91203aee2fe" name="ad192236146d2c8573b24a91203aee2fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad192236146d2c8573b24a91203aee2fe">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[19/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;sendTo - нет сущ пользователь&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a767df91dbcb80f31b1386f4acdf7c208" name="a767df91dbcb80f31b1386f4acdf7c208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a767df91dbcb80f31b1386f4acdf7c208">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[20/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;sendTo - успешная отправка&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6390ac6640c9737a08b552f59c659865" name="a6390ac6640c9737a08b552f59c659865"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6390ac6640c9737a08b552f59c659865">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[21/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;writeLog - файл не открыт&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a89384dee266d5e79b8f77110226b1f39" name="a89384dee266d5e79b8f77110226b1f39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89384dee266d5e79b8f77110226b1f39">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[22/22]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;writeLog - файл открыт&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_59425e443f801f1f2fd8bbe4959a3ccf.html">tests</a></li><li class="navelem"><a href="server__tests_8cpp.html">server_tests.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

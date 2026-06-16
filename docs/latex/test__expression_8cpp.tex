@@ -1,0 +1,54 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+tests/\+doctest/\+assert/\+test\+\_\+expression.cpp}
+\hypertarget{test__expression_8cpp}{}\label{test__expression_8cpp}\index{build/\_deps/doctest-\/src/tests/doctest/assert/test\_expression.cpp@{build/\_deps/doctest-\/src/tests/doctest/assert/test\_expression.cpp}}
+{\ttfamily \+\#include $<$doctest/\+doctest.\+h$>$}\newline
+{\ttfamily \+\#include $<$utility$>$}\newline
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{test__expression_8cpp_a77b0bf8dae17b609923d4f0eb7eb582c}{DECOMPOSE}}(...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{test__expression_8cpp_aadffe0f1eff074f06768bfc8b9fa4ba0}{TEST\+\_\+\+SUITE}} ("{}Expression decomposition"{})
+\end{DoxyCompactItemize}
+
+
+\label{test__expression_8cpp_doc-define-members}
+\Hypertarget{test__expression_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{test__expression_8cpp_a77b0bf8dae17b609923d4f0eb7eb582c}\index{test\_expression.cpp@{test\_expression.cpp}!DECOMPOSE@{DECOMPOSE}}
+\index{DECOMPOSE@{DECOMPOSE}!test\_expression.cpp@{test\_expression.cpp}}
+\doxysubsubsection{\texorpdfstring{DECOMPOSE}{DECOMPOSE}}
+{\footnotesize\ttfamily \label{test__expression_8cpp_a77b0bf8dae17b609923d4f0eb7eb582c} 
+\+\#define DECOMPOSE(\begin{DoxyParamCaption}\item[{}]{}...{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{classdoctest_1_1_string}{doctest::String}}\textcolor{keyword}{>}(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ static\_cast<const\ doctest::detail::Result\ \&>(\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_expression_decomposer}{doctest::detail::ExpressionDecomposer}}(\doxymbox{\hyperlink{namespacedoctest_1_1assert_type_ae1bb5bed722f34f1c38b83cb19d326d3ab820bef738bb45afc3f687a1eec30f6e}{doctest::assertType::DT\_CHECK\_FALSE}})\ <<\ \_\_VA\_ARGS\_\_\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ ).m\_decomp\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}
+Expression\+Decomposer sucks to use in isolation. For now, we can use this macro to decompose an expression. Key precondition:\+ the expression must resolve to a truthy value!
+
+Explanation of the macro body itself:\+
+\begin{DoxyItemize}
+\item We use CHECK\+\_\+\+FALSE to ensure that Expression\+\_\+lhs$<$\+T$>$::\+operator Result sees a {\ttfamily false}, hence believes it needs to actually do decomposition, Without this it just yields a blank string.
+\item We cast to {\ttfamily const Result \&} because otherwise, we have an {\ttfamily Expression\+\_\+lhs\texorpdfstring{$<$}{<}T\texorpdfstring{$>$}{>} \&\&} which yields a {\ttfamily Result \&\&}, and this just breaks in fun ways
+\item We cast {\ttfamily .m\+\_\+decomp} to {\ttfamily \doxylink{class_string}{String}} simply to ensure we get a copy of it, so we don\textquotesingle{}t dangle
+\end{DoxyItemize}
+
+In the future, we should just make the Expression API a little nicer to work with, so we can perform these checks a lot more easily. 
+
+\label{test__expression_8cpp_doc-func-members}
+\Hypertarget{test__expression_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{test__expression_8cpp_aadffe0f1eff074f06768bfc8b9fa4ba0}\index{test\_expression.cpp@{test\_expression.cpp}!TEST\_SUITE@{TEST\_SUITE}}
+\index{TEST\_SUITE@{TEST\_SUITE}!test\_expression.cpp@{test\_expression.cpp}}
+\doxysubsubsection{\texorpdfstring{TEST\_SUITE()}{TEST\_SUITE()}}
+{\footnotesize\ttfamily \label{test__expression_8cpp_aadffe0f1eff074f06768bfc8b9fa4ba0} 
+TEST\+\_\+\+SUITE (\begin{DoxyParamCaption}\item[{"{}Expression decomposition"{}}]{}{}\end{DoxyParamCaption})}
+

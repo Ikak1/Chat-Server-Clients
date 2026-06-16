@@ -1,0 +1,161 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/doctest/parts/private/matchers/approx.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('approx_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл approx.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="prelude_8h_source.html">doctest/parts/private/prelude.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:doctest" id="r_doctest"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html">doctest</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:abcc8404d271fb0e62f2674af78cba48f" id="r_abcc8404d271fb0e62f2674af78cba48f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#abcc8404d271fb0e62f2674af78cba48f">doctest::operator==</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:a568652825c10ad8d4d5a0b71d72ba521" id="r_a568652825c10ad8d4d5a0b71d72ba521"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a568652825c10ad8d4d5a0b71d72ba521">doctest::operator==</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:a1d2ed8b1f468985cfa20676bd66521dd" id="r_a1d2ed8b1f468985cfa20676bd66521dd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a1d2ed8b1f468985cfa20676bd66521dd">doctest::operator!=</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:a731ad48891cf96430c0f9d791104c3e8" id="r_a731ad48891cf96430c0f9d791104c3e8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a731ad48891cf96430c0f9d791104c3e8">doctest::operator!=</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:a3e53c2522d57aec3f3045bd0eb9d9cc1" id="r_a3e53c2522d57aec3f3045bd0eb9d9cc1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a3e53c2522d57aec3f3045bd0eb9d9cc1">doctest::operator&lt;=</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:ad6bacadc66d94d8a6583ca637d052c47" id="r_ad6bacadc66d94d8a6583ca637d052c47"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#ad6bacadc66d94d8a6583ca637d052c47">doctest::operator&lt;=</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:aa1a5cb758d77cd3f3c429e3c9b39edd8" id="r_aa1a5cb758d77cd3f3c429e3c9b39edd8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#aa1a5cb758d77cd3f3c429e3c9b39edd8">doctest::operator&gt;=</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:a523b003a31e9b1251db6b7e3af80db0c" id="r_a523b003a31e9b1251db6b7e3af80db0c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a523b003a31e9b1251db6b7e3af80db0c">doctest::operator&gt;=</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:a98238d5f70e848aa1ad2cacbc581764a" id="r_a98238d5f70e848aa1ad2cacbc581764a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a98238d5f70e848aa1ad2cacbc581764a">doctest::operator&lt;</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:ab4740a43b44c7b981b97182457e0f273" id="r_ab4740a43b44c7b981b97182457e0f273"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#ab4740a43b44c7b981b97182457e0f273">doctest::operator&lt;</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:aac0aadc91f0456a1d995a67373abb5f4" id="r_aac0aadc91f0456a1d995a67373abb5f4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#aac0aadc91f0456a1d995a67373abb5f4">doctest::operator&gt;</a> (double lhs, const <a class="el" href="struct_approx.html">Approx</a> &amp;rhs)</td></tr>
+<tr class="memitem:a3158aec7ec120b42312c60f69126ddce" id="r_a3158aec7ec120b42312c60f69126ddce"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a3158aec7ec120b42312c60f69126ddce">doctest::operator&gt;</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;lhs, double rhs)</td></tr>
+<tr class="memitem:a63aa06a8555c5aa34a7a6e76e87a3bca" id="r_a63aa06a8555c5aa34a7a6e76e87a3bca"><td class="memItemLeft"><a class="el" href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a> <a class="el" href="class_string.html">String</a>&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a63aa06a8555c5aa34a7a6e76e87a3bca">doctest::toString</a> (const <a class="el" href="struct_approx.html">Approx</a> &amp;in)</td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_422f51921bbd02d434839afe9399a3ac.html">private</a></li><li class="navelem"><a href="dir_81c16260d10a5d4a4fdcfa2b4339be48.html">matchers</a></li><li class="navelem"><a href="approx_8cpp.html">approx.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

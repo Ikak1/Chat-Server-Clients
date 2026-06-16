@@ -1,0 +1,160 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+public/\+assert/\+comparator.h}
+\hypertarget{comparator_8h}{}\label{comparator_8h}\index{build/\_deps/doctest-\/src/doctest/parts/public/assert/comparator.h@{build/\_deps/doctest-\/src/doctest/parts/public/assert/comparator.h}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+public/\+string.\+h"{}}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_relational_comparator}{doctest::\+detail::\+\+Relational\+Comparator$<$ int, L, R $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison}{doctest::\+detail::\+binary\+Assert\+Comparison}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a4a746a6cb24ff5b89c7b9a86a20335e8}{DOCTEST\+\_\+\+COMPARISON\+\_\+\+RETURN\+\_\+\+TYPE}}~bool
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}{DOCTEST\+\_\+\+RELATIONAL\+\_\+\+OP}}(name,  op)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_affded31d2dc937d95785e3d17332765b}{DOCTEST\+\_\+\+CMP\+\_\+\+EQ}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a4848f1d467fb5ef1dae4f31d56b8760a}{DOCTEST\+\_\+\+CMP\+\_\+\+NE}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a6cd6ec78f910453372adbdca54d28e96}{DOCTEST\+\_\+\+CMP\+\_\+\+GT}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_ad17ac1cc3242c45a461b1364c13cde55}{DOCTEST\+\_\+\+CMP\+\_\+\+LT}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a8d05cc6960a068bd84bc215d98112973}{DOCTEST\+\_\+\+CMP\+\_\+\+GE}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a324adcbcbb7e31481c2f619a5a0d5a56}{DOCTEST\+\_\+\+CMP\+\_\+\+LE}}(l,  r)
+\item 
+\+\#define \doxymbox{\hyperlink{comparator_8h_a709ccd44cac02b9af890e6e1880e406e}{DOCTEST\+\_\+\+BINARY\+\_\+\+RELATIONAL\+\_\+\+OP}}(n,  op)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Перечисления}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569}{doctest::\+detail::\+binary\+Assert\+Comparison::\+\+Enum}} \{ \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a31400b6aee9c81d74967037c7454f5f9}{doctest::\+detail::\+binary\+Assert\+Comparison::\+eq}} = 0
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b}{doctest::\+detail::\+binary\+Assert\+Comparison::\+ne}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178}{doctest::\+detail::\+binary\+Assert\+Comparison::\+gt}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6}{doctest::\+detail::\+binary\+Assert\+Comparison::\+lt}}
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927}{doctest::\+detail::\+binary\+Assert\+Comparison::\+ge}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474}{doctest::\+detail::\+binary\+Assert\+Comparison::\+le}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a31400b6aee9c81d74967037c7454f5f9}{doctest::\+detail::\+binary\+Assert\+Comparison::\+eq}} = 0
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a3c74de0a3c132d12c394be6643e44e1b}{doctest::\+detail::\+binary\+Assert\+Comparison::\+ne}}
+, \newline
+\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a7f152bed97655feae5e0809dc1326178}{doctest::\+detail::\+binary\+Assert\+Comparison::\+gt}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569adfe472e1b57c155a09bdf52d57050fb6}{doctest::\+detail::\+binary\+Assert\+Comparison::\+lt}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569af2671a9794fd1a9c5550b3290489a927}{doctest::\+detail::\+binary\+Assert\+Comparison::\+ge}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1binary_assert_comparison_a2117cafa5b007d26f2e0988f3a081569a1c08351695a1bdd65b9c1ebacb5b5474}{doctest::\+detail::\+binary\+Assert\+Comparison::\+le}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\label{comparator_8h_doc-define-members}
+\Hypertarget{comparator_8h_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{comparator_8h_a709ccd44cac02b9af890e6e1880e406e}\index{comparator.h@{comparator.h}!DOCTEST\_BINARY\_RELATIONAL\_OP@{DOCTEST\_BINARY\_RELATIONAL\_OP}}
+\index{DOCTEST\_BINARY\_RELATIONAL\_OP@{DOCTEST\_BINARY\_RELATIONAL\_OP}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_BINARY\_RELATIONAL\_OP}{DOCTEST\_BINARY\_RELATIONAL\_OP}}
+{\footnotesize\ttfamily \label{comparator_8h_a709ccd44cac02b9af890e6e1880e406e} 
+\+\#define DOCTEST\+\_\+\+BINARY\+\_\+\+RELATIONAL\+\_\+\+OP(\begin{DoxyParamCaption}\item[{}]{n}{, }\item[{}]{op}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ L,\ \textcolor{keyword}{class}\ R>\ \textcolor{keyword}{struct\ }RelationalComparator<n,\ L,\ R>\ \{\ \textcolor{keywordtype}{bool}\ operator()(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(L)\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(R)\ rhs)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ op(lhs,\ rhs);\ \}\ \};}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_affded31d2dc937d95785e3d17332765b}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_EQ@{DOCTEST\_CMP\_EQ}}
+\index{DOCTEST\_CMP\_EQ@{DOCTEST\_CMP\_EQ}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_EQ}{DOCTEST\_CMP\_EQ}}
+{\footnotesize\ttfamily \label{comparator_8h_affded31d2dc937d95785e3d17332765b} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+EQ(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ ==\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_a8d05cc6960a068bd84bc215d98112973}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_GE@{DOCTEST\_CMP\_GE}}
+\index{DOCTEST\_CMP\_GE@{DOCTEST\_CMP\_GE}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_GE}{DOCTEST\_CMP\_GE}}
+{\footnotesize\ttfamily \label{comparator_8h_a8d05cc6960a068bd84bc215d98112973} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+GE(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ >=\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_a6cd6ec78f910453372adbdca54d28e96}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_GT@{DOCTEST\_CMP\_GT}}
+\index{DOCTEST\_CMP\_GT@{DOCTEST\_CMP\_GT}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_GT}{DOCTEST\_CMP\_GT}}
+{\footnotesize\ttfamily \label{comparator_8h_a6cd6ec78f910453372adbdca54d28e96} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+GT(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ >\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_a324adcbcbb7e31481c2f619a5a0d5a56}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_LE@{DOCTEST\_CMP\_LE}}
+\index{DOCTEST\_CMP\_LE@{DOCTEST\_CMP\_LE}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_LE}{DOCTEST\_CMP\_LE}}
+{\footnotesize\ttfamily \label{comparator_8h_a324adcbcbb7e31481c2f619a5a0d5a56} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+LE(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ <=\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_ad17ac1cc3242c45a461b1364c13cde55}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_LT@{DOCTEST\_CMP\_LT}}
+\index{DOCTEST\_CMP\_LT@{DOCTEST\_CMP\_LT}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_LT}{DOCTEST\_CMP\_LT}}
+{\footnotesize\ttfamily \label{comparator_8h_ad17ac1cc3242c45a461b1364c13cde55} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+LT(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ <\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_a4848f1d467fb5ef1dae4f31d56b8760a}\index{comparator.h@{comparator.h}!DOCTEST\_CMP\_NE@{DOCTEST\_CMP\_NE}}
+\index{DOCTEST\_CMP\_NE@{DOCTEST\_CMP\_NE}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_CMP\_NE}{DOCTEST\_CMP\_NE}}
+{\footnotesize\ttfamily \label{comparator_8h_a4848f1d467fb5ef1dae4f31d56b8760a} 
+\+\#define DOCTEST\+\_\+\+CMP\+\_\+\+NE(\begin{DoxyParamCaption}\item[{}]{l}{, }\item[{}]{r}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{l\ !=\ r}
+
+\end{DoxyCode}
+\Hypertarget{comparator_8h_a4a746a6cb24ff5b89c7b9a86a20335e8}\index{comparator.h@{comparator.h}!DOCTEST\_COMPARISON\_RETURN\_TYPE@{DOCTEST\_COMPARISON\_RETURN\_TYPE}}
+\index{DOCTEST\_COMPARISON\_RETURN\_TYPE@{DOCTEST\_COMPARISON\_RETURN\_TYPE}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_COMPARISON\_RETURN\_TYPE}{DOCTEST\_COMPARISON\_RETURN\_TYPE}}
+{\footnotesize\ttfamily \label{comparator_8h_a4a746a6cb24ff5b89c7b9a86a20335e8} 
+\+\#define DOCTEST\+\_\+\+COMPARISON\+\_\+\+RETURN\+\_\+\+TYPE~bool}
+
+\Hypertarget{comparator_8h_a2fb9073f4525cca30d5a8bb5d32f62c4}\index{comparator.h@{comparator.h}!DOCTEST\_RELATIONAL\_OP@{DOCTEST\_RELATIONAL\_OP}}
+\index{DOCTEST\_RELATIONAL\_OP@{DOCTEST\_RELATIONAL\_OP}!comparator.h@{comparator.h}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_RELATIONAL\_OP}{DOCTEST\_RELATIONAL\_OP}}
+{\footnotesize\ttfamily \label{comparator_8h_a2fb9073f4525cca30d5a8bb5d32f62c4} 
+\+\#define DOCTEST\+\_\+\+RELATIONAL\+\_\+\+OP(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{op}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L,\ \textcolor{keyword}{typename}\ R>\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\doxymbox{\hyperlink{doctest_8h_a4a746a6cb24ff5b89c7b9a86a20335e8}{DOCTEST\_COMPARISON\_RETURN\_TYPE}}\ name(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(L)\ lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(R)\ rhs)\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ lhs\ op\ rhs;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

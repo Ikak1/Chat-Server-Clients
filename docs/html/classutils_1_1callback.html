@@ -1,0 +1,470 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Шаблон класса utils::callback&lt; Fn &gt;</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classutils_1_1callback.html','','classutils_1_1callback-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Шаблон класса utils::callback&lt; Fn &gt;</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><code>#include &lt;<a class="el" href="callback_8h_source.html">callback.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Открытые типы</h2></td></tr>
+<tr class="memitem:a4fba476087f4945885eacafafc3a201a" id="r_a4fba476087f4945885eacafafc3a201a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a4fba476087f4945885eacafafc3a201a">traits_type</a> = <a class="el" href="classutils_1_1detail_1_1callback__traits.html">detail::callback_traits</a>&lt;Fn&gt;</td></tr>
+<tr class="memitem:a0f3cbb3db4e788d9f05e8f6d3fb8b068" id="r_a0f3cbb3db4e788d9f05e8f6d3fb8b068"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a> = typename traits_type::function_type</td></tr>
+<tr class="memitem:a0b94b127052de4ac30c346ae6c18f5c1" id="r_a0b94b127052de4ac30c346ae6c18f5c1"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a0b94b127052de4ac30c346ae6c18f5c1">args_type</a> = typename traits_type::args_type</td></tr>
+<tr class="memitem:a7f5c594087b936edc1d190cea18ba918" id="r_a7f5c594087b936edc1d190cea18ba918"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a7f5c594087b936edc1d190cea18ba918">return_type</a> = typename traits_type::return_type</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a2db8fd7d1e098d9e15b44e7d3a89d2bb" id="r_a2db8fd7d1e098d9e15b44e7d3a89d2bb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2db8fd7d1e098d9e15b44e7d3a89d2bb">callback</a> ()</td></tr>
+<tr class="memdesc:a2db8fd7d1e098d9e15b44e7d3a89d2bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a callback with the default handler.  <br /></td></tr>
+<tr class="memitem:ad5232f51a0a30f4e08d0fc8fa620cb99" id="r_ad5232f51a0a30f4e08d0fc8fa620cb99"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad5232f51a0a30f4e08d0fc8fa620cb99">callback</a> (<a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a> fn)</td></tr>
+<tr class="memdesc:ad5232f51a0a30f4e08d0fc8fa620cb99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a callback with the supplied handler.  <br /></td></tr>
+<tr class="memitem:ab940d8b51aa47cceda7907971a3603f1" id="r_ab940d8b51aa47cceda7907971a3603f1"><td class="memItemLeft"><a class="el" href="#a2db8fd7d1e098d9e15b44e7d3a89d2bb">callback</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab940d8b51aa47cceda7907971a3603f1">operator=</a> (<a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a> fn)</td></tr>
+<tr class="memdesc:ab940d8b51aa47cceda7907971a3603f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a new handler for the callback.  <br /></td></tr>
+<tr class="memitem:a861ad88dab8dc3bbf7f31d0de1a9cf75" id="r_a861ad88dab8dc3bbf7f31d0de1a9cf75"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a861ad88dab8dc3bbf7f31d0de1a9cf75">set_handler</a> (<a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a> fn)</td></tr>
+<tr class="memdesc:a861ad88dab8dc3bbf7f31d0de1a9cf75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a new handler for the callback.  <br /></td></tr>
+<tr class="memitem:a15f2818d3106e294356c8d89ae6fcb58" id="r_a15f2818d3106e294356c8d89ae6fcb58"><td class="memItemLeft">const std::vector&lt; <a class="el" href="#a0b94b127052de4ac30c346ae6c18f5c1">args_type</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a15f2818d3106e294356c8d89ae6fcb58">call_history</a> () noexcept</td></tr>
+<tr class="memitem:acda534cbfab0442c111c268ffa77082a" id="r_acda534cbfab0442c111c268ffa77082a"><td class="memItemLeft">const <a class="el" href="#a0b94b127052de4ac30c346ae6c18f5c1">args_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acda534cbfab0442c111c268ffa77082a">latest_call</a> ()</td></tr>
+<tr class="memitem:a616f16214f3666bbcf10fdbb07b74375" id="r_a616f16214f3666bbcf10fdbb07b74375"><td class="memItemLeft"><a class="el" href="namespacestd.html#a1ada4110a09572b70659f08d6eb27c17">std::size_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a616f16214f3666bbcf10fdbb07b74375">call_count</a> () noexcept</td></tr>
+<tr class="memitem:a74eeb8ee5c0188cec591263bcd253087" id="r_a74eeb8ee5c0188cec591263bcd253087"><td class="memTemplParams" colspan="2">template&lt;typename... InnerArgs&gt; </td></tr>
+<tr class="memitem:a74eeb8ee5c0188cec591263bcd253087 template"><td class="memItemLeft"><a class="el" href="#a7f5c594087b936edc1d190cea18ba918">return_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a74eeb8ee5c0188cec591263bcd253087">operator()</a> (InnerArgs &amp;&amp;...args)</td></tr>
+<tr class="memdesc:a74eeb8ee5c0188cec591263bcd253087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the arguments, and forwards them to the handler.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Fn&gt;<br />
+class utils::callback&lt; Fn &gt;</div><p><a class="el" href="classutils_1_1callback.html">utils::callback&lt;Fn&gt;</a> is analogous to std::function&lt;Fn&gt;, except it automatically tracks call histories. This is to support patterns in function where we need to confirm that the callback was called, without having to resort to hacks like shared state. </p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Определения типов</h2>
+<a id="a0b94b127052de4ac30c346ae6c18f5c1" name="a0b94b127052de4ac30c346ae6c18f5c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b94b127052de4ac30c346ae6c18f5c1">&#9670;&#160;</a></span>args_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::args_type = typename traits_type::args_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0f3cbb3db4e788d9f05e8f6d3fb8b068" name="a0f3cbb3db4e788d9f05e8f6d3fb8b068"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">&#9670;&#160;</a></span>function_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::function_type = typename traits_type::function_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f5c594087b936edc1d190cea18ba918" name="a7f5c594087b936edc1d190cea18ba918"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f5c594087b936edc1d190cea18ba918">&#9670;&#160;</a></span>return_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::return_type = typename traits_type::return_type</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fba476087f4945885eacafafc3a201a" name="a4fba476087f4945885eacafafc3a201a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fba476087f4945885eacafafc3a201a">&#9670;&#160;</a></span>traits_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::traits_type = <a class="el" href="classutils_1_1detail_1_1callback__traits.html">detail::callback_traits</a>&lt;Fn&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a2db8fd7d1e098d9e15b44e7d3a89d2bb" name="a2db8fd7d1e098d9e15b44e7d3a89d2bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db8fd7d1e098d9e15b44e7d3a89d2bb">&#9670;&#160;</a></span>callback() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::callback </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a callback with the default handler. </p>
+
+</div>
+</div>
+<a id="ad5232f51a0a30f4e08d0fc8fa620cb99" name="ad5232f51a0a30f4e08d0fc8fa620cb99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5232f51a0a30f4e08d0fc8fa620cb99">&#9670;&#160;</a></span>callback() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::callback </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a></td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructs a callback with the supplied handler. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a616f16214f3666bbcf10fdbb07b74375" name="a616f16214f3666bbcf10fdbb07b74375"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a616f16214f3666bbcf10fdbb07b74375">&#9670;&#160;</a></span>call_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacestd.html#a1ada4110a09572b70659f08d6eb27c17">std::size_t</a> <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::call_count </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>the number of calls made to the callback </dd></dl>
+
+</div>
+</div>
+<a id="a15f2818d3106e294356c8d89ae6fcb58" name="a15f2818d3106e294356c8d89ae6fcb58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15f2818d3106e294356c8d89ae6fcb58">&#9670;&#160;</a></span>call_history()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="#a0b94b127052de4ac30c346ae6c18f5c1">args_type</a> &gt; &amp; <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::call_history </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>the call history of the callback </dd></dl>
+
+</div>
+</div>
+<a id="acda534cbfab0442c111c268ffa77082a" name="acda534cbfab0442c111c268ffa77082a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acda534cbfab0442c111c268ffa77082a">&#9670;&#160;</a></span>latest_call()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="#a0b94b127052de4ac30c346ae6c18f5c1">args_type</a> &amp; <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::latest_call </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>the most recent call history of the callback </dd></dl>
+
+</div>
+</div>
+<a id="a74eeb8ee5c0188cec591263bcd253087" name="a74eeb8ee5c0188cec591263bcd253087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74eeb8ee5c0188cec591263bcd253087">&#9670;&#160;</a></span>operator()()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<div class="memtemplate">
+template&lt;typename... InnerArgs&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a7f5c594087b936edc1d190cea18ba918">return_type</a> <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::operator() </td>
+          <td>(</td>
+          <td class="paramtype">InnerArgs &amp;&amp;...</td>          <td class="paramname"><span class="paramname"><em>args</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Records the arguments, and forwards them to the handler. </p>
+
+</div>
+</div>
+<a id="ab940d8b51aa47cceda7907971a3603f1" name="ab940d8b51aa47cceda7907971a3603f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab940d8b51aa47cceda7907971a3603f1">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2db8fd7d1e098d9e15b44e7d3a89d2bb">callback</a> &amp; <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a></td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets a new handler for the callback. </p>
+
+</div>
+</div>
+<a id="a861ad88dab8dc3bbf7f31d0de1a9cf75" name="a861ad88dab8dc3bbf7f31d0de1a9cf75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a861ad88dab8dc3bbf7f31d0de1a9cf75">&#9670;&#160;</a></span>set_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Fn&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classutils_1_1callback.html">utils::callback</a>&lt; Fn &gt;::set_handler </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a0f3cbb3db4e788d9f05e8f6d3fb8b068">function_type</a></td>          <td class="paramname"><span class="paramname"><em>fn</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets a new handler for the callback. </p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>build/_deps/doctest-src/tests/common/utils/<a class="el" href="callback_8h_source.html">callback.h</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespaceutils.html">utils</a></li><li class="navelem"><a href="classutils_1_1callback.html">callback</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

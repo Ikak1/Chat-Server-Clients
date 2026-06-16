@@ -1,0 +1,53 @@
+\doxysection{Пространство имен assemble}
+\hypertarget{namespaceassemble}{}\label{namespaceassemble}\index{assemble@{assemble}}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceassemble_a827d588ffe9b7f6bc681a73193369742}{main}} (args)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Переменные}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{namespaceassemble_a8ff465028111a563567ab01f38c68817}{TEMPLATE}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+\begin{DoxyVerb}Generate the monolithic doctest.h header file.
+
+This script scans for any .h and .cpp files in the parts/ directory,
+(topologically) sorts them by #include order, then emits them into
+the final doctest.h header.
+\end{DoxyVerb}
+ 
+
+\label{namespaceassemble_doc-func-members}
+\Hypertarget{namespaceassemble_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{namespaceassemble_a827d588ffe9b7f6bc681a73193369742}\index{assemble@{assemble}!main@{main}}
+\index{main@{main}!assemble@{assemble}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{namespaceassemble_a827d588ffe9b7f6bc681a73193369742} 
+main (\begin{DoxyParamCaption}\item[{}]{args}{}\end{DoxyParamCaption})}
+
+\begin{DoxyVerb}Script entry-point.\end{DoxyVerb}
+ 
+
+\label{namespaceassemble_doc-var-members}
+\Hypertarget{namespaceassemble_doc-var-members}
+\doxysubsection{Переменные}
+\Hypertarget{namespaceassemble_a8ff465028111a563567ab01f38c68817}\index{assemble@{assemble}!TEMPLATE@{TEMPLATE}}
+\index{TEMPLATE@{TEMPLATE}!assemble@{assemble}}
+\doxysubsubsection{\texorpdfstring{TEMPLATE}{TEMPLATE}}
+{\footnotesize\ttfamily \label{namespaceassemble_a8ff465028111a563567ab01f38c68817} 
+assemble.\+TEMPLATE}
+
+{\bfseries Инициализатор}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \ string.Template(}
+\DoxyCodeLine{\ \ \ \ dedent(}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{\ \ \ \ )}
+\DoxyCodeLine{)}
+
+\end{DoxyCode}

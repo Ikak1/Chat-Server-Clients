@@ -1,0 +1,128 @@
+\doxysection{xml.\+h}
+\hypertarget{xml_8h_source}{}\label{xml_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/xml.h@{build/\_deps/doctest-\/src/doctest/parts/private/xml.h}}
+\doxymbox{\hyperlink{xml_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_XML}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_XML}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ The\ following\ code\ has\ been\ taken\ verbatim\ from\ Catch2/include/internal/catch\_xmlwriter.h}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ This\ is\ done\ so\ cherry-\/picking\ bug\ fixes\ is\ trivial\ -\/\ even\ the\ style/formatting\ is\ untouched.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00017\ \textcolor{comment}{/*\ clang-\/format\ off\ */}\ \textcolor{comment}{/*\ NOLINTBEGIN\ */}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a154d14b19e42e4ee4edb35fb80a5ba42}{XmlEncode}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9}{ForWhat}}\ \{\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9a6e14c3655a9c311dc6925d684af3cb10}{ForTextNodes}},\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9ad595bdefb4dff826c7b023babab7bfd9}{ForAttributes}}\ \};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a154d14b19e42e4ee4edb35fb80a5ba42}{XmlEncode}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ str,\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9}{ForWhat}}\ forWhat\ =\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9a6e14c3655a9c311dc6925d684af3cb10}{ForTextNodes}}\ );}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_aee3c95ad183fad47d861ef65c6a39089}{encodeTo}}(\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ os\ )\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keyword}{friend}\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a6c7a42b7cf01392f7e3d856cb72d4131}{operator\ <<\ }}(\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ os,\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode}{XmlEncode}}\ \textcolor{keyword}{const}\&\ xmlEncode\ );}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ m\_str;}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_encode_a5f2bc8d7eb1239733c8367cc7745f0a9}{ForWhat}}\ m\_forWhat;}
+\DoxyCodeLine{00032\ \ \ \ \ \};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\ \{}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}(\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}*\ writer\ );}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}(\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\&\&\ other\ )\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_ad8321d1ef1a7cd528b115f5a40d1738d}{operator=}}(\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\&\&\ other\ )\ \doxymbox{\hyperlink{doctest_8h_a0a3c492342c533baad7b21af7903e6b4}{DOCTEST\_NOEXCEPT}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a66f91bc120b9952901f06774b007a075}{\string~ScopedElement}}();}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a0a89be702e832e39721781a66e3b0ce3}{writeText}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ text,\ \textcolor{keywordtype}{bool}\ indent\ =\ \textcolor{keyword}{true}\ );}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_a2731610059b66e1a55acc79b37fc775d}{ScopedElement}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_abdf38c3caf915cb402c1ebfe18c262ca}{writeAttribute}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name,\ T\ \textcolor{keyword}{const}\&\ attribute\ )\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ m\_writer-\/>\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element_abdf38c3caf915cb402c1ebfe18c262ca}{writeAttribute}}(\ name,\ attribute\ );}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{mutable}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}*\ m\_writer\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_NO\_INCLUDE\_IOSTREAM}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}(\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ os\ =\ std::cout\ );}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#else\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_INCLUDE\_IOSTREAM}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}(\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ os\ );}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_NO\_INCLUDE\_IOSTREAM}}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a117f87fc0809df9f1426cd5ef0a729a6}{\string~XmlWriter}}();}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a060307fff41515aabb0e75248e0930cb}{XmlWriter}}(\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\ \textcolor{keyword}{const}\&\ )\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_abcfd0beeb10987256319841f96e7097f}{operator=}}(\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\ \textcolor{keyword}{const}\&\ )\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a5f675f2cac41fef83b0778b9a860a627}{startElement}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name\ );}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_1_1_scoped_element}{ScopedElement}}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a420394c9caf4a230f75f6ae7a9f5cadc}{scopedElement}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name\ );}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ad7aa1dfcc54bb3f783d5d549034cdc37}{endElement}}();}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}{writeAttribute}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name,\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ attribute\ );}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}{writeAttribute}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ attribute\ );}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}{writeAttribute}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name,\ \textcolor{keywordtype}{bool}\ attribute\ );}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_ab79d47ccd729e160e8955fe4c13041db}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a61ca1a0a7bc5f2fc7fa0a1fc33e3ebd2}{writeAttribute}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ name,\ T\ \textcolor{keyword}{const}\&\ attribute\ )\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ std::stringstream\ rss;}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \ \ \ \ rss\ <<\ attribute;}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_acb499c9b8237753cbe8ca96a571b3ec1}{writeAttribute}}(\ name,\ rss.str()\ );}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer}{XmlWriter}}\&\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_aa7c83da5e65d9c5816bb5c713eb66fd9}{writeText}}(\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \textcolor{keyword}{const}\&\ text,\ \textcolor{keywordtype}{bool}\ indent\ =\ \textcolor{keyword}{true}\ );}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{comment}{//XmlWriter\&\ writeComment(\ std::string\ const\&\ text\ );}}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{comment}{//void\ writeStylesheetRef(\ std::string\ const\&\ url\ );}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{comment}{//XmlWriter\&\ writeBlankLine();}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a32351a79b8a86018872eabffb988db95}{ensureTagClosed}}();}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer_a92e6db0a0b69dd888727cde9cae46bfe}{writeDeclaration}}();}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ newlineIfNecessary();}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_tagIsOpen\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ m\_needsNewline\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ std::vector<std::string>\ m\_tags;}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ m\_indent;}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\&\ m\_os;}
+\DoxyCodeLine{00108\ \ \ \ \ \};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{/*\ clang-\/format\ on\ */}\ \textcolor{comment}{/*\ NOLINTEND\ */}}
+\DoxyCodeLine{00111\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\ End\ of\ copy-\/pasted\ code\ from\ Catch}}
+\DoxyCodeLine{00113\ \textcolor{comment}{//\ =================================================================================================}}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00116\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_XML}}
+
+\end{DoxyCode}

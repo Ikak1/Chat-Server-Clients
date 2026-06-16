@@ -1,0 +1,114 @@
+\doxysection{junit.\+h}
+\hypertarget{junit_8h_source}{}\label{junit_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/private/reporters/junit.h@{build/\_deps/doctest-\/src/doctest/parts/private/reporters/junit.h}}
+\doxymbox{\hyperlink{junit_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_JUNIT}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_JUNIT}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{prelude_8h}{doctest/parts/private/prelude.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{xml_8h}{doctest/parts/private/xml.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{timer_8h}{doctest/parts/private/timer.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \doxymbox{\hyperlink{doctest_8h_af9432e70db61ee2dbd42de1961c72773}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ TODO:}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ -\/\ log\_message()}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ -\/\ respond\ to\ queries}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ -\/\ honor\ remaining\ options}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ -\/\ more\ attributes\ in\ tags}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a1f3a34362c0748db34477fa7cf4c0ee7}{JUnitReporter}}\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{structdoctest_1_1_i_reporter}{IReporter}}\ \{}
+\DoxyCodeLine{00020\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_xml_writer}{detail::XmlWriter}}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a95734b67b3efc949d1560fc4df1dbd02}{xml}};}
+\DoxyCodeLine{00021\ \ \ \ \ \doxymbox{\hyperlink{prelude_8h_a5962860c69c4e8f270e8a4305b0b10c1}{DOCTEST\_DECLARE\_MUTEX}}(mutex)}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}::Timer\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a0741b2d928710debee2dfd7f10c5d1e2}{timer}};}
+\DoxyCodeLine{00023\ \ \ \ \ \doxymbox{\hyperlink{namespacestd}{std}}::vector<\doxymbox{\hyperlink{classdoctest_1_1_string}{String}}>\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a7837a9cf1a8de1c425c5a3bde1efaaf6}{deepestSubcaseStackNames}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ struct\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data}{JUnitTestCaseData}}\ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a0e56cf35de25e24bb2b0697278f6d45d}{getCurrentTimestamp}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_af92359bd8cfb15150df10bad8618817c}{JUnitTestMessage}}\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_af92359bd8cfb15150df10bad8618817c}{JUnitTestMessage}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_message,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_type,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_details);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_af92359bd8cfb15150df10bad8618817c}{JUnitTestMessage}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_message,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_details);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_a34580515f67287e646224bd0af76929d}{message}},\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_adc82bb05be4b595f92e620c53850b50e}{type}},\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message_a916000cd9a00846e41d487934e39a92b}{details}};}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_a4856016d730713485ce8eebfd99f2bec}{JUnitTestCase}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_a4856016d730713485ce8eebfd99f2bec}{JUnitTestCase}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_classname,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&\_name);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_af399dcb6fd813c2c9eaae4e00e0bd61d}{classname}},\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_aa243637d8da219f4a39543c188e09cb5}{name}};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_a44e46e11d1992657511382367515b97c}{time}};}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ std::vector<JUnitTestMessage>\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_aab81f48fc1c03769da84c86d02dcf412}{failures}},\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case_a466a938cca79c78b069998d76ce60869}{errors}};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a51d5aafcff7141d2a9b7481e470f68d4}{add}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&classname,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&name);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a5e6dcde350f628a8ec5fa0d05c7a13b4}{appendSubcaseNamesToLastTestcase}}(std::vector<String>\ nameStack);}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ab852bafa1bfdb698f1dc4d40ad68045c}{addTime}}(\textcolor{keywordtype}{double}\ time);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a4e2f020274fecc460ef7246fbe4aae71}{addFailure}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&message,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&type,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&details);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_aeaa7565f71bcf2decefd392cc0b95413}{addError}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&message,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&details);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ std::vector<JUnitTestCase>\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a9264a646040a34a44ebe066ac82ae45a}{testcases}};}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a276e9829be3d01542893aebe90952386}{totalSeconds}}\ =\ 0;}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ac7fcba0af29c01eae70fdb41c0d71dae}{totalErrors}}\ =\ 0,\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_abe299993ff8017c329850a319eb13d51}{totalFailures}}\ =\ 0;}
+\DoxyCodeLine{00057\ \ \ \ \ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data}{JUnitTestCaseData}}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a5a1d74d46cb53fab135ca022ad972ec8}{testCaseData}};}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ caching\ pointers/references\ to\ objects\ of\ these\ types\ -\/\ safe\ to\ do}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_ac8376b3186cf7e6022810f30b014ce8f}{opt}};}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ *\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a7c36b90b9e94939070175b88e402bf67}{tc}}\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a1f3a34362c0748db34477fa7cf4c0ee7}{JUnitReporter}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_context_options}{ContextOptions}}\ \&co);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_ad633e9aebacfc693e085af631ee42339}{line}}(\textcolor{keywordtype}{unsigned}\ l)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ WHAT\ FOLLOWS\ ARE\ OVERRIDES\ OF\ THE\ VIRTUAL\ METHODS\ OF\ THE\ REPORTER\ INTERFACE}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ =========================================================================================}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_aa93d731c842425d14945834e299e8b09}{report\_query}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_query_data}{QueryData}}\ \&)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a105345a18920f5a2d1943f36a545efa3}{test\_run\_start}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_abaa4cb9308b3b421ae6f0a670e15bbb7}{test\_run\_end}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_run_stats}{TestRunStats}}\ \&p)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_ab7be8e6f5ca0656dd325da25e98f516c}{test\_case\_start}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a393c03a8dfb5defb52a4e63352f18eb4}{test\_case\_reenter}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a7aa17b4dc71819f0199c9797e8351c02}{test\_case\_end}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_current_test_case_stats}{CurrentTestCaseStats}}\ \&)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_ae8ea9fec866e0b93ba1fbb35a0b0a174}{test\_case\_exception}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_exception}{TestCaseException}}\ \&e)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a930f03dde98507b8d9f2e32f530e2100}{subcase\_start}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_subcase_signature}{SubcaseSignature}}\ \&in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_ab6a9a388530316ef256cadbc3de24ac1}{subcase\_end}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_aa2807982a5ecbc80c37758ac0b3614d6}{log\_assert}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_assert_data}{AssertData}}\ \&rb)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_abb26ac9ad3ea0ef73a970d5554def5ce}{log\_message}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_message_data}{MessageData}}\ \&mb)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a239dd979cfc25657e3049133d93de0fe}{test\_case\_skipped}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1_test_case_data}{TestCaseData}}\ \&)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_a922bf98051164f529459bdcf09850ff4}{log\_contexts}}(std::ostringstream\ \&s);}
+\DoxyCodeLine{00098\ \};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \doxymbox{\hyperlink{doctest_8h_a97757bf089f108cf8842727213bf3299}{DOCTEST\_REGISTER\_REPORTER}}(\textcolor{stringliteral}{"{}junit"{}},\ 0,\ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter}{JUnitReporter}});}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \doxymbox{\hyperlink{doctest_8h_a7da10be455e05a5714e809d54d57fee7}{DOCTEST\_SUPPRESS\_PRIVATE\_WARNINGS\_POP}}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PRIVATE\_REPORTERS\_JUNIT}}
+
+\end{DoxyCode}

@@ -1,0 +1,91 @@
+\doxysection{Пространство имен std}
+\hypertarget{namespacestd}{}\label{namespacestd}\index{std@{std}}
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{classstd_1_1allocator}{allocator}}
+\item 
+class \doxymbox{\hyperlink{classstd_1_1basic__istream}{basic\+\_\+istream}}
+\item 
+class \doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}
+\item 
+class \doxymbox{\hyperlink{classstd_1_1basic__string}{basic\+\_\+string}}
+\item 
+struct \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}
+\item 
+class \doxymbox{\hyperlink{classstd_1_1tuple}{tuple}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Определения типов}
+\begin{DoxyCompactItemize}
+\item 
+typedef decltype(nullptr) \doxymbox{\hyperlink{namespacestd_a147badd87f1e15108e8dbee257b60b84}{nullptr\+\_\+t}}
+\item 
+typedef decltype(sizeof(void \texorpdfstring{$\ast$}{*})) \doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{size\+\_\+t}}
+\item 
+typedef \doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$ char $>$ $>$ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}}
+\item 
+typedef \doxymbox{\hyperlink{classstd_1_1basic__istream}{basic\+\_\+istream}}$<$ char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$ char $>$ $>$ \doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{istream}}
+\item 
+using \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{string}} = \doxymbox{\hyperlink{classstd_1_1basic__string}{basic\+\_\+string}}$<$char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$char$>$, \doxymbox{\hyperlink{classstd_1_1allocator}{allocator}}$<$char$>$$>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$class traits$>$ }\\\doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, traits $>$ \& \doxymbox{\hyperlink{namespacestd_a51374695e8a67674c4308639aae941ca}{operator$<$$<$}} (\doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, traits $>$ \&, const char \texorpdfstring{$\ast$}{*})
+\item 
+{\footnotesize template$<$typename T$>$ }\\\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \& \doxymbox{\hyperlink{namespacestd_a4f759b8f7d019aba865c741ed5df68dc}{operator$<$$<$}} (\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \&stream, const vector$<$ T $>$ \&in)
+\end{DoxyCompactItemize}
+
+
+\label{namespacestd_doc-typedef-members}
+\Hypertarget{namespacestd_doc-typedef-members}
+\doxysubsection{Типы}
+\Hypertarget{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}\index{std@{std}!istream@{istream}}
+\index{istream@{istream}!std@{std}}
+\doxysubsubsection{\texorpdfstring{istream}{istream}}
+{\footnotesize\ttfamily \label{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef} 
+typedef \doxymbox{\hyperlink{classstd_1_1basic__istream}{basic\+\_\+istream}}$<$ char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$ char $>$ $>$ \doxymbox{\hyperlink{namespacestd_ae6b37430d2e027d0e7d1e266d46d8cef}{std::\+istream}}}
+
+\Hypertarget{namespacestd_a147badd87f1e15108e8dbee257b60b84}\index{std@{std}!nullptr\_t@{nullptr\_t}}
+\index{nullptr\_t@{nullptr\_t}!std@{std}}
+\doxysubsubsection{\texorpdfstring{nullptr\_t}{nullptr\_t}}
+{\footnotesize\ttfamily \label{namespacestd_a147badd87f1e15108e8dbee257b60b84} 
+typedef decltype(nullptr) \doxymbox{\hyperlink{namespacestd_a147badd87f1e15108e8dbee257b60b84}{std::\+nullptr\+\_\+t}}}
+
+\Hypertarget{namespacestd_af1127a426e9584e1fc5e158ded14b7da}\index{std@{std}!ostream@{ostream}}
+\index{ostream@{ostream}!std@{std}}
+\doxysubsubsection{\texorpdfstring{ostream}{ostream}}
+{\footnotesize\ttfamily \label{namespacestd_af1127a426e9584e1fc5e158ded14b7da} 
+typedef \doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$ char $>$ $>$ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::\+ostream}}}
+
+\Hypertarget{namespacestd_a1ada4110a09572b70659f08d6eb27c17}\index{std@{std}!size\_t@{size\_t}}
+\index{size\_t@{size\_t}!std@{std}}
+\doxysubsubsection{\texorpdfstring{size\_t}{size\_t}}
+{\footnotesize\ttfamily \label{namespacestd_a1ada4110a09572b70659f08d6eb27c17} 
+typedef decltype(sizeof(void \texorpdfstring{$\ast$}{*})) \doxymbox{\hyperlink{namespacestd_a1ada4110a09572b70659f08d6eb27c17}{std::\+size\+\_\+t}}}
+
+\Hypertarget{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}\index{std@{std}!string@{string}}
+\index{string@{string}!std@{std}}
+\doxysubsubsection{\texorpdfstring{string}{string}}
+{\footnotesize\ttfamily \label{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5} 
+using \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} = \doxymbox{\hyperlink{classstd_1_1basic__string}{basic\+\_\+string}}$<$char, \doxymbox{\hyperlink{structstd_1_1char__traits}{char\+\_\+traits}}$<$char$>$, \doxymbox{\hyperlink{classstd_1_1allocator}{allocator}}$<$char$>$$>$}
+
+
+
+\label{namespacestd_doc-func-members}
+\Hypertarget{namespacestd_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{namespacestd_a51374695e8a67674c4308639aae941ca}\index{std@{std}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!std@{std}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{namespacestd_a51374695e8a67674c4308639aae941ca} 
+template$<$class traits$>$ \\
+\doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, traits $>$ \& std::\+operator$<$$<$ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classstd_1_1basic__ostream}{basic\+\_\+ostream}}$<$ char, traits $>$ \&}]{}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{namespacestd_a4f759b8f7d019aba865c741ed5df68dc}\index{std@{std}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!std@{std}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{namespacestd_a4f759b8f7d019aba865c741ed5df68dc} 
+template$<$typename T$>$ \\
+\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \& std::\+operator$<$$<$ (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}} \&}]{stream}{, }\item[{const vector$<$ T $>$ \&}]{in}{}\end{DoxyParamCaption})}
+

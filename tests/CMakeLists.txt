@@ -1,0 +1,6 @@
+add_executable(test-server server_tests.cpp)
+target_link_libraries(test-server PUBLIC server_lib doctest)
+add_test(NAME server-tests COMMAND test-server --force-colors -d)
+add_executable(test-client client_tests.cpp)
+target_link_libraries(test-client PUBLIC client_lib doctest)
+add_test(NAME client-tests COMMAND test-client --force-colors -d)

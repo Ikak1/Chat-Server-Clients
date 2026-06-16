@@ -1,0 +1,118 @@
+\doxysection{Структура doctest::\+JUnit\+Reporter::\+JUnit\+Test\+Case\+Data}
+\hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data}{}\label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+
+
+{\ttfamily \+\#include $<$junit.\+h$>$}
+
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_message}{JUnit\+Test\+Message}}
+\item 
+struct \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case}{JUnit\+Test\+Case}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a51d5aafcff7141d2a9b7481e470f68d4}{add}} (const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&classname, const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&name)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a5e6dcde350f628a8ec5fa0d05c7a13b4}{append\+Subcase\+Names\+To\+Last\+Testcase}} (std::\+vector$<$ \doxymbox{\hyperlink{class_string}{String}} $>$ name\+Stack)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ab852bafa1bfdb698f1dc4d40ad68045c}{add\+Time}} (double time)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a4e2f020274fecc460ef7246fbe4aae71}{add\+Failure}} (const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&message, const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&type, const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&details)
+\item 
+void \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_aeaa7565f71bcf2decefd392cc0b95413}{add\+Error}} (const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&message, const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&details)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые статические члены}
+\begin{DoxyCompactItemize}
+\item 
+static \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a0e56cf35de25e24bb2b0697278f6d45d}{get\+Current\+Timestamp}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Открытые атрибуты}
+\begin{DoxyCompactItemize}
+\item 
+std::\+vector$<$ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case}{JUnit\+Test\+Case}} $>$ \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a9264a646040a34a44ebe066ac82ae45a}{testcases}}
+\item 
+double \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a276e9829be3d01542893aebe90952386}{total\+Seconds}} = 0
+\item 
+int \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ac7fcba0af29c01eae70fdb41c0d71dae}{total\+Errors}} = 0
+\item 
+int \doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_abe299993ff8017c329850a319eb13d51}{total\+Failures}} = 0
+\end{DoxyCompactItemize}
+
+
+\label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_doc-func-members}
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a51d5aafcff7141d2a9b7481e470f68d4}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!add@{add}}
+\index{add@{add}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{add()}{add()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a51d5aafcff7141d2a9b7481e470f68d4} 
+void doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+add (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{classname}{, }\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{name}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_aeaa7565f71bcf2decefd392cc0b95413}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!addError@{addError}}
+\index{addError@{addError}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{addError()}{addError()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_aeaa7565f71bcf2decefd392cc0b95413} 
+void doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+add\+Error (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{message}{, }\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{details}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a4e2f020274fecc460ef7246fbe4aae71}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!addFailure@{addFailure}}
+\index{addFailure@{addFailure}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{addFailure()}{addFailure()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a4e2f020274fecc460ef7246fbe4aae71} 
+void doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+add\+Failure (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{message}{, }\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{type}{, }\item[{const \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} \&}]{details}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ab852bafa1bfdb698f1dc4d40ad68045c}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!addTime@{addTime}}
+\index{addTime@{addTime}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{addTime()}{addTime()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ab852bafa1bfdb698f1dc4d40ad68045c} 
+void doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+add\+Time (\begin{DoxyParamCaption}\item[{double}]{time}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a5e6dcde350f628a8ec5fa0d05c7a13b4}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!appendSubcaseNamesToLastTestcase@{appendSubcaseNamesToLastTestcase}}
+\index{appendSubcaseNamesToLastTestcase@{appendSubcaseNamesToLastTestcase}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{appendSubcaseNamesToLastTestcase()}{appendSubcaseNamesToLastTestcase()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a5e6dcde350f628a8ec5fa0d05c7a13b4} 
+void doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+append\+Subcase\+Names\+To\+Last\+Testcase (\begin{DoxyParamCaption}\item[{std::\+vector$<$ \doxymbox{\hyperlink{class_string}{String}} $>$}]{name\+Stack}{}\end{DoxyParamCaption})}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a0e56cf35de25e24bb2b0697278f6d45d}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!getCurrentTimestamp@{getCurrentTimestamp}}
+\index{getCurrentTimestamp@{getCurrentTimestamp}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{getCurrentTimestamp()}{getCurrentTimestamp()}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a0e56cf35de25e24bb2b0697278f6d45d} 
+\doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::\+string}} doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+get\+Current\+Timestamp (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_doc-variable-members}
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_doc-variable-members}
+\doxysubsection{Данные класса}
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a9264a646040a34a44ebe066ac82ae45a}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!testcases@{testcases}}
+\index{testcases@{testcases}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{testcases}{testcases}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a9264a646040a34a44ebe066ac82ae45a} 
+std::\+vector$<$\doxymbox{\hyperlink{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_1_1_j_unit_test_case}{JUnit\+Test\+Case}}$>$ doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+testcases}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ac7fcba0af29c01eae70fdb41c0d71dae}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!totalErrors@{totalErrors}}
+\index{totalErrors@{totalErrors}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{totalErrors}{totalErrors}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_ac7fcba0af29c01eae70fdb41c0d71dae} 
+int doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+total\+Errors = 0}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_abe299993ff8017c329850a319eb13d51}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!totalFailures@{totalFailures}}
+\index{totalFailures@{totalFailures}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{totalFailures}{totalFailures}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_abe299993ff8017c329850a319eb13d51} 
+int doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+total\+Failures = 0}
+
+\Hypertarget{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a276e9829be3d01542893aebe90952386}\index{doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}!totalSeconds@{totalSeconds}}
+\index{totalSeconds@{totalSeconds}!doctest::JUnitReporter::JUnitTestCaseData@{doctest::JUnitReporter::JUnitTestCaseData}}
+\doxysubsubsection{\texorpdfstring{totalSeconds}{totalSeconds}}
+{\footnotesize\ttfamily \label{structdoctest_1_1_j_unit_reporter_1_1_j_unit_test_case_data_a276e9829be3d01542893aebe90952386} 
+double doctest::\+\+JUnit\+Reporter::\+\+JUnit\+Test\+Case\+Data::\+total\+Seconds = 0}
+
+
+
+Объявления и описания членов структур находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+reporters/\+\doxymbox{\hyperlink{junit_8h}{junit.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+reporters/\+\doxymbox{\hyperlink{junit_8cpp}{junit.\+cpp}}\end{DoxyCompactItemize}

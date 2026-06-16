@@ -1,0 +1,84 @@
+\doxysection{Класс Traversal\+State}
+\hypertarget{class_traversal_state}{}\label{class_traversal_state}\index{TraversalState@{TraversalState}}
+
+
+{\ttfamily \+\#include $<$traversal.\+h$>$}
+
+\doxysubsubsection*{Открытые члены}
+\begin{DoxyCompactItemize}
+\item 
+size\+\_\+t \doxymbox{\hyperlink{class_traversal_state_a826e39673cde25074f7fd2a2637fcc5f}{active\+Subcase\+Depth}} () const
+\item 
+void \doxymbox{\hyperlink{class_traversal_state_af66921976738acaabd8973e012197dd3}{reset\+For\+Test\+Case}} ()
+\item 
+void \doxymbox{\hyperlink{class_traversal_state_adf62006097135c7f726621ba59d07dc6}{reset\+For\+Run}} ()
+\item 
+bool \doxymbox{\hyperlink{class_traversal_state_ab0d68cd2b905c01ffa58a0aa4ac75693}{advance}} ()
+\item 
+bool \doxymbox{\hyperlink{class_traversal_state_a704217cf9adf077f3fb93fbf81e2e0eb}{try\+Enter\+Subcase}} (const \doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}} \&signature)
+\item 
+void \doxymbox{\hyperlink{class_traversal_state_a61172c18ec96fea1084b888d2357af47}{leave\+Subcase}} ()
+\item 
+size\+\_\+t \doxymbox{\hyperlink{class_traversal_state_ac42f55dabda8627372c4b88e58120f8e}{unwind\+Active\+Subcases}} ()
+\item 
+size\+\_\+t \doxymbox{\hyperlink{class_traversal_state_aa1bc9c0c29b099b63f782072546d1aae}{acquire\+Generator\+Index}} (size\+\_\+t count)
+\end{DoxyCompactItemize}
+
+
+\label{class_traversal_state_doc-func-members}
+\Hypertarget{class_traversal_state_doc-func-members}
+\doxysubsection{Методы}
+\Hypertarget{class_traversal_state_aa1bc9c0c29b099b63f782072546d1aae}\index{TraversalState@{TraversalState}!acquireGeneratorIndex@{acquireGeneratorIndex}}
+\index{acquireGeneratorIndex@{acquireGeneratorIndex}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{acquireGeneratorIndex()}{acquireGeneratorIndex()}}
+{\footnotesize\ttfamily \label{class_traversal_state_aa1bc9c0c29b099b63f782072546d1aae} 
+size\+\_\+t \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_aa1bc9c0c29b099b63f782072546d1aae}{doctest::\+detail::\+\+Traversal\+State::\+acquire\+Generator\+Index}} (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{count}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_a826e39673cde25074f7fd2a2637fcc5f}\index{TraversalState@{TraversalState}!activeSubcaseDepth@{activeSubcaseDepth}}
+\index{activeSubcaseDepth@{activeSubcaseDepth}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{activeSubcaseDepth()}{activeSubcaseDepth()}}
+{\footnotesize\ttfamily \label{class_traversal_state_a826e39673cde25074f7fd2a2637fcc5f} 
+size\+\_\+t \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a826e39673cde25074f7fd2a2637fcc5f}{doctest::\+detail::\+\+Traversal\+State::\+active\+Subcase\+Depth}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_traversal_state_ab0d68cd2b905c01ffa58a0aa4ac75693}\index{TraversalState@{TraversalState}!advance@{advance}}
+\index{advance@{advance}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{advance()}{advance()}}
+{\footnotesize\ttfamily \label{class_traversal_state_ab0d68cd2b905c01ffa58a0aa4ac75693} 
+bool \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_ab0d68cd2b905c01ffa58a0aa4ac75693}{doctest::\+detail::\+\+Traversal\+State::\+advance}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_a61172c18ec96fea1084b888d2357af47}\index{TraversalState@{TraversalState}!leaveSubcase@{leaveSubcase}}
+\index{leaveSubcase@{leaveSubcase}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{leaveSubcase()}{leaveSubcase()}}
+{\footnotesize\ttfamily \label{class_traversal_state_a61172c18ec96fea1084b888d2357af47} 
+void \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a61172c18ec96fea1084b888d2357af47}{doctest::\+detail::\+\+Traversal\+State::\+leave\+Subcase}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_adf62006097135c7f726621ba59d07dc6}\index{TraversalState@{TraversalState}!resetForRun@{resetForRun}}
+\index{resetForRun@{resetForRun}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{resetForRun()}{resetForRun()}}
+{\footnotesize\ttfamily \label{class_traversal_state_adf62006097135c7f726621ba59d07dc6} 
+void \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_adf62006097135c7f726621ba59d07dc6}{doctest::\+detail::\+\+Traversal\+State::\+reset\+For\+Run}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_af66921976738acaabd8973e012197dd3}\index{TraversalState@{TraversalState}!resetForTestCase@{resetForTestCase}}
+\index{resetForTestCase@{resetForTestCase}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{resetForTestCase()}{resetForTestCase()}}
+{\footnotesize\ttfamily \label{class_traversal_state_af66921976738acaabd8973e012197dd3} 
+void \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_af66921976738acaabd8973e012197dd3}{doctest::\+detail::\+\+Traversal\+State::\+reset\+For\+Test\+Case}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_a704217cf9adf077f3fb93fbf81e2e0eb}\index{TraversalState@{TraversalState}!tryEnterSubcase@{tryEnterSubcase}}
+\index{tryEnterSubcase@{tryEnterSubcase}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{tryEnterSubcase()}{tryEnterSubcase()}}
+{\footnotesize\ttfamily \label{class_traversal_state_a704217cf9adf077f3fb93fbf81e2e0eb} 
+bool \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_a704217cf9adf077f3fb93fbf81e2e0eb}{doctest::\+detail::\+\+Traversal\+State::\+try\+Enter\+Subcase}} (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_subcase_signature}{Subcase\+Signature}} \&}]{signature}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_traversal_state_ac42f55dabda8627372c4b88e58120f8e}\index{TraversalState@{TraversalState}!unwindActiveSubcases@{unwindActiveSubcases}}
+\index{unwindActiveSubcases@{unwindActiveSubcases}!TraversalState@{TraversalState}}
+\doxysubsubsection{\texorpdfstring{unwindActiveSubcases()}{unwindActiveSubcases()}}
+{\footnotesize\ttfamily \label{class_traversal_state_ac42f55dabda8627372c4b88e58120f8e} 
+size\+\_\+t \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_traversal_state_ac42f55dabda8627372c4b88e58120f8e}{doctest::\+detail::\+\+Traversal\+State::\+unwind\+Active\+Subcases}} (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Объявления и описания членов классов находятся в файлах:\+\begin{DoxyCompactItemize}
+\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+\doxymbox{\hyperlink{traversal_8h}{traversal.\+h}}\item 
+build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+\doxymbox{\hyperlink{traversal_8cpp}{traversal.\+cpp}}\end{DoxyCompactItemize}

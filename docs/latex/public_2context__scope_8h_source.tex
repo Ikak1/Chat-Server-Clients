@@ -1,0 +1,84 @@
+\doxysection{context\+\_\+scope.\+h}
+\hypertarget{public_2context__scope_8h_source}{}\label{public_2context__scope_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/context\_scope.h@{build/\_deps/doctest-\/src/doctest/parts/public/context\_scope.h}}
+\doxymbox{\hyperlink{public_2context__scope_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_SCOPE}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_SCOPE}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{fwd_8h}{doctest/parts/public/std/fwd.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope}{IContextScope}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_aa8cf27df6766dc9d9f1b8b990203c265}{DOCTEST\_DECLARE\_INTERFACE}}(IContextScope)}
+\DoxyCodeLine{00013\ \ \ \ \ virtual\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope_affbf0f9bf8107a4a8a805d237288141d}{stringify}}(\doxymbox{\hyperlink{namespacestd}{std}}::ostream\ *)\ const\ =\ 0;}
+\DoxyCodeLine{00014\ \};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ ContextScope\ base\ class\ used\ to\ allow\ implementing\ methods\ of\ ContextScope}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ that\ don't\ depend\ on\ the\ template\ parameter\ in\ doctest.cpp.}}
+\DoxyCodeLine{00021\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ ContextScopeBase\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{structdoctest_1_1_i_context_scope}{IContextScope}}\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a8a5ae7b7c0455f9c23fc2276c8dbc3e8}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00025\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_aa2e4935cdad2ef3bde79fe7c0766612c}{operator=}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3adec03d141d955f6b4655fdb1202583}{\string~ContextScopeBase}}()\ \textcolor{keyword}{override}\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00030\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_af3a3ff7ad6b98142ef0f7e1d01912d48}{ContextScopeBase}}();}
+\DoxyCodeLine{00031\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a13e4ac8d4ef5b7c3361618f6ad5efcfe}{ContextScopeBase}}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a3fff412c7c41aeb8fc0314f3f4503ec4}{ContextScopeBase}}\ \&\&other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a6f223de9a972b08bf1b9e9d2d99ab4c6}{destroy}}();}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a260af2340e01226c6098958ee2b383a2}{need\_to\_destroy}}\{\textcolor{keyword}{true}\};}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L>}
+\DoxyCodeLine{00038\ \textcolor{keyword}{class\ }ContextScope\ :\ \textcolor{keyword}{public}\ ContextScopeBase\ \{}
+\DoxyCodeLine{00039\ \ \ \ \ L\ lambda\_;}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}(\textcolor{keyword}{const}\ L\ \&lambda)}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ :\ lambda\_(lambda)\ \{\}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/rvalue-\/reference-\/param-\/not-\/moved)}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{explicit}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_aea8b6a27c0f1257529f9912ec2ab2991}{ContextScope}}(L\ \&\&lambda)}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ :\ lambda\_(static\_cast<L\ \&\&>(lambda))\ \{\}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_aa2bc8edd40e227d9028b0cfca4911465}{ContextScope}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_aa6ab9a99670766e8ee26631cea4148f9}{ContextScope}}(\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&\&)\ noexcept\ =\ default;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&operator=(const\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&)\ =\ delete;}
+\DoxyCodeLine{00053\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&operator=(\doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a344c76a0374615d567a084c0a0ffd215}{ContextScope}}\ \&\&)\ =\ delete;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a4636ac32ae41ae108c7ada4a164ffaeb}{stringify}}(\doxymbox{\hyperlink{namespacestd}{std}}::ostream\ *s)\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ lambda\_(s);}
+\DoxyCodeLine{00057\ \ \ \ \ \}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1detail_1_1_context_scope_a1ee7d4702398ee8d0e80ab843aa260d7}{\string~ContextScope}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a260af2340e01226c6098958ee2b383a2}{need\_to\_destroy}})\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_context_scope_base_a6f223de9a972b08bf1b9e9d2d99ab4c6}{destroy}}();}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \}}
+\DoxyCodeLine{00064\ \};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L>}
+\DoxyCodeLine{00067\ ContextScope<L>\ MakeContextScope(\textcolor{keyword}{const}\ L\ \&lambda)\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordflow}{return}\ ContextScope<L>(lambda);}
+\DoxyCodeLine{00069\ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00074\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_CONTEXT\_SCOPE}}
+
+\end{DoxyCode}

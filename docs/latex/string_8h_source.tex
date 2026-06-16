@@ -1,0 +1,460 @@
+\doxysection{string.\+h}
+\hypertarget{string_8h_source}{}\label{string_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/string.h@{build/\_deps/doctest-\/src/doctest/parts/public/string.h}}
+\doxymbox{\hyperlink{string_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_STRING}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_STRING}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{utility_8h}{doctest/parts/public/utility.h}}"{}}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{fwd_8h}{doctest/parts/public/std/fwd.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{type__traits_8h}{doctest/parts/public/std/type\_traits.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{std_2utility_8h}{doctest/parts/public/std/utility.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \doxymbox{\hyperlink{doctest_8h_af92650e5f38f81445375a992252c4640}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_PUSH}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_STRING\_SIZE\_TYPE}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ DOCTEST\_CONFIG\_STRING\_SIZE\_TYPE\ unsigned}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{namespace\ }detail\ \{}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ Enable\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00019\ \textcolor{keyword}{struct\ }is\_std\_string\ :\ types::false\_type\ \{\};}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00022\ \textcolor{keyword}{struct\ }is\_std\_string<}
+\DoxyCodeLine{00023\ \ \ \ \ T,}
+\DoxyCodeLine{00024\ \ \ \ \ typename\ types::enable\_if<}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ types::is\_same<decltype(declval<const\ T\ \&>().c\_str()),\ const\ char\ *>::value\ \&\&}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ types::is\_same<decltype(declval<const\ T\ \&>().size()),\ size\_t>::value>::type>\ :\ types::true\_type\ \{\};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ A\ 24\ byte\ string\ class\ (can\ be\ as\ small\ as\ 17\ for\ x64\ and\ 13\ for\ x86)\ that\ can\ hold\ strings}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ with\ length\ of\ up\ to\ 23\ chars\ on\ the\ stack\ before\ going\ on\ the\ heap\ -\/}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ the\ last\ byte\ of\ the\ buffer\ is\ used\ for:}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ -\/\ "{}is\ small"{}\ bit\ -\/\ the\ highest\ bit\ -\/\ if\ "{}0"{}\ then\ it\ is\ small\ -\/\ otherwise\ its\ "{}1"{}\ (128)}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ -\/\ if\ small\ -\/\ capacity\ left\ before\ going\ on\ the\ heap\ -\/\ using\ the\ lowest\ 5\ bits}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ -\/\ if\ small\ -\/\ 2\ bits\ are\ left\ unused\ -\/\ the\ second\ and\ third\ highest\ ones}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ -\/\ if\ small\ -\/\ acts\ as\ a\ null\ terminator\ if\ strlen()\ is\ 23\ (24\ including\ the\ null\ terminator)}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ and\ the\ "{}is\ small"{}\ bit\ remains\ "{}0"{}\ ("{}as\ well\ as\ the\ capacity\ left"{})\ so\ its\ OK}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ Idea\ taken\ from\ this\ lecture\ about\ the\ string\ implementation\ of\ facebook/folly\ -\/\ fbstring}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ https://www.youtube.com/watch?v=kPR8h4-\/qZdk}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ TODO:}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ -\/\ optimizations\ -\/\ like\ not\ deleting\ memory\ unnecessarily\ in\ operator=\ and\ etc.}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ -\/\ resize/reserve/clear}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ -\/\ replace}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ -\/\ back/front}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ -\/\ iterator\ stuff}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ -\/\ find\ \&\ friends}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ -\/\ push\_back/pop\_back}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ -\/\ assign/insert/erase}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ -\/\ relational\ operators\ as\ free\ functions\ -\/\ taking\ const\ char*\ as\ one\ of\ the\ params}}
+\DoxyCodeLine{00050\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \{}
+\DoxyCodeLine{00051\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{using\ }\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ =\ \doxymbox{\hyperlink{doctest_8h_aa32aa864d1d9c8d04ec8b27a202f679a}{DOCTEST\_CONFIG\_STRING\_SIZE\_TYPE}};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ len\ =\ 24;}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ last\ =\ len\ -\/\ 1;}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{struct\ }view\ \textcolor{comment}{//\ len\ should\ be\ more\ than\ sizeof(view)\ -\/\ because\ of\ the\ final\ byte\ for\ flags}}
+\DoxyCodeLine{00059\ \ \ \ \ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ *ptr;}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{size}};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_aa384117d35438c100e70e9ef300fb6d6}{capacity}};}
+\DoxyCodeLine{00063\ \ \ \ \ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{union\ }\{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ buf[len];\ \textcolor{comment}{//\ NOLINT(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ view\ data;}
+\DoxyCodeLine{00068\ \ \ \ \ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{char}\ *allocate(size\_type\ sz);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{bool}\ isOnStack()\ const\ noexcept\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/union-\/access)}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (buf[last]\ \&\ 128)\ ==\ 0;}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ setOnHeap()\ noexcept;}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keywordtype}{void}\ setLast(size\_type\ in\ =\ last)\ noexcept;}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{void}\ setSize(size\_type\ sz)\ noexcept;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ copy(const\ String\ \&other);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ public:}
+\DoxyCodeLine{00084\ \ \ \ \ static\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ size\_type\ npos\ =\ static\_cast<size\_type>(-\/1);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}()\ noexcept;}
+\DoxyCodeLine{00087\ \ \ \ \ \string~\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}();}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}(const\ \textcolor{keywordtype}{char}\ *in);}
+\DoxyCodeLine{00090\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}(const\ \textcolor{keywordtype}{char}\ *in,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ in\_size);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}(\doxymbox{\hyperlink{namespacestd}{std}}::istream\ \&in,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ in\_size);}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ template\ <typename\ T,\ typename\ \doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}::types::enable\_if<\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}::is\_std\_string<T>::value,\ \textcolor{keywordtype}{bool}>::type\ =\ true>}
+\DoxyCodeLine{00095\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}(const\ T\ \&in)}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ :\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}(in.\doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{c\_str}}(),\ static\_cast<\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}>(in.\doxymbox{\hyperlink{classdoctest_1_1_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{size}}()))\ \{\}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a27ca7976da20bdebbf225fa496c38ad1}{String}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&other);}
+\DoxyCodeLine{00099\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_string_a43d58193ddd859ffc1dbd8ea4d263103}{operator=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&other);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_string_a3025142a313b3d9bacb6bfd32c1bc36f}{operator+=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&other);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a2a0aa72649d92cb8da5b89b98bcff752}{String}}(\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&\&other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00104\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_string_afc06e2f0bc08246c54d12cb5c2ece4ed}{operator=}}(\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&\&other)\ \textcolor{keyword}{noexcept};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a15633c5d68057a07bccdadadd6acae05}{operator[]}}(\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ i)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{char}\ \&\doxymbox{\hyperlink{classdoctest_1_1_string_a538ea195bcaba01af86d3492ca32ec5a}{operator[]}}(\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ i);}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ the\ only\ functions\ I'm\ willing\ to\ leave\ in\ the\ interface\ -\/\ available\ for\ inlining}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{c\_str}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{const\_cast<}\doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ *\textcolor{keyword}{>}(\textcolor{keyword}{this})-\/>\doxymbox{\hyperlink{classdoctest_1_1_string_a59fcdcf1abd7d66572158049c1b4a8c0}{c\_str}}();\ \textcolor{comment}{//\ NOLINT}}
+\DoxyCodeLine{00112\ \ \ \ \ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ NOLINTBEGIN(cppcoreguidelines-\/pro-\/type-\/union-\/access)}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{char}\ *\doxymbox{\hyperlink{classdoctest_1_1_string_a4a59b9aa0980d93e15a4cf459dab7f7e}{c\_str}}()\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (isOnStack())\ \{}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/reinterpret-\/cast)}}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keywordtype}{char}\ *\textcolor{keyword}{>}(\doxymbox{\hyperlink{classdoctest_1_1_string_a7e031ced488588936a540eba26facf67}{buf}});}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a5c77ed634a1b81aea739a73fb01d986a}{data}}.ptr;}
+\DoxyCodeLine{00121\ \ \ \ \ \}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ NOLINTEND(cppcoreguidelines-\/pro-\/type-\/union-\/access)}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_acc9888303b7330a8dc78d3d79eadcf7c}{size}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00125\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a1592b42fc76438d5a87a94654a828ced}{capacity}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a6fd53b95d33900d8a38a3a33c43c928e}{substr}}(\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ pos,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ cnt\ =\ \doxymbox{\hyperlink{classdoctest_1_1_string_a054312c2fba6fcb19af924822dd2e682}{npos}})\ \&\&;}
+\DoxyCodeLine{00128\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ace5bc90d48d52944412addef185de9a6}{substr}}(\doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ pos,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ cnt\ =\ \doxymbox{\hyperlink{classdoctest_1_1_string_a054312c2fba6fcb19af924822dd2e682}{npos}})\ \textcolor{keyword}{const}\ \&;}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_aa7b27b07ca5bf081b3ec25a3224a7a05}{find}}(\textcolor{keywordtype}{char}\ ch,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ pos\ =\ 0)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00131\ \ \ \ \ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ \doxymbox{\hyperlink{classdoctest_1_1_string_a6e22f4f3820de5ffdf82e0acc6646759}{rfind}}(\textcolor{keywordtype}{char}\ ch,\ \doxymbox{\hyperlink{classdoctest_1_1_string_a955471ce254dca78b33f8167bad6b0f0}{size\_type}}\ pos\ =\ \doxymbox{\hyperlink{classdoctest_1_1_string_a054312c2fba6fcb19af924822dd2e682}{npos}})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classdoctest_1_1_string_aef87d1f106d32d8c31af87335b44164d}{compare}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *other,\ \textcolor{keywordtype}{bool}\ no\_case\ =\ \textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{classdoctest_1_1_string_adb57becb56e054d981e7c2b967a7e359}{compare}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&other,\ \textcolor{keywordtype}{bool}\ no\_case\ =\ \textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keyword}{friend}\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&\doxymbox{\hyperlink{classdoctest_1_1_string_a782c199b9e7c3bdf94579410c8a82fc3}{operator<<}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&s,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string_ac458ccc54bb0f2d66fe8ca14146ec5f0}{String}}\ \&in);}
+\DoxyCodeLine{00137\ \};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a4e6e927e850a36fa569c08011fde2a49}{operator+}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_ae332e5e775f83a532884303780f79f9f}{operator==}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00142\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_ab9a88e4c19857cd86a0f037d27bcad72}{operator!=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00143\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_afa15b277b9a277793b7adf129e0128d9}{operator<}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00144\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_acef5990b03a973c74ff2dd6cfc112913}{operator>}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00145\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_a27c6c308e814ad9384499bafc03f9e39}{operator<=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00146\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{namespacedoctest_ac32accb42e937cf870de2f6865ea236a}{operator>=}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&lhs,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&rhs);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \textcolor{comment}{//\ MSVS\ 2015\ :(}}
+\DoxyCodeLine{00151\ \textcolor{preprocessor}{\#if\ !DOCTEST\_CLANG\ \&\&\ defined(\_MSC\_VER)\ \&\&\ \_MSC\_VER\ <=\ 1900}}
+\DoxyCodeLine{00152\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00153\ \textcolor{keyword}{struct\ }has\_global\_insertion\_operator\ :\ types::false\_type\ \{\};}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00156\ \textcolor{keyword}{struct\ }has\_global\_insertion\_operator<T,\ decltype(::operator<<(declval<std::ostream\ \&>(),\ declval<const\ T\ \&>()),\ void())>}
+\DoxyCodeLine{00157\ \ \ \ \ :\ types::true\_type\ \{\};}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00160\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1has__insertion__operator}{has\_insertion\_operator}}\ \{}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type_a58839eaf3a98b2dda1160c01e5f66a73}{value}}\ =\ has\_global\_insertion\_operator<T>::value;}
+\DoxyCodeLine{00162\ \};}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keywordtype}{bool}\ global>}
+\DoxyCodeLine{00165\ \textcolor{keyword}{struct\ }insert\_hack;}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00168\ \textcolor{keyword}{struct\ }insert\_hack<T,\ true>\ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ insert(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&os,\ \textcolor{keyword}{const}\ T\ \&t)\ \{}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ ::operator<<(os,\ t);}
+\DoxyCodeLine{00171\ \ \ \ \ \}}
+\DoxyCodeLine{00172\ \};}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00175\ \textcolor{keyword}{struct\ }insert\_hack<T,\ false>\ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ insert(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ \&os,\ \textcolor{keyword}{const}\ T\ \&t)\ \{}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacestd_a51374695e8a67674c4308639aae941ca}{operator<<}}(os,\ t);}
+\DoxyCodeLine{00178\ \ \ \ \ \}}
+\DoxyCodeLine{00179\ \};}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00182\ \textcolor{keyword}{using\ }insert\_hack\_t\ =\ insert\_hack<T,\ has\_global\_insertion\_operator<T>::value>;}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00184\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00185\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1has__insertion__operator}{has\_insertion\_operator}}\ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type}{types::false\_type}}\ \{\};}
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00187\ }
+\DoxyCodeLine{00188\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00189\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1has__insertion__operator}{has\_insertion\_operator}}<T,\ decltype(operator<<(\doxymbox{\hyperlink{namespacedoctest_1_1detail_aa1b8f66e23790ed5d9643075197eaf5f}{declval}}<std::\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{ostream}}\ \&>(),\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_aa1b8f66e23790ed5d9643075197eaf5f}{declval}}<const\ T\ \&>()),\ void())>}
+\DoxyCodeLine{00190\ \ \ \ \ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1true__type}{types::true\_type}}\ \{\};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00193\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1should__stringify__as__underlying__type}{should\_stringify\_as\_underlying\_type}}\ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{doctest_8h_ab684ad408ff2382098779e3cd58bd549}{DOCTEST\_CONSTEXPR}}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1should__stringify__as__underlying__type_a334df5f2ae90d4af5a65196cf7085d9a}{value}}\ =}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1is__enum_a09e527ecb52e54b8ba5c1bfd900858db}{detail::types::is\_enum<T>::value}}\ \&\&\ !\doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type_a58839eaf3a98b2dda1160c01e5f66a73}{doctest::detail::has\_insertion\_operator<T>::value}};}
+\DoxyCodeLine{00196\ \};}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00199\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1is__pair}{is\_pair}}\ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type}{types::false\_type}}\ \{\};}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00202\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1is__pair}{is\_pair}}<}
+\DoxyCodeLine{00203\ \ \ \ \ T,}
+\DoxyCodeLine{00204\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1types}{types}}::\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1types_a898e6480b3cb28035b543998e47a1976}{void\_t}}<}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ typename\ T::first\_type,}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ typename\ T::second\_type,}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ decltype(declval<T>().first),}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ decltype(declval<T>().second)>>\ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1true__type}{types::true\_type}}\ \{\};}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00211\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1is__container}{is\_container}}\ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type}{types::false\_type}}\ \{\};}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00214\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1is__container}{is\_container}}<}
+\DoxyCodeLine{00215\ \ \ \ \ T,}
+\DoxyCodeLine{00216\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1types}{types}}::\doxymbox{\hyperlink{namespacedoctest_1_1detail_1_1types_a898e6480b3cb28035b543998e47a1976}{void\_t}}<}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ typename\ T::value\_type,}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ typename\ T::iterator,}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ decltype(declval<T>().begin()),}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ decltype(declval<T>().end())>>\ :\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1true__type}{types::true\_type}}\ \{\};}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *\doxymbox{\hyperlink{namespacedoctest_1_1detail_a064d4f06f82441946b5093bc4553b6aa}{tlssPush}}();}
+\DoxyCodeLine{00223\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ String\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8304147da6105e3359ba7ec124837669}{tlssPop}}();}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{bool}\ C>}
+\DoxyCodeLine{00226\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base}{StringMakerBase}}\ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base_a67d29f2a5de9a522d8e8607c1a39db9b}{convert}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(T))\ \{}
+\DoxyCodeLine{00229\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_REQUIRE\_STRINGIFICATION\_FOR\_ALL\_USED\_TYPES}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static\_assert}(\doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1false__type_a58839eaf3a98b2dda1160c01e5f66a73}{deferred\_false<T>::value}},\ \textcolor{stringliteral}{"{}No\ stringification\ detected\ for\ type\ T.\ See\ string\ conversion\ manual"{}});}
+\DoxyCodeLine{00231\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}\{?\}"{}};}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+\DoxyCodeLine{00234\ \};}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ Enable\ =\ \textcolor{keywordtype}{void}>}
+\DoxyCodeLine{00237\ \textcolor{keyword}{struct\ }filldata;}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00240\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a2d66bdaf42017e18b4a08849c13a72bf}{filloss}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_a6c21bb65c06ccc264a4f7da4275ba4f1}{filldata<T>::fill}}(stream,\ in);}
+\DoxyCodeLine{00242\ \}}
+\DoxyCodeLine{00243\ }
+\DoxyCodeLine{00244\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keywordtype}{size\_t}\ N>}
+\DoxyCodeLine{00245\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a2d66bdaf42017e18b4a08849c13a72bf}{filloss}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ T\ (\&in)[\doxymbox{\hyperlink{namespace_n}{N}}])\ \{\ \textcolor{comment}{//\ NOLINT(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{comment}{//\ T[N],\ T(\&)[N],\ T(\&\&)[N]\ have\ same\ behaviour.}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ Hence\ remove\ reference.}}
+\DoxyCodeLine{00248\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a2d66bdaf42017e18b4a08849c13a72bf}{filloss}}<\textcolor{keyword}{typename}\ types::remove\_reference<\textcolor{keyword}{decltype}(in)>::type>(stream,\ in);}
+\DoxyCodeLine{00249\ \}}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00252\ String\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a9b45a266999f027a4f3f96aabf31e06b}{toStream}}(\textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00253\ \ \ \ \ \doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream\ =\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a064d4f06f82441946b5093bc4553b6aa}{tlssPush}}();}
+\DoxyCodeLine{00254\ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a2d66bdaf42017e18b4a08849c13a72bf}{filloss}}(stream,\ in);}
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a8304147da6105e3359ba7ec124837669}{tlssPop}}();}
+\DoxyCodeLine{00256\ \}}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00259\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base}{StringMakerBase}}<true>\ \{}
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{keyword}{static}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base_3_01true_01_4_ae1a11dee413117f36e335677589b047f}{convert}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(T)\ in)\ \{}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a9b45a266999f027a4f3f96aabf31e06b}{toStream}}(in);}
+\DoxyCodeLine{00263\ \ \ \ \ \}}
+\DoxyCodeLine{00264\ \};}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00267\ }
+\DoxyCodeLine{00268\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00269\ \textcolor{keyword}{struct\ }StringMaker}
+\DoxyCodeLine{00270\ \ \ \ \ :\ \textcolor{keyword}{public}\ detail::StringMakerBase<}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ detail::has\_insertion\_operator<T>::value\ ||\ detail::types::is\_pointer<T>::value\ ||}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ detail::types::is\_array<T>::value\ ||\ detail::is\_pair<T>::value\ ||\ detail::is\_container<T>::value>\ \{\};}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_STRINGIFY}}
+\DoxyCodeLine{00275\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_DOUBLE\_STRINGIFY}}
+\DoxyCodeLine{00276\ \textcolor{preprocessor}{\#define\ DOCTEST\_STRINGIFY(...)\ toString(toString(\_\_VA\_ARGS\_\_))}}
+\DoxyCodeLine{00277\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#define\ DOCTEST\_STRINGIFY(...)\ toString(\_\_VA\_ARGS\_\_)}}
+\DoxyCodeLine{00279\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00283\ \doxymbox{\hyperlink{class_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}()\ \{}
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#if\ DOCTEST\_CLANG\ ==\ 0\ \&\&\ DOCTEST\_GCC\ ==\ 0\ \&\&\ DOCTEST\_ICC\ ==\ 0}}
+\DoxyCodeLine{00285\ \ \ \ \ \doxymbox{\hyperlink{class_string}{String}}\ ret\ =\ \_\_FUNCSIG\_\_;\ \textcolor{comment}{//\ class\ doctest::String\ \_\_cdecl\ doctest::toString<TYPE>(void)}}
+\DoxyCodeLine{00286\ \ \ \ \ \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::size\_type}}\ beginPos\ =\ ret.\doxymbox{\hyperlink{class_string_a31e145b4ec2a5de119a9ac426d34d1db}{find}}(\textcolor{charliteral}{'<'});}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keywordflow}{return}\ ret.\doxymbox{\hyperlink{class_string_a6fd53b95d33900d8a38a3a33c43c928e}{substr}}(beginPos\ +\ 1,\ ret.\doxymbox{\hyperlink{class_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{size}}()\ -\/\ beginPos\ -\/\ \textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::size\_type}}\textcolor{keyword}{>}(\textcolor{keyword}{sizeof}(\textcolor{stringliteral}{"{}>(void)"{}})));}
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_string}{String}}\ ret\ =\ \_\_PRETTY\_FUNCTION\_\_;\ \textcolor{comment}{//\ doctest::String\ toString()\ [with\ T\ =\ TYPE]}}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_string_a955471ce254dca78b33f8167bad6b0f0}{String::size\_type}}\ begin\ =\ ret.\doxymbox{\hyperlink{class_string_a31e145b4ec2a5de119a9ac426d34d1db}{find}}(\textcolor{charliteral}{'='})\ +\ 2;}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{keywordflow}{return}\ ret.\doxymbox{\hyperlink{class_string_a6fd53b95d33900d8a38a3a33c43c928e}{substr}}(begin,\ ret.\doxymbox{\hyperlink{class_string_ab4008e0f2ae99e105f9bc36fb3139ac5}{size}}()\ -\/\ begin\ -\/\ 1);}
+\DoxyCodeLine{00292\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ Compiler}}
+\DoxyCodeLine{00293\ \}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keyword}{typename}\ T,}
+\DoxyCodeLine{00297\ \ \ \ \ \textcolor{keyword}{typename}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1enable__if}{detail::types::enable\_if<!detail::should\_stringify\_as\_underlying\_type<T>::value}},\ \textcolor{keywordtype}{bool}>::type\ =\ \textcolor{keyword}{true}>}
+\DoxyCodeLine{00298\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(T)\ value)\ \{}
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_string_maker_base_a67d29f2a5de9a522d8e8607c1a39db9b}{StringMaker<T>::convert}}(value);}
+\DoxyCodeLine{00300\ \}}
+\DoxyCodeLine{00301\ }
+\DoxyCodeLine{00302\ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/rvalue-\/reference-\/param-\/not-\/moved)}}
+\DoxyCodeLine{00303\ \textcolor{keyword}{inline}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&\&\doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&\&in)\ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&\&\textcolor{keyword}{>}(in);}
+\DoxyCodeLine{00305\ \}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \textcolor{preprocessor}{\#ifdef\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00308\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *in);}
+\DoxyCodeLine{00309\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_TREAT\_CHAR\_STAR\_AS\_STRING}}
+\DoxyCodeLine{00310\ }
+\DoxyCodeLine{00311\ \textcolor{preprocessor}{\#if\ DOCTEST\_MSVC\ >=\ DOCTEST\_COMPILER(19,\ 20,\ 0)}}
+\DoxyCodeLine{00312\ \textcolor{comment}{//\ see\ this\ issue\ on\ why\ this\ is\ needed:\ https://github.com/doctest/doctest/issues/183}}
+\DoxyCodeLine{00313\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{namespacestd_af182ebdbfb7c2efe51f4ef6cf59862b5}{std::string}}\ \&in);}
+\DoxyCodeLine{00314\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ VS\ 2019}}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \&in);}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\doxymbox{\hyperlink{namespacestd_a147badd87f1e15108e8dbee257b60b84}{std::nullptr\_t}});}
+\DoxyCodeLine{00319\ }
+\DoxyCodeLine{00320\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{bool}\ in);}
+\DoxyCodeLine{00321\ }
+\DoxyCodeLine{00322\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{float}\ in);}
+\DoxyCodeLine{00323\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{double}\ in);}
+\DoxyCodeLine{00324\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{double}\ \textcolor{keywordtype}{long}\ in);}
+\DoxyCodeLine{00325\ }
+\DoxyCodeLine{00326\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{char}\ in);}
+\DoxyCodeLine{00327\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{char}\ \textcolor{keywordtype}{signed}\ in);}
+\DoxyCodeLine{00328\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{char}\ \textcolor{keywordtype}{unsigned}\ in);}
+\DoxyCodeLine{00329\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{short}\ in);}
+\DoxyCodeLine{00330\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{short}\ \textcolor{keywordtype}{unsigned}\ in);}
+\DoxyCodeLine{00331\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{signed}\ in);}
+\DoxyCodeLine{00332\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{unsigned}\ in);}
+\DoxyCodeLine{00333\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{long}\ in);}
+\DoxyCodeLine{00334\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{unsigned}\ in);}
+\DoxyCodeLine{00335\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ in);}
+\DoxyCodeLine{00336\ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keywordtype}{long}\ \textcolor{keywordtype}{long}\ \textcolor{keywordtype}{unsigned}\ in);}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \textcolor{keyword}{template}\ <}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keyword}{typename}\ T,}
+\DoxyCodeLine{00340\ \ \ \ \ \textcolor{keyword}{typename}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1enable__if}{detail::types::enable\_if<detail::should\_stringify\_as\_underlying\_type<T>::value}},\ \textcolor{keywordtype}{bool}>::type\ =\ \textcolor{keyword}{true}>}
+\DoxyCodeLine{00341\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_a6bb27d33f7b25b3ff5fc6872f47f329b}{toString}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(T)\ value)\ \{}
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{keyword}{using\ }UT\ =\ \textcolor{keyword}{typename}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1types_1_1underlying__type_a9ea68d093bdea7536fcd732fd361c71f}{detail::types::underlying\_type<T>::type}};}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keywordflow}{return}\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(\textcolor{keyword}{static\_cast<}UT\textcolor{keyword}{>}(value)));}
+\DoxyCodeLine{00344\ \}}
+\DoxyCodeLine{00345\ }
+\DoxyCodeLine{00346\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}\ \{}
+\DoxyCodeLine{00347\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T,\ \textcolor{keyword}{typename}\ Enable>}
+\DoxyCodeLine{00348\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata}{filldata}}\ \{}
+\DoxyCodeLine{00349\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_a6c21bb65c06ccc264a4f7da4275ba4f1}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00350\ \textcolor{preprocessor}{\#if\ defined(\_MSC\_VER)\ \&\&\ \_MSC\_VER\ <=\ 1900}}
+\DoxyCodeLine{00351\ \ \ \ \ \ \ \ \ insert\_hack\_t<T>::insert(*stream,\ in);}
+\DoxyCodeLine{00352\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00353\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a5236bed617a2f0c2eb8fc95f5c60ab27}{operator<<}}(*stream,\ in);}
+\DoxyCodeLine{00354\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ \_MSV\_VER}}
+\DoxyCodeLine{00355\ \ \ \ \ \}}
+\DoxyCodeLine{00356\ \};}
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00358\ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4866)}
+\DoxyCodeLine{00359\ \textcolor{comment}{//\ NOLINTBEGIN(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00360\ template\ <typename\ T,\ \textcolor{keywordtype}{size\_t}\ \doxymbox{\hyperlink{namespace_n}{N}}>}
+\DoxyCodeLine{00361\ struct\ filldata<T[\doxymbox{\hyperlink{namespace_n}{N}}]>\ \{}
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01_t_0f_n_0e_4_a28c8a80e176bede55e829dead140c80a}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ T\ (\&in)[\doxymbox{\hyperlink{namespace_n}{N}}])\ \{}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{}["{}};}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ \doxymbox{\hyperlink{namespace_n}{N}};\ i++)\ \{}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (i\ !=\ 0)\ \{}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{},\ "{}};}
+\DoxyCodeLine{00367\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00368\ \ \ \ \ \ \ \ \ \ \ \ \ *stream\ <<\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(in[i]));}
+\DoxyCodeLine{00369\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00370\ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{00371\ \ \ \ \ \}}
+\DoxyCodeLine{00372\ \};}
+\DoxyCodeLine{00373\ \textcolor{comment}{//\ NOLINTEND(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00374\ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \textcolor{comment}{//\ Specialized\ since\ we\ don't\ want\ the\ terminating\ null\ byte!}}
+\DoxyCodeLine{00377\ \textcolor{comment}{//\ NOLINTBEGIN(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00378\ \textcolor{keyword}{template}\ <\textcolor{keywordtype}{size\_t}\ N>}
+\DoxyCodeLine{00379\ \textcolor{keyword}{struct\ }filldata<const\ char[\doxymbox{\hyperlink{namespace_n}{N}}]>\ \{}
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01const_01char_0f_n_0e_4_afa67e21a2edf616c099c7eec76b60bb9}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ (\&in)[\doxymbox{\hyperlink{namespace_n}{N}}])\ \{}
+\DoxyCodeLine{00381\ \ \ \ \ \ \ \ \ *stream\ <<\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}(in,\ in[\doxymbox{\hyperlink{namespace_n}{N}}\ -\/\ 1]\ ?\ \doxymbox{\hyperlink{namespace_n}{N}}\ :\ \doxymbox{\hyperlink{namespace_n}{N}}\ -\/\ 1);}
+\DoxyCodeLine{00382\ \ \ \ \ \}\ \textcolor{comment}{//\ NOLINT(clang-\/analyzer-\/cplusplus.NewDeleteLeaks)}}
+\DoxyCodeLine{00383\ \};}
+\DoxyCodeLine{00384\ \textcolor{comment}{//\ NOLINTEND(*-\/avoid-\/c-\/arrays)}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00387\ \textcolor{keyword}{struct\ }filldata<const\ void\ *>\ \{}
+\DoxyCodeLine{00388\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01const_01void_01_5_01_4_abdc39941234aaced2757caa86e8df312}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *in);}
+\DoxyCodeLine{00389\ \};}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \textcolor{keyword}{template}\ <>}
+\DoxyCodeLine{00392\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata}{filldata}}<const\ volatile\ void\ *>\ \{}
+\DoxyCodeLine{00393\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a9c16ffc635ec47f07797d21ede26b1a5}{DOCTEST\_INTERFACE}}\ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01const_01volatile_01void_01_5_01_4_a3a30e8b66380f7b3305c52deb4059420}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{void}\ *in);}
+\DoxyCodeLine{00394\ \};}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00397\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata}{filldata}}<T\ *>\ \{}
+\DoxyCodeLine{00398\ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a2199aafb8016ab6daca23c2cc6170428}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_WITH\_PUSH}}(4180)}
+\DoxyCodeLine{00399\ \ \ \ \ static\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01_t_01_5_01_4_a1d84a050e15d9380ccc4f04288cab504}{fill}}(\doxymbox{\hyperlink{namespacestd}{std}}::ostream\ *stream,\ const\ T\ *in)\ \{}
+\DoxyCodeLine{00400\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a540e6314c4b71317f3459f0117e14bc8}{DOCTEST\_MSVC\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00401\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_aeffeb8afb2053d165c856f4ee520b62b}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_WITH\_PUSH}}(\textcolor{stringliteral}{"{}-\/Wmicrosoft-\/cast"{}})}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_a6c21bb65c06ccc264a4f7da4275ba4f1}{filldata<const\ volatile\ void\ *>::fill}}(}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ \ \ \ \ \ \ stream,}
+\DoxyCodeLine{00404\ \#\textcolor{keywordflow}{if}\ \doxymbox{\hyperlink{doctest_8h_a219d4642ee4e9c1bfc047a3a785db450}{DOCTEST\_GCC}}\ ==\ 0\ ||\ \doxymbox{\hyperlink{doctest_8h_a219d4642ee4e9c1bfc047a3a785db450}{DOCTEST\_GCC}}\ >=\ \doxymbox{\hyperlink{doctest_8h_a04223c76a58ee7c4f865afb6d57d048f}{DOCTEST\_COMPILER}}(4,\ 9,\ 0)}
+\DoxyCodeLine{00405\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/reinterpret-\/cast)}}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const\ }\textcolor{keyword}{volatile\ }\textcolor{keywordtype}{void}\ *\textcolor{keyword}{>}(in)}
+\DoxyCodeLine{00407\ \#\textcolor{keywordflow}{else}}
+\DoxyCodeLine{00408\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ NOLINTNEXTLINE(cppcoreguidelines-\/pro-\/type-\/reinterpret-\/cast)}}
+\DoxyCodeLine{00409\ \ \ \ \ \ \ \ \ \ \ \ \ *\textcolor{keyword}{reinterpret\_cast<}\textcolor{keyword}{const\ }\textcolor{keyword}{volatile\ }\textcolor{keywordtype}{void}\ *\textcolor{keyword}{const\ }*\textcolor{keyword}{>}(\&in)}
+\DoxyCodeLine{00410\ \#endif\ \textcolor{comment}{//\ DOCTEST\_GCC}}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{doctest_8h_a569dfd3f8dfae352f35e8f62aadbdbc4}{DOCTEST\_CLANG\_SUPPRESS\_WARNING\_POP}}}
+\DoxyCodeLine{00413\ \ \ \ \ \}}
+\DoxyCodeLine{00414\ \};}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00417\ \textcolor{keyword}{struct\ }filldata<}
+\DoxyCodeLine{00418\ \ \ \ \ T,}
+\DoxyCodeLine{00419\ \ \ \ \ typename\ \doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}::types::enable\_if<!detail::has\_insertion\_operator<T>::value\ \&\&\ detail::is\_pair<T>::value>::type>\ \{}
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01_t_00_01typename_01detail_1_1types_1_1enable__if_3_9detaa8666b81badacc32033ad72bded95b8c_a9e67b81efdc1e2fcd564dc30db7c8b4c}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{}\{"{}}\ <<\ \doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(in.first)\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ \doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(in.second)\ <<\ \textcolor{stringliteral}{"{}\}"{}};}
+\DoxyCodeLine{00422\ \ \ \ \ \}}
+\DoxyCodeLine{00423\ \};}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00426\ \textcolor{keyword}{struct\ }filldata<}
+\DoxyCodeLine{00427\ \ \ \ \ T,}
+\DoxyCodeLine{00428\ \ \ \ \ typename\ \doxymbox{\hyperlink{namespacedoctest_1_1detail}{detail}}::types::enable\_if<}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ !detail::has\_insertion\_operator<T>::value\ \&\&\ detail::is\_container<T>::value>::type>\ \{}
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{structdoctest_1_1detail_1_1filldata_3_01_t_00_01typename_01detail_1_1types_1_1enable__if_3_01_9d9dcd4a078e0a95b0118a6aa265dbba06_a469aa3b475e8eac3921017a7ecae2bfd}{fill}}(\doxymbox{\hyperlink{namespacestd_af1127a426e9584e1fc5e158ded14b7da}{std::ostream}}\ *stream,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(T)\ in)\ \{}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{}\{"{}};}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ it\ =\ in.begin();\ it\ !=\ in.end();\ ++it)\ \{}
+\DoxyCodeLine{00433\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ in.begin())\ \{}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{},\ "{}};}
+\DoxyCodeLine{00435\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00436\ \ \ \ \ \ \ \ \ \ \ \ \ *stream\ <<\ \doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(*it);}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ *stream\ <<\ \textcolor{stringliteral}{"{}\}"{}};}
+\DoxyCodeLine{00439\ \ \ \ \ \}}
+\DoxyCodeLine{00440\ \};}
+\DoxyCodeLine{00441\ }
+\DoxyCodeLine{00442\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00443\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ L,\ \textcolor{keyword}{typename}\ R>}
+\DoxyCodeLine{00444\ \doxymbox{\hyperlink{classdoctest_1_1_string}{String}}\ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a6879a79aea397a22e296e4afd0a90e3b}{stringifyBinaryExpr}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(L)\ lhs,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *op,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{doctest_8h_af2901cafb023c57fb672ccb1bf14f2eb}{DOCTEST\_REF\_WRAP}}(R)\ rhs)\ \{}
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{keywordflow}{return}\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(lhs))\ +\ op\ +\ (\doxymbox{\hyperlink{doctest_8h_a0feffec655cbb5c12c8c9ddfcfd31b21}{DOCTEST\_STRINGIFY}}(rhs));}
+\DoxyCodeLine{00446\ \}}
+\DoxyCodeLine{00447\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00448\ \}\ \textcolor{comment}{//\ namespace\ detail}}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00450\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00452\ \doxymbox{\hyperlink{doctest_8h_a6dc2d5f1a9c42727f102d6b3483265c8}{DOCTEST\_SUPPRESS\_PUBLIC\_WARNINGS\_POP}}}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_STRING}}
+
+\end{DoxyCode}

@@ -1,0 +1,204 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/doctest/parts/public/reporter.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('public_2reporter_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл reporter.h</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="data_8h_source.html">doctest/parts/public/assert/data.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="message_8h_source.html">doctest/parts/public/assert/message.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="public_2context__scope_8h_source.html">doctest/parts/public/context_scope.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="options_8h_source.html">doctest/parts/public/context/options.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="string_8h_source.html">doctest/parts/public/string.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="subcase_8h_source.html">doctest/parts/public/subcase.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="public_2test__case_8h_source.html">doctest/parts/public/test_case.h</a>&quot;</code><br />
+</div>
+<p><a href="public_2reporter_8h_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:doctest_3A_3ACurrentTestCaseStats" id="r_doctest_3A_3ACurrentTestCaseStats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_current_test_case_stats.html">doctest::CurrentTestCaseStats</a></td></tr>
+<tr class="memitem:doctest_3A_3ATestCaseException" id="r_doctest_3A_3ATestCaseException"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_case_exception.html">doctest::TestCaseException</a></td></tr>
+<tr class="memitem:doctest_3A_3ATestRunStats" id="r_doctest_3A_3ATestRunStats"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_test_run_stats.html">doctest::TestRunStats</a></td></tr>
+<tr class="memitem:doctest_3A_3AQueryData" id="r_doctest_3A_3AQueryData"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_query_data.html">doctest::QueryData</a></td></tr>
+<tr class="memitem:doctest_3A_3AIReporter" id="r_doctest_3A_3AIReporter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdoctest_1_1_i_reporter.html">doctest::IReporter</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:doctest" id="r_doctest"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html">doctest</a></td></tr>
+<tr class="memitem:doctest_3A_3ATestCaseFailureReason" id="r_doctest_3A_3ATestCaseFailureReason"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html">doctest::TestCaseFailureReason</a></td></tr>
+<tr class="memitem:doctest_3A_3Adetail" id="r_doctest_3A_3Adetail"><td class="memItemLeft">namespace &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail.html">doctest::detail</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Перечисления</h2></td></tr>
+<tr class="memitem:aecb2ca1f80416d60f0d6b96f65859d3c" id="r_aecb2ca1f80416d60f0d6b96f65859d3c"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3c">doctest::TestCaseFailureReason::Enum</a> { <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca4f15910d10778eefaaaa8887b9495784">doctest::TestCaseFailureReason::None</a> = 0
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca761ed6272c6b5a28331098bc5dc0ee5e">doctest::TestCaseFailureReason::AssertFailure</a> = 1
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca181c1c207ded629c9ad4232e138551cf">doctest::TestCaseFailureReason::Exception</a> = 2
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca896e419208c7e3fa2b278b633f81df40">doctest::TestCaseFailureReason::Crash</a> = 4
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca242c0cf46e6519678bab9edb1754ff7c">doctest::TestCaseFailureReason::TooManyFailedAsserts</a> = 8
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca5aa2b9ef1d3ca5c10b4bf255707cc7b4">doctest::TestCaseFailureReason::Timeout</a> = 16
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3cab494df14d91aab9717d0da875f40deae">doctest::TestCaseFailureReason::ShouldHaveFailedButDidnt</a> = 32
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca4f8693d44118d3e873608bda76a4962f">doctest::TestCaseFailureReason::ShouldHaveFailedAndDid</a> = 64
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca2090673a7a700a62f9dcbd89955ccf65">doctest::TestCaseFailureReason::DidntFailExactlyNumTimes</a> = 128
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca127f67bd6b608d4ea828d6d390dc8511">doctest::TestCaseFailureReason::FailedExactlyNumTimes</a> = 256
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca849e81a84122d2eaa7eb880db782dace">doctest::TestCaseFailureReason::CouldHaveFailedAndDid</a> = 512
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca4f15910d10778eefaaaa8887b9495784">doctest::TestCaseFailureReason::None</a> = 0
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca761ed6272c6b5a28331098bc5dc0ee5e">doctest::TestCaseFailureReason::AssertFailure</a> = 1
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca181c1c207ded629c9ad4232e138551cf">doctest::TestCaseFailureReason::Exception</a> = 2
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca896e419208c7e3fa2b278b633f81df40">doctest::TestCaseFailureReason::Crash</a> = 4
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca242c0cf46e6519678bab9edb1754ff7c">doctest::TestCaseFailureReason::TooManyFailedAsserts</a> = 8
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca5aa2b9ef1d3ca5c10b4bf255707cc7b4">doctest::TestCaseFailureReason::Timeout</a> = 16
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3cab494df14d91aab9717d0da875f40deae">doctest::TestCaseFailureReason::ShouldHaveFailedButDidnt</a> = 32
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca4f8693d44118d3e873608bda76a4962f">doctest::TestCaseFailureReason::ShouldHaveFailedAndDid</a> = 64
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca2090673a7a700a62f9dcbd89955ccf65">doctest::TestCaseFailureReason::DidntFailExactlyNumTimes</a> = 128
+, <br />
+&#160;&#160;<a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca127f67bd6b608d4ea828d6d390dc8511">doctest::TestCaseFailureReason::FailedExactlyNumTimes</a> = 256
+, <a class="el" href="namespacedoctest_1_1_test_case_failure_reason.html#aecb2ca1f80416d60f0d6b96f65859d3ca849e81a84122d2eaa7eb880db782dace">doctest::TestCaseFailureReason::CouldHaveFailedAndDid</a> = 512
+<br />
+ }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:abfc4121df0d9cb2b33316aeaa0795148" id="r_abfc4121df0d9cb2b33316aeaa0795148"><td class="memItemLeft"><a class="el" href="doctest_8h.html#a9c16ffc635ec47f07797d21ede26b1a5">DOCTEST_INTERFACE</a> void&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail.html#abfc4121df0d9cb2b33316aeaa0795148">doctest::detail::registerReporterImpl</a> (const char *name, int prio, <a class="el" href="namespacedoctest_1_1detail.html#a6123fb0d74a23d42ea5f09ef324a703b">reporterCreatorFunc</a> c, bool isReporter) noexcept</td></tr>
+<tr class="memitem:ac78a52271e895d8485356c4516a18685" id="r_ac78a52271e895d8485356c4516a18685"><td class="memTemplParams" colspan="2">template&lt;typename Reporter&gt; </td></tr>
+<tr class="memitem:ac78a52271e895d8485356c4516a18685 template"><td class="memItemLeft"><a class="el" href="structdoctest_1_1_i_reporter.html">IReporter</a> *&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest_1_1detail.html#ac78a52271e895d8485356c4516a18685">doctest::detail::reporterCreator</a> (const <a class="el" href="structdoctest_1_1_context_options.html">ContextOptions</a> &amp;o)</td></tr>
+<tr class="memitem:a89a5a1fe86004e1f426f7bf0f08d97ea" id="r_a89a5a1fe86004e1f426f7bf0f08d97ea"><td class="memTemplParams" colspan="2">template&lt;typename Reporter&gt; </td></tr>
+<tr class="memitem:a89a5a1fe86004e1f426f7bf0f08d97ea template"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="namespacedoctest.html#a89a5a1fe86004e1f426f7bf0f08d97ea">doctest::registerReporter</a> (const char *name, int priority, bool isReporter) noexcept</td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_a64aea07de2f8e4b0652b4f49e88934d.html">doctest</a></li><li class="navelem"><a href="dir_42566503585505dc2e60fa3dcde9fb9b.html">parts</a></li><li class="navelem"><a href="dir_6bfdab46f014b848d1179c5936885fe7.html">public</a></li><li class="navelem"><a href="public_2reporter_8h.html">reporter.h</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>

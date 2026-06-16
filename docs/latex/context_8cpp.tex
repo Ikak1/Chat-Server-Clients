@@ -1,0 +1,114 @@
+\doxysection{Файл build/\+\+\_\+deps/\+doctest-\/src/\+doctest/\+parts/\+private/\+context.cpp}
+\hypertarget{context_8cpp}{}\label{context_8cpp}\index{build/\_deps/doctest-\/src/doctest/parts/private/context.cpp@{build/\_deps/doctest-\/src/doctest/parts/private/context.cpp}}
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+prelude.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+context\+\_\+state.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporter.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporters/\+common.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporters/\+debug\+\_\+output\+\_\+window.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+exception\+\_\+translator.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+test\+\_\+case.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+filters.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+signals.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporters/\+console.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporters/\+junit.\+h"{}}\newline
+{\ttfamily \+\#include "{}doctest/\+parts/\+private/\+reporters/\+xml.\+h"{}}\newline
+\doxysubsubsection*{Классы}
+\begin{DoxyCompactItemize}
+\item 
+class {\bfseries doctest::\+\+Discard\+OStream}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Пространства имен}
+\begin{DoxyCompactItemize}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest}{doctest}}
+\item 
+namespace \doxymbox{\hyperlink{namespacedoctest_1_1detail}{doctest::\+detail}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Макросы}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{context_8cpp_a49a0d00014eeffb9b904cdaeaccc2870}{DOCTEST\+\_\+\+PARSE\+\_\+\+AS\+\_\+\+BOOL\+\_\+\+OR\+\_\+\+FLAG}}(name,  sname,  var,  default)
+\item 
+\+\#define \doxymbox{\hyperlink{context_8cpp_a608401f25679702de753228fbd05d992}{DOCTEST\+\_\+\+PARSE\+\_\+\+INT\+\_\+\+OPTION}}(name,  sname,  var,  default)
+\item 
+\+\#define \doxymbox{\hyperlink{context_8cpp_ad462dc1f6a4beee23671682dcf7d03dd}{DOCTEST\+\_\+\+PARSE\+\_\+\+STR\+\_\+\+OPTION}}(name,  sname,  var,  default)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Перечисления}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{namespacedoctest_1_1detail_a7fa735ce3a5910b900a9d55fbc916cf7}{doctest::\+detail::\+option\+Type}} \{ \doxymbox{\hyperlink{namespacedoctest_1_1detail_a7fa735ce3a5910b900a9d55fbc916cf7a9f56d3be637e5d9c2940f923f0c6663f}{doctest::\+detail::\+option\+\_\+bool}}
+, \doxymbox{\hyperlink{namespacedoctest_1_1detail_a7fa735ce3a5910b900a9d55fbc916cf7ad463d9ad233c93a954005999b34193fa}{doctest::\+detail::\+option\+\_\+int}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_a445ebb82a5a1c37cf5018f9203bb2447}{doctest::\+detail::\+file\+Order\+Comparator}} (const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}lhs, const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}rhs)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_aba1d3fabbc01b5990270ab9327bbaaf8}{doctest::\+detail::\+suite\+Order\+Comparator}} (const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}lhs, const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}rhs)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_a52acc8bb6b427bd7f1aac52397a88c0f}{doctest::\+detail::\+name\+Order\+Comparator}} (const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}lhs, const \doxymbox{\hyperlink{structdoctest_1_1detail_1_1_test_case}{Test\+Case}} \texorpdfstring{$\ast$}{*}rhs)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_a3b2abb4505b9806778b6eecb43b2cb05}{doctest::\+detail::\+parse\+Option\+Impl}} (int argc, const char \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*}argv, const char \texorpdfstring{$\ast$}{*}pattern, \doxymbox{\hyperlink{class_string}{String}} \texorpdfstring{$\ast$}{*}value)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_ad9a5ba42186eec18c8940180e7ee110c}{doctest::\+detail::\+parse\+Option}} (int argc, const char \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*}argv, const char \texorpdfstring{$\ast$}{*}pattern, \doxymbox{\hyperlink{class_string}{String}} \texorpdfstring{$\ast$}{*}value=nullptr, const \doxymbox{\hyperlink{class_string}{String}} \&default\+Val=\doxymbox{\hyperlink{class_string}{String}}())
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_adf12660b1e03d8c6c23f4a4490a700c3}{doctest::\+detail::\+parse\+Flag}} (int argc, const char \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*}argv, const char \texorpdfstring{$\ast$}{*}pattern)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_aa46bff4e26667e87e300b6d7bcbdbe30}{doctest::\+detail::\+parse\+Comma\+Sep\+Args}} (int argc, const char \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*}argv, const char \texorpdfstring{$\ast$}{*}pattern, std::\+vector$<$ \doxymbox{\hyperlink{class_string}{String}} $>$ \&res)
+\item 
+bool \doxymbox{\hyperlink{namespacedoctest_1_1detail_a7ef445069d2fdf1d681777ad7f17d4b3}{doctest::\+detail::\+parse\+Int\+Option}} (int argc, const char \texorpdfstring{$\ast$}{*}const \texorpdfstring{$\ast$}{*}argv, const char \texorpdfstring{$\ast$}{*}pattern, \doxymbox{\hyperlink{namespacedoctest_1_1detail_a7fa735ce3a5910b900a9d55fbc916cf7}{option\+Type}} type, int \&res)
+\end{DoxyCompactItemize}
+
+
+\label{context_8cpp_doc-define-members}
+\Hypertarget{context_8cpp_doc-define-members}
+\doxysubsection{Макросы}
+\Hypertarget{context_8cpp_a49a0d00014eeffb9b904cdaeaccc2870}\index{context.cpp@{context.cpp}!DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG@{DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG}}
+\index{DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG@{DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG}!context.cpp@{context.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG}{DOCTEST\_PARSE\_AS\_BOOL\_OR\_FLAG}}
+{\footnotesize\ttfamily \label{context_8cpp_a49a0d00014eeffb9b904cdaeaccc2870} 
+\+\#define DOCTEST\+\_\+\+PARSE\+\_\+\+AS\+\_\+\+BOOL\+\_\+\+OR\+\_\+\+FLAG(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{sname}{, }\item[{}]{var}{, }\item[{}]{default}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (parseIntOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ name\ \textcolor{stringliteral}{"{}="{}},\ option\_bool,\ intRes)\ ||\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ parseIntOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ sname\ \textcolor{stringliteral}{"{}="{}},\ option\_bool,\ intRes))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ p-\/>var\ =\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{bool}\textcolor{keyword}{>}(intRes);\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ parseFlag(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ name)\ ||\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ parseFlag(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ sname)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ p-\/>var\ =\ \textcolor{keyword}{true};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (withDefaults)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{p-\/>var\ =\ \textcolor{keywordflow}{default}}
+
+\end{DoxyCode}
+\Hypertarget{context_8cpp_a608401f25679702de753228fbd05d992}\index{context.cpp@{context.cpp}!DOCTEST\_PARSE\_INT\_OPTION@{DOCTEST\_PARSE\_INT\_OPTION}}
+\index{DOCTEST\_PARSE\_INT\_OPTION@{DOCTEST\_PARSE\_INT\_OPTION}!context.cpp@{context.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_PARSE\_INT\_OPTION}{DOCTEST\_PARSE\_INT\_OPTION}}
+{\footnotesize\ttfamily \label{context_8cpp_a608401f25679702de753228fbd05d992} 
+\+\#define DOCTEST\+\_\+\+PARSE\+\_\+\+INT\+\_\+\+OPTION(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{sname}{, }\item[{}]{var}{, }\item[{}]{default}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (parseIntOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ name\ \textcolor{stringliteral}{"{}="{}},\ option\_int,\ intRes)\ ||\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ parseIntOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ sname\ \textcolor{stringliteral}{"{}="{}},\ option\_int,\ intRes))\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ p-\/>var\ =\ intRes;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (withDefaults)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{p-\/>var\ =\ \textcolor{keywordflow}{default}}
+
+\end{DoxyCode}
+\Hypertarget{context_8cpp_ad462dc1f6a4beee23671682dcf7d03dd}\index{context.cpp@{context.cpp}!DOCTEST\_PARSE\_STR\_OPTION@{DOCTEST\_PARSE\_STR\_OPTION}}
+\index{DOCTEST\_PARSE\_STR\_OPTION@{DOCTEST\_PARSE\_STR\_OPTION}!context.cpp@{context.cpp}}
+\doxysubsubsection{\texorpdfstring{DOCTEST\_PARSE\_STR\_OPTION}{DOCTEST\_PARSE\_STR\_OPTION}}
+{\footnotesize\ttfamily \label{context_8cpp_ad462dc1f6a4beee23671682dcf7d03dd} 
+\+\#define DOCTEST\+\_\+\+PARSE\+\_\+\+STR\+\_\+\+OPTION(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{sname}{, }\item[{}]{var}{, }\item[{}]{default}{}\end{DoxyParamCaption})}
+
+{\bfseries Макроопределение:\+}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keywordflow}{if}\ (parseOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ name\ \textcolor{stringliteral}{"{}="{}},\ \&strRes,\ \textcolor{keywordflow}{default})\ ||\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ parseOption(argc,\ argv,\ \doxymbox{\hyperlink{common_8h_a805231f664ebd4bab301e2443810f29b}{DOCTEST\_CONFIG\_OPTIONS\_PREFIX}}\ sname\ \textcolor{stringliteral}{"{}="{}},\ \&strRes,\ \textcolor{keywordflow}{default})\ ||\ withDefaults)\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{p-\/>var\ =\ strRes}
+
+\end{DoxyCode}

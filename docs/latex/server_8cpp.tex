@@ -1,0 +1,41 @@
+\doxysection{Файл src/\+server.cpp}
+\hypertarget{server_8cpp}{}\label{server_8cpp}\index{src/server.cpp@{src/server.cpp}}
+
+
+Точка входа TCP-\/сервера.  
+
+
+{\ttfamily \+\#include "{}server.\+h"{}}\newline
+{\ttfamily \+\#include $<$netinet/\+in.\+h$>$}\newline
+{\ttfamily \+\#include $<$sys/\+socket.\+h$>$}\newline
+{\ttfamily \+\#include $<$unistd.\+h$>$}\newline
+{\ttfamily \+\#include $<$iostream$>$}\newline
+{\ttfamily \+\#include $<$thread$>$}\newline
+\doxysubsubsection*{Функции}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Главная функция сервера. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Подробное описание}
+Точка входа TCP-\/сервера. 
+
+Инициализирует логирование, настраивает сокет на прослушивание порта,принимает входящие подключения от клиентов и распределяет их по отдельным независимым потокам. 
+
+\label{server_8cpp_doc-func-members}
+\Hypertarget{server_8cpp_doc-func-members}
+\doxysubsection{Функции}
+\Hypertarget{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\index{server.cpp@{server.cpp}!main@{main}}
+\index{main@{main}!server.cpp@{server.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily \label{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Главная функция сервера. 
+
+Настраивает параметры сокета , связывает его с адресом сервера через bind и уходит в бесконечный цикл accept. \begin{DoxyReturn}{Возвращает}
+int Статус завершения программы (0 — успех, 1 — критический сбой). 
+\end{DoxyReturn}

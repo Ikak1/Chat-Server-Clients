@@ -1,0 +1,43 @@
+\doxysection{decorators.\+h}
+\hypertarget{decorators_8h_source}{}\label{decorators_8h_source}\index{build/\_deps/doctest-\/src/doctest/parts/public/decorators.h@{build/\_deps/doctest-\/src/doctest/parts/public/decorators.h}}
+\doxymbox{\hyperlink{decorators_8h}{См. документацию.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_PARTS\_PUBLIC\_DECORATORS}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ DOCTEST\_PARTS\_PUBLIC\_DECORATORS}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{public_2test__case_8h}{doctest/parts/public/test\_case.h}}"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{namespace\ }\doxymbox{\hyperlink{namespacedoctest}{doctest}}\ \{}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ DOCTEST\_DEFINE\_DECORATOR(name,\ type,\ def)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\ \ \ \ struct\ name\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ type\ data;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ name(type\ in\ =\ def)\ noexcept\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ :\ data(in)\ \{\}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ void\ fill(detail::TestCase\ \&state)\ const\ noexcept\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ state.DOCTEST\_CAT(m\_,\ name)\ =\ data;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ void\ fill(detail::TestSuite\ \&state)\ const\ noexcept\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \ \ \ \ state.DOCTEST\_CAT(m\_,\ name)\ =\ data;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\ \ \ \ \}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(test\_suite,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00024\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(description,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00025\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(skip,\ \textcolor{keywordtype}{bool},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00026\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(no\_breaks,\ \textcolor{keywordtype}{bool},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00027\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(no\_output,\ \textcolor{keywordtype}{bool},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00028\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(timeout,\ \textcolor{keywordtype}{double},\ 0);}
+\DoxyCodeLine{00029\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(may\_fail,\ \textcolor{keywordtype}{bool},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00030\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(should\_fail,\ \textcolor{keywordtype}{bool},\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00031\ \doxymbox{\hyperlink{doctest_8h_a70e5d466aeb2ec395124cd6366b08499}{DOCTEST\_DEFINE\_DECORATOR}}(expected\_failures,\ \textcolor{keywordtype}{int},\ 0);}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \}\ \textcolor{comment}{//\ namespace\ doctest}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_CONFIG\_DISABLE}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DOCTEST\_PARTS\_PUBLIC\_DECORATORS}}
+
+\end{DoxyCode}

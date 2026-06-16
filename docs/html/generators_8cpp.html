@@ -1,0 +1,701 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.17.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>My Project: Файл build/_deps/doctest-src/examples/all_features/generators.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+const theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'default';
+mermaid.initialize({ startOnLoad: true, theme: theme });
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">My Project
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.17.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', () => {
+  initMenu('',true);
+  init_search();
+});
+</script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1" style="position:absolute;right:8px;top:8px;height:36px;"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2" style="float:right">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon" onmouseover="return searchBox.OnSearchSelectShow()" onmouseout="return searchBox.OnSearchSelectHide()"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Поиск" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('generators_8cpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл generators.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;<a class="el" href="doctest_8h_source.html">doctest/doctest.h</a>&gt;</code><br />
+<code>#include &quot;<a class="el" href="header_8h_source.html">header.h</a>&quot;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:a55c3c6c1639176dbca855e3abbeea9de" id="r_a55c3c6c1639176dbca855e3abbeea9de"><td class="memItemLeft"><a class="el" href="doctest_8h.html#acca96650713994a51c3deb8e4bdec43d">DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END</a>&#160;</td><td class="memItemRight"><a class="el" href="#a55c3c6c1639176dbca855e3abbeea9de">TEST_CASE</a> (&quot;GENERATE - single, two values&quot;)</td></tr>
+<tr class="memitem:ab06d5544d1c67879dbdf03b9cff4830f" id="r_ab06d5544d1c67879dbdf03b9cff4830f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab06d5544d1c67879dbdf03b9cff4830f">TEST_CASE</a> (&quot;GENERATE - single, three values&quot;)</td></tr>
+<tr class="memitem:ad97b0dfe94e77d6af79fea0af866b9ec" id="r_ad97b0dfe94e77d6af79fea0af866b9ec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad97b0dfe94e77d6af79fea0af866b9ec">TEST_CASE</a> (&quot;GENERATE - two generators, cartesian product&quot;)</td></tr>
+<tr class="memitem:aceb8b5f84721b0cb13269e05c84e6f62" id="r_aceb8b5f84721b0cb13269e05c84e6f62"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aceb8b5f84721b0cb13269e05c84e6f62">TEST_CASE</a> (&quot;GENERATE - three generators&quot;)</td></tr>
+<tr class="memitem:aa68d58f62a5f494088b6757417ede0d2" id="r_aa68d58f62a5f494088b6757417ede0d2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa68d58f62a5f494088b6757417ede0d2">TEST_CASE</a> (&quot;GENERATE statements can depend on each other&quot;)</td></tr>
+<tr class="memitem:ad1f0c4d74f0d6cbc26d4579e4fea98ff" id="r_ad1f0c4d74f0d6cbc26d4579e4fea98ff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1f0c4d74f0d6cbc26d4579e4fea98ff">TEST_CASE</a> (&quot;multiple GENERATEs on a single line&quot;)</td></tr>
+<tr class="memitem:a032e7a8a6db2464ed72f37856c63acf5" id="r_a032e7a8a6db2464ed72f37856c63acf5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a032e7a8a6db2464ed72f37856c63acf5">TEST_CASE</a> (&quot;GENERATE - double values&quot;)</td></tr>
+<tr class="memitem:a9b8452c551b0b92e4d51119df02b349d" id="r_a9b8452c551b0b92e4d51119df02b349d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9b8452c551b0b92e4d51119df02b349d">TEST_CASE</a> (&quot;GENERATE - const char* values&quot;)</td></tr>
+<tr class="memitem:a2b8c653a7fb9ac809065e0e6b121fac7" id="r_a2b8c653a7fb9ac809065e0e6b121fac7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2b8c653a7fb9ac809065e0e6b121fac7">TEST_CASE</a> (&quot;GENERATE + <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - basic interaction&quot;)</td></tr>
+<tr class="memitem:a8df635f9c170654ae5e7e32fee09f395" id="r_a8df635f9c170654ae5e7e32fee09f395"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8df635f9c170654ae5e7e32fee09f395">TEST_CASE</a> (&quot;GENERATE + nested SUBCASE&quot;)</td></tr>
+<tr class="memitem:a006a5d0af2aa750e8816895930072053" id="r_a006a5d0af2aa750e8816895930072053"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a006a5d0af2aa750e8816895930072053">TEST_CASE</a> (&quot;two GENERATEs + SUBCASE&quot;)</td></tr>
+<tr class="memitem:a944ab9354a74a4572204fca467685988" id="r_a944ab9354a74a4572204fca467685988"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a944ab9354a74a4572204fca467685988">TEST_CASE</a> (&quot;GENERATE - custom struct type&quot;)</td></tr>
+<tr class="memitem:af59026808932a1556c6b364e19965607" id="r_af59026808932a1556c6b364e19965607"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af59026808932a1556c6b364e19965607">TEST_CASE</a> (&quot;GENERATE - single value (degenerate case)&quot;)</td></tr>
+<tr class="memitem:a9318a3cb416e4d381c85998332e3f0ff" id="r_a9318a3cb416e4d381c85998332e3f0ff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9318a3cb416e4d381c85998332e3f0ff">TEST_CASE</a> (&quot;GENERATE inside <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - single sibling&quot;)</td></tr>
+<tr class="memitem:a545e8019159d57ff9e1e6b290fc071ff" id="r_a545e8019159d57ff9e1e6b290fc071ff"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a545e8019159d57ff9e1e6b290fc071ff">TEST_CASE</a> (&quot;GENERATE inside sibling SUBCASEs - different counts&quot;)</td></tr>
+<tr class="memitem:a01ca3e9df993aae92d5cb6363fd5d4f6" id="r_a01ca3e9df993aae92d5cb6363fd5d4f6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a01ca3e9df993aae92d5cb6363fd5d4f6">TEST_CASE</a> (&quot;GENERATE inside <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - with nested child subcases&quot;)</td></tr>
+<tr class="memitem:a376769321b259fb25e006f1cb57d380c" id="r_a376769321b259fb25e006f1cb57d380c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a376769321b259fb25e006f1cb57d380c">TEST_CASE</a> (&quot;top-level <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> composes with <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> inside SUBCASE&quot;)</td></tr>
+<tr class="memitem:a7fe0a84abdfed8e53b29d50da01bbb4f" id="r_a7fe0a84abdfed8e53b29d50da01bbb4f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7fe0a84abdfed8e53b29d50da01bbb4f">TEST_CASE</a> (&quot;top-level <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> + two sibling SUBCASEs each with GENERATE&quot;)</td></tr>
+<tr class="memitem:a6f7aa71759f5569110bd447745589ea9" id="r_a6f7aa71759f5569110bd447745589ea9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6f7aa71759f5569110bd447745589ea9">TEST_CASE</a> (&quot;GENERATE at multiple nesting depths&quot;)</td></tr>
+<tr class="memitem:ad5109d0852919a6f352b45229b2c55ea" id="r_ad5109d0852919a6f352b45229b2c55ea"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad5109d0852919a6f352b45229b2c55ea">TEST_CASE</a> (&quot;nested <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> does not affect sibling SUBCASE&quot;)</td></tr>
+<tr class="memitem:ac8ebd4b3244d1ae22a1ec4cb5d1419f7" id="r_ac8ebd4b3244d1ae22a1ec4cb5d1419f7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac8ebd4b3244d1ae22a1ec4cb5d1419f7">TEST_CASE</a> (&quot;all items are handled&quot; *doctest::expected_failures(2))</td></tr>
+<tr class="memitem:a6b3b033177ec6122e1dbe7f7556a919b" id="r_a6b3b033177ec6122e1dbe7f7556a919b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6b3b033177ec6122e1dbe7f7556a919b">TEST_CASE</a> (&quot;failures continue cartesian iteration&quot; *doctest::expected_failures(4))</td></tr>
+<tr class="memitem:a5b18dac2a43fd326bdf6eeef63a2d90f" id="r_a5b18dac2a43fd326bdf6eeef63a2d90f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5b18dac2a43fd326bdf6eeef63a2d90f">TEST_CASE</a> (&quot;GENERATE with fixed for loop&quot;)</td></tr>
+<tr class="memitem:a5dddfbcb09e2a06443f271480fca87fd" id="r_a5dddfbcb09e2a06443f271480fca87fd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5dddfbcb09e2a06443f271480fca87fd">TEST_CASE</a> (&quot;GENERATE with dynamic loop&quot;)</td></tr>
+<tr class="memitem:a309feae956c06114ccb1b73da8bb58bf" id="r_a309feae956c06114ccb1b73da8bb58bf"><td class="memItemLeft"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a>&#160;</td><td class="memItemRight"><a class="el" href="#a309feae956c06114ccb1b73da8bb58bf">TEST_CASE</a> (&quot;GENERATE with dynamic if&quot;)</td></tr>
+<tr class="memitem:a5e22e91fdacc6b73780d2d7337c2cb11" id="r_a5e22e91fdacc6b73780d2d7337c2cb11"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5e22e91fdacc6b73780d2d7337c2cb11">TEST_CASE</a> (&quot;stale generator depth does not create extra reruns&quot;)</td></tr>
+<tr class="memitem:a632f5ffa95b05ed7eeac0e336b66fc91" id="r_a632f5ffa95b05ed7eeac0e336b66fc91"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a632f5ffa95b05ed7eeac0e336b66fc91">TEST_CASE</a> (&quot;GENERATE with dynamic switch&quot;)</td></tr>
+<tr class="memitem:aef83231b6fb56371e98f9a88231ccaaa" id="r_aef83231b6fb56371e98f9a88231ccaaa"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef83231b6fb56371e98f9a88231ccaaa">TEST_CASE</a> (&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>-case target&quot;)</td></tr>
+<tr class="memitem:a8c4f9c4d0a69997cfeea7e37a7abaf5a" id="r_a8c4f9c4d0a69997cfeea7e37a7abaf5a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8c4f9c4d0a69997cfeea7e37a7abaf5a">TEST_CASE</a> (&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>-case excluded&quot;)</td></tr>
+<tr class="memitem:ad9f546a4183321101ad2022ec80025c8" id="r_ad9f546a4183321101ad2022ec80025c8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad9f546a4183321101ad2022ec80025c8">TEST_CASE</a> (&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#a233512ea2462b6cbda8d6c6598a88c10">subcase</a> target&quot;)</td></tr>
+</table>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Функции</h2>
+<a id="ac8ebd4b3244d1ae22a1ec4cb5d1419f7" name="ac8ebd4b3244d1ae22a1ec4cb5d1419f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8ebd4b3244d1ae22a1ec4cb5d1419f7">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[1/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;all items are handled&quot; *</td>          <td class="paramname"><span class="paramname"><em>doctest::expected_failures</em></span>2</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6b3b033177ec6122e1dbe7f7556a919b" name="a6b3b033177ec6122e1dbe7f7556a919b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b3b033177ec6122e1dbe7f7556a919b">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[2/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;failures continue cartesian iteration&quot; *</td>          <td class="paramname"><span class="paramname"><em>doctest::expected_failures</em></span>4</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8df635f9c170654ae5e7e32fee09f395" name="a8df635f9c170654ae5e7e32fee09f395"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8df635f9c170654ae5e7e32fee09f395">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[3/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE + nested SUBCASE&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2b8c653a7fb9ac809065e0e6b121fac7" name="a2b8c653a7fb9ac809065e0e6b121fac7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b8c653a7fb9ac809065e0e6b121fac7">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[4/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE + <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - basic interaction&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9b8452c551b0b92e4d51119df02b349d" name="a9b8452c551b0b92e4d51119df02b349d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b8452c551b0b92e4d51119df02b349d">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[5/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - const char* values&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a944ab9354a74a4572204fca467685988" name="a944ab9354a74a4572204fca467685988"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a944ab9354a74a4572204fca467685988">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[6/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - custom struct type&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a032e7a8a6db2464ed72f37856c63acf5" name="a032e7a8a6db2464ed72f37856c63acf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a032e7a8a6db2464ed72f37856c63acf5">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[7/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - double values&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af59026808932a1556c6b364e19965607" name="af59026808932a1556c6b364e19965607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59026808932a1556c6b364e19965607">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[8/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - single value (degenerate case)&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab06d5544d1c67879dbdf03b9cff4830f" name="ab06d5544d1c67879dbdf03b9cff4830f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab06d5544d1c67879dbdf03b9cff4830f">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[9/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE -</td>          <td class="paramname"><span class="paramname"><em>single</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">three values&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a55c3c6c1639176dbca855e3abbeea9de" name="a55c3c6c1639176dbca855e3abbeea9de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55c3c6c1639176dbca855e3abbeea9de">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[10/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="doctest_8h.html#acca96650713994a51c3deb8e4bdec43d">DOCTEST_MAKE_STD_HEADERS_CLEAN_FROM_WARNINGS_ON_WALL_END</a> TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE -</td>          <td class="paramname"><span class="paramname"><em>single</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">two values&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aceb8b5f84721b0cb13269e05c84e6f62" name="aceb8b5f84721b0cb13269e05c84e6f62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceb8b5f84721b0cb13269e05c84e6f62">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[11/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - three generators&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad97b0dfe94e77d6af79fea0af866b9ec" name="ad97b0dfe94e77d6af79fea0af866b9ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad97b0dfe94e77d6af79fea0af866b9ec">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[12/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE - two</td>          <td class="paramname"><span class="paramname"><em>generators</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">cartesian product&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6f7aa71759f5569110bd447745589ea9" name="a6f7aa71759f5569110bd447745589ea9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f7aa71759f5569110bd447745589ea9">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[13/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE at multiple nesting depths&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad9f546a4183321101ad2022ec80025c8" name="ad9f546a4183321101ad2022ec80025c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9f546a4183321101ad2022ec80025c8">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[14/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#a233512ea2462b6cbda8d6c6598a88c10">subcase</a> target&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c4f9c4d0a69997cfeea7e37a7abaf5a" name="a8c4f9c4d0a69997cfeea7e37a7abaf5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c4f9c4d0a69997cfeea7e37a7abaf5a">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[15/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>-case excluded&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef83231b6fb56371e98f9a88231ccaaa" name="aef83231b6fb56371e98f9a88231ccaaa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef83231b6fb56371e98f9a88231ccaaa">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[16/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE filter <a class="el" href="how__subcases__work_8cpp.html#ae1a3968e7947464bee7714f6d43b7002">test</a>-case target&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a545e8019159d57ff9e1e6b290fc071ff" name="a545e8019159d57ff9e1e6b290fc071ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a545e8019159d57ff9e1e6b290fc071ff">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[17/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE inside sibling SUBCASEs - different counts&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9318a3cb416e4d381c85998332e3f0ff" name="a9318a3cb416e4d381c85998332e3f0ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9318a3cb416e4d381c85998332e3f0ff">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[18/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE inside <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - single sibling&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a01ca3e9df993aae92d5cb6363fd5d4f6" name="a01ca3e9df993aae92d5cb6363fd5d4f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01ca3e9df993aae92d5cb6363fd5d4f6">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[19/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE inside <a class="el" href="doctest_8h.html#a4147381e5cb6f68c1a315a852c63bf70">SUBCASE</a> - with nested child subcases&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa68d58f62a5f494088b6757417ede0d2" name="aa68d58f62a5f494088b6757417ede0d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa68d58f62a5f494088b6757417ede0d2">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[20/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE statements can depend on each other&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a309feae956c06114ccb1b73da8bb58bf" name="a309feae956c06114ccb1b73da8bb58bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a309feae956c06114ccb1b73da8bb58bf">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[21/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="doctest_8h.html#a540e6314c4b71317f3459f0117e14bc8">DOCTEST_MSVC_SUPPRESS_WARNING_POP</a> TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE with dynamic if&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5dddfbcb09e2a06443f271480fca87fd" name="a5dddfbcb09e2a06443f271480fca87fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5dddfbcb09e2a06443f271480fca87fd">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[22/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE with dynamic loop&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a632f5ffa95b05ed7eeac0e336b66fc91" name="a632f5ffa95b05ed7eeac0e336b66fc91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a632f5ffa95b05ed7eeac0e336b66fc91">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[23/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE with dynamic switch&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5b18dac2a43fd326bdf6eeef63a2d90f" name="a5b18dac2a43fd326bdf6eeef63a2d90f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b18dac2a43fd326bdf6eeef63a2d90f">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[24/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;GENERATE with fixed for loop&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1f0c4d74f0d6cbc26d4579e4fea98ff" name="ad1f0c4d74f0d6cbc26d4579e4fea98ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1f0c4d74f0d6cbc26d4579e4fea98ff">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[25/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;multiple GENERATEs on a single line&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad5109d0852919a6f352b45229b2c55ea" name="ad5109d0852919a6f352b45229b2c55ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5109d0852919a6f352b45229b2c55ea">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[26/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;nested <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> does not affect sibling SUBCASE&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5e22e91fdacc6b73780d2d7337c2cb11" name="a5e22e91fdacc6b73780d2d7337c2cb11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e22e91fdacc6b73780d2d7337c2cb11">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[27/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;stale generator depth does not create extra reruns&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7fe0a84abdfed8e53b29d50da01bbb4f" name="a7fe0a84abdfed8e53b29d50da01bbb4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fe0a84abdfed8e53b29d50da01bbb4f">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[28/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;top-level <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> + two sibling SUBCASEs each with GENERATE&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a376769321b259fb25e006f1cb57d380c" name="a376769321b259fb25e006f1cb57d380c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a376769321b259fb25e006f1cb57d380c">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[29/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;top-level <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> composes with <a class="el" href="doctest_8h.html#a4941c6427cfa36ee7c52d734e460f9df">GENERATE</a> inside SUBCASE&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a006a5d0af2aa750e8816895930072053" name="a006a5d0af2aa750e8816895930072053"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a006a5d0af2aa750e8816895930072053">&#9670;&#160;</a></span>TEST_CASE() <span class="overload">[30/30]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">TEST_CASE </td>
+          <td>(</td>
+          <td class="paramtype">&quot;two GENERATEs + SUBCASE&quot;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_4fef79e7177ba769987a8da36c892c5f.html">build</a></li><li class="navelem"><a href="dir_a57a94e38c03835eed49274b75b0176d.html">_deps</a></li><li class="navelem"><a href="dir_3aed5d9a354d80b98b13c56957e9e40d.html">doctest-src</a></li><li class="navelem"><a href="dir_5b519a8d1f6ad2560e623a56ba70dd2c.html">examples</a></li><li class="navelem"><a href="dir_211db8a2c69420f4ce572fd277c5fa9d.html">all_features</a></li><li class="navelem"><a href="generators_8cpp.html">generators.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.17.0 </li>
+  </ul>
+</div>
+</body>
+</html>
